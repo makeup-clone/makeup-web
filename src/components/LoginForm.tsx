@@ -206,6 +206,7 @@ export const LoginForm = ({
 
                 {/* Чекбокс запам'ятовування сесії */}
                 <CheckboxField
+                    disabled={isLoading || isGoogleLoggingIn}
                     containerClassName="mt-4"
                     label={<span>Запам&apos;ятати мене</span>}
                     checked={rememberMe}

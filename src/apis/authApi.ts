@@ -3,6 +3,7 @@ import type {ILoginRequest} from "../interfaces/IAuth/ILoginRequest.ts";
 import type {IProfile} from "../interfaces/IAuth/IProfile.ts";
 import {baseApi} from "./baseApi.ts";
 import type {IGoogleLoginRequest} from "../interfaces/IAuth/IGoogleLoginRequest.ts";
+import type {IResetPasswordReset} from "../interfaces/IAuth/IResetPasswordReset.ts";
 
 export const authApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
@@ -45,12 +46,39 @@ export const authApi = baseApi.injectEndpoints({
             query: () => 'auth/profile',
             providesTags: ['Auth']
         }),
+
+        resetPasswordRequestCode: build.mutation<void, string>({
+            query: () => ({
+                url: 'auth/reset-password/request-code',
+                method: 'POST',
+            }),
+            invalidatesTags: ['Auth']
+        }),
+
+        resetPassword: build.mutation<void, IResetPasswordReset>({
+            query: () => ({
+                url: 'auth/reset-password/reset',
+                method: 'POST',
+            }),
+            invalidatesTags: ['Auth']
+        }),
+
+        refresh: build.mutation<void, void>({
+            query: () => ({
+                url: 'auth/refresh',
+                method: 'POST',
+            }),
+            invalidatesTags: ['Auth']
+        }),
     }),
 });
 
 export const {
+    useResetPasswordRequestCodeMutation,
+    useResetPasswordMutation,
     useGoogleLoginMutation,
     useRegisterMutation,
+    useRefreshMutation,
     useLoginMutation,
     useLogoutMutation,
     useProfileQuery,
