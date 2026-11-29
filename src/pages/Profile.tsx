@@ -24,10 +24,11 @@ export interface UserProfileData {
     lastName?: string;
     name?: string;
     email: string;
+    image?: string;
     phone?: string;
     roles?: string[];
     providers?: string[];
-    isEmailVerified?: boolean;
+    isEmailConfirmed?: boolean;
     createdAt?: string;
 }
 
@@ -117,8 +118,13 @@ const Profile = ({
             <section className="relative overflow-hidden rounded-2xl border border-black/10 bg-cream-light/50 p-6 sm:p-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                     <div className="flex items-center gap-4 sm:gap-5">
-                        <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-olive text-lg font-medium tracking-wide text-white shadow-xs sm:h-20 sm:w-20 sm:text-xl">
-                            {initials}
+                        <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full bg-olive text-lg font-medium tracking-wide text-white shadow-xs sm:h-20 sm:w-20 sm:text-xl">
+                            {user.image ? (
+                                // На цей час більшість аватарів не будуть коректно працювати через те, що вони не містять повноцінного url.
+                                <img src={user.image} alt={initials}/>
+                            ) : (
+                                <span>{initials}</span>
+                            )}
                         </div>
 
                         <div>
@@ -127,11 +133,15 @@ const Profile = ({
                                     {displayName}
                                 </h1>
 
-                                {user.isEmailVerified !== false && (
-                                    <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2.5 py-0.5 text-xs font-medium text-gray-700">
+                                {String(user.isEmailConfirmed).toLowerCase() === "true" ? (
+                                    <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2.5 py-0.5 text-xs font-medium text-olive">
                                         <ShieldCheck className="h-3.5 w-3.5 text-olive" />
                                         Акаунт активний
                                     </span>
+                                ) : (
+                                    <button type="button" className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-black/10 bg-white hover:bg-gray-100 transition duration-200 px-2.5 py-0.5 text-xs font-medium text-gray-500">
+                                        Акаунт неактивний
+                                    </button>
                                 )}
                             </div>
 

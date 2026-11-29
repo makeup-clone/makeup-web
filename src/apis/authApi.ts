@@ -26,7 +26,7 @@ export const authApi = baseApi.injectEndpoints({
 
         googleLogin: build.mutation<void, IGoogleLoginRequest>({
             query: (body) => ({
-                url: 'auth/googleLogin',
+                url: 'auth/google-login',
                 method: 'POST',
                 body,
             }),
