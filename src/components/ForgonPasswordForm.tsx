@@ -6,6 +6,7 @@ import {CodeInput} from "./ui/CodeInput.tsx";
 import {z} from "zod";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {useResetPasswordMutation, useResetPasswordRequestCodeMutation} from "../apis/authApi.ts";
+import {useAuth} from "../hooks/useAuth.ts";
 
 type ResetPasswordStep = 1 | 2 | 3 | 4;
 
@@ -58,6 +59,7 @@ export const ForgotPasswordForm = ({
 
     const [resetPasswordRequestCode, {isLoading: isCodeSending}] = useResetPasswordRequestCodeMutation();
     const [resetPassword, {isLoading: isResetingPassword}] = useResetPasswordMutation();
+    const {isAuthenticated} = useAuth();
 
     useEffect(() => {
         if (resendSeconds <= 0) return;
@@ -125,7 +127,7 @@ export const ForgotPasswordForm = ({
     const handleResetPassword = async () => {
         setErrors(undefined);
         try {
-            await resetPassword({ email:formData.email, code:formData.code, newPassword:formData.newPassword} ).unwrap();
+            await resetPassword({ email:formData.email, code:formData.code, newPassword:formData.newPassword, rememberMe: rememberMe} ).unwrap();
         } catch (err) {
             const data = (
                 err as { data?: { message?: string | string[]; error?: string } }
@@ -386,82 +388,95 @@ export const ForgotPasswordForm = ({
             )}
 
             {/*Кнопки субміту на конкретні кнопки оновлення пароля*/}
-            {step === 1 && (
-                <button
-                    type="submit"
-                    disabled={isCodeSending}
-                    form={`reset-password-${step}`}
-                    className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isCodeSending && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
-                >
-                    {isCodeSending && (
-                        <span
-                            aria-hidden="true"
-                            className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                        />
-                    )}
-                    <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код"}</span>
-                </button>
-            )}
+            <div className={`${isAuthenticated && "mb-4"}`}>
+                {step === 1 && (
+                    <button
+                        type="submit"
+                        disabled={isCodeSending}
+                        form={`reset-password-${step}`}
+                        className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isCodeSending && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                    >
+                        {isCodeSending && (
+                            <span
+                                aria-hidden="true"
+                                className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                            />
+                        )}
+                        <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код"}</span>
+                    </button>
+                )}
 
-            {step === 2 && (
-                <button
-                    type="submit"
-                    form={`reset-password-${step}`}
-                    className="mt-auto mb-10 flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
-                >
-                    Підтвердити
-                </button>
-            )}
+                {step === 2 && (
+                    <button
+                        type="submit"
+                        form={`reset-password-${step}`}
+                        className="mt-auto mb-10 flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                    >
+                        Підтвердити
+                    </button>
+                )}
 
-            {step === 3 && (
-                <button
-                    type="submit"
-                    disabled={isResetingPassword}
-                    form={`reset-password-${step}`}
-                    className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isResetingPassword && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
-                >
-                    {isResetingPassword && (
-                        <span
-                            aria-hidden="true"
-                            className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                        />
-                    )}
-                    <span>{isResetingPassword ? "Оновлюємо пароль..." : "Оновити пароль"}</span>
-                </button>
-            )}
+                {step === 3 && (
+                    <div className="flex gap-px">
+                        <button
+                            type="button"
+                            onClick={() => handleSetStep(2)}
+                            className="flex h-11 w-full cursor-pointer items-center justify-center rounded-l-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                        >
+                            Назад
+                        </button>
 
-            {step === 4 && (
-                <button
-                    type="button"
-                    onClick={onSuccess}
-                    className="flex mb-10 h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
-                >
-                    На головну
-                </button>
-            )}
+                        <button
+                            type="submit"
+                            disabled={isResetingPassword}
+                            form={`reset-password-${step}`}
+                            className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition ${!isResetingPassword && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                        >
+                            {isResetingPassword && (
+                                <span
+                                    aria-hidden="true"
+                                    className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
+                                />
+                            )}
+                            <span className="text-nowrap">{isResetingPassword ? "Оновлюємо пароль..." : "Оновити пароль"}</span>
+                        </button>
+                    </div>
+                )}
 
-            {/*Блок кнопок для комфортного тестування та переходу між кроками*/}
-            {/*<div className="flex gap-px">*/}
-            {/*    <button*/}
-            {/*        type="button"*/}
-            {/*        onClick={handlePrevStep}*/}
-            {/*        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-l-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"*/}
-            {/*    >*/}
-            {/*        Назад*/}
-            {/*    </button>*/}
+                {step === 4 && (
+                    <button
+                        type="button"
+                        onClick={onSuccess}
+                        className="flex mb-10 h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                    >
+                        На головну
+                    </button>
+                )}
 
-            {/*    <button*/}
-            {/*        type="submit"*/}
-            {/*        onClick={handleNexStep}*/}
-            {/*        className="mt-auto flex h-11 w-full cursor-pointer items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"*/}
-            {/*    >*/}
-            {/*        Далі*/}
-            {/*    </button>*/}
-            {/*</div>*/}
+                {/*Блок кнопок для комфортного тестування та переходу між кроками*/}
+                {/*<div className="flex gap-px">*/}
+                {/*    <button*/}
+                {/*        type="button"*/}
+                {/*        onClick={handlePrevStep}*/}
+                {/*        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-l-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"*/}
+                {/*    >*/}
+                {/*        Назад*/}
+                {/*    </button>*/}
 
-            <StepDots totalSteps={4} currentStep={step} className={`${step === 4 && 'mb-8'}`}/>
+                {/*    <button*/}
+                {/*        type="submit"*/}
+                {/*        onClick={handleNexStep}*/}
+                {/*        className="mt-auto flex h-11 w-full cursor-pointer items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"*/}
+                {/*    >*/}
+                {/*        Далі*/}
+                {/*    </button>*/}
+                {/*</div>*/}
 
-            {step < 4 && (
+                <StepDots totalSteps={4} currentStep={step} className={`${step === 4 && !isAuthenticated && 'mb-8'}`}/>
+            </div>
+
+
+            {step < 4 && !isAuthenticated && (
                 <div className="mt-4 text-center text-xs font-medium">
                     <button
                         type="button"

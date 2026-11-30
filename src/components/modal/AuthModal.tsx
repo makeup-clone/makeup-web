@@ -15,7 +15,7 @@ export const AuthModal = () => {
     const mouseDownOnBackdropRef = useRef(false);
 
     useEffect(() => {
-        if (isOpen && !isLoading && isAuthenticated && mode !== 'register') {
+        if (isOpen && !isLoading && isAuthenticated && mode !== 'register' && mode !== 'forgot-password') {
             authSuccess();
         }
     }, [isOpen, isLoading, isAuthenticated, authSuccess, mode]);
