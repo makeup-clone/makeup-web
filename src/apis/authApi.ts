@@ -48,17 +48,18 @@ export const authApi = baseApi.injectEndpoints({
         }),
 
         resetPasswordRequestCode: build.mutation<void, string>({
-            query: () => ({
+            query: (email) => ({
                 url: 'auth/reset-password/request-code',
                 method: 'POST',
+                body: {email},
             }),
-            invalidatesTags: ['Auth']
         }),
 
         resetPassword: build.mutation<void, IResetPasswordReset>({
-            query: () => ({
+            query: (body) => ({
                 url: 'auth/reset-password/reset',
                 method: 'POST',
+                body,
             }),
             invalidatesTags: ['Auth']
         }),
