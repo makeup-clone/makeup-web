@@ -4,18 +4,19 @@ import {LoginForm} from "../LoginForm.tsx";
 import {RegisterFlow} from "../RegisterFlow.tsx";
 import {ForgotPasswordForm} from "../ForgonPasswordForm.tsx";
 import {useAuth} from "../../hooks/useAuth.ts";
+import {EmailVerificationForm} from "../EmailVerification.tsx";
 
 export const AuthModal = () => {
     // Стан модалки та дії керування нею з хука авторизації
     const { mode, isOpen, closeModal, setMode, authSuccess } = useAuthModal();
-    const { isAuthenticated, isLoading } = useAuth();
+    const { user, isAuthenticated, isLoading } = useAuth();
 
     // Ref на темний фон та прапорець, чи натискання почалося саме на фоні (щоб не закривати модалку при drag-виділенні тексту зсередини)
     const backdropRef = useRef<HTMLDivElement | null>(null);
     const mouseDownOnBackdropRef = useRef(false);
 
     useEffect(() => {
-        if (isOpen && !isLoading && isAuthenticated && mode !== 'register' && mode !== 'forgot-password') {
+        if (isOpen && !isLoading && isAuthenticated && mode !== 'register' && mode !== 'forgot-password' && mode !== 'email-verification') {
             authSuccess();
         }
     }, [isOpen, isLoading, isAuthenticated, authSuccess, mode]);
@@ -40,7 +41,7 @@ export const AuthModal = () => {
     }
 
     // Фіксуємо успішну авторизацію/реєстрацію та закриваємо модалку
-    const handleAuthComplete = () => {
+    const handleAuthComplete = async () => {
         authSuccess();
         closeModal();
     };
@@ -103,6 +104,13 @@ export const AuthModal = () => {
                     <ForgotPasswordForm
                         onBackToLogin={() => setMode("login")}
                         onSuccess={handleAuthComplete}
+                    />
+                )}
+
+                {mode === "email-verification" && (
+                    <EmailVerificationForm
+                        onSuccess={handleAuthComplete}
+                        initialEmail={user?.email}
                     />
                 )}
             </div>

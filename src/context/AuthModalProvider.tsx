@@ -25,6 +25,12 @@ export const AuthModalProvider = ({ children }: { children: ReactNode }) => {
         setMode("register");
     }, []);
 
+    // Відкриває модалку в режимі верифікації електронної пошти та зберігає опціональний шлях редиректу
+    const openEmailVerification = useCallback((options?: IAuthModalOptions ) => {
+        setRedirectTo(options?.redirectTo ?? null);
+        setMode("email-verification");
+    }, []);
+
     // Відкриває модалку в режимі відновлення пароля та зберігає опціональний шлях редиректу
     const openForgotPassword = useCallback((options?: IAuthModalOptions ) => {
         setRedirectTo(options?.redirectTo ?? null);
@@ -55,6 +61,7 @@ export const AuthModalProvider = ({ children }: { children: ReactNode }) => {
             openLogin,
             openRegister,
             openForgotPassword,
+            openEmailVerification,
             closeModal,
             setMode,
             authSuccess,
