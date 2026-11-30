@@ -102,6 +102,7 @@ export const AuthModal = () => {
                 {mode === "forgot-password" && (
                     <ForgotPasswordForm
                         onBackToLogin={() => setMode("login")}
+                        onSuccess={handleAuthComplete}
                     />
                 )}
             </div>
