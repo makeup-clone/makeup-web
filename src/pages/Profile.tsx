@@ -37,6 +37,7 @@ interface ProfilePageProps {
     isLoading?: boolean;
     onLogout?: () => Promise<void> | void;
     onOpenForgotPassword?: () => void;
+    onOpenEmailVerification?: () => void;
 }
 
 const Profile = ({
@@ -44,6 +45,7 @@ const Profile = ({
                                 isLoading = false,
                                 onLogout,
                                 onOpenForgotPassword,
+                                onOpenEmailVerification,
                             }: ProfilePageProps) => {
     const navigate = useNavigate();
     const [copiedEmail, setCopiedEmail] = useState(false);
@@ -139,7 +141,10 @@ const Profile = ({
                                         Акаунт активний
                                     </span>
                                 ) : (
-                                    <button type="button" className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-black/10 bg-white hover:bg-gray-100 transition duration-200 px-2.5 py-0.5 text-xs font-medium text-gray-500">
+                                    <button
+                                        onClick={onOpenEmailVerification}
+                                        type="button"
+                                        className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-black/10 bg-white hover:bg-gray-100 transition duration-200 px-2.5 py-0.5 text-xs font-medium text-gray-500">
                                         Акаунт неактивний
                                     </button>
                                 )}
