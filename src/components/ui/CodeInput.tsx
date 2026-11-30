@@ -196,7 +196,7 @@ export const CodeInput = ({
                             onKeyDown={(e) => handleKeyDown(idx, e)}
                             onPaste={(e) => handlePaste(idx, e)}
                             onFocus={(e) => e.currentTarget.select()}
-                            className={`h-12 w-11 rounded-xl border bg-white text-center font-mono text-lg font-semibold text-black outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
+                            className={`h-12 w-11 rounded-3xl border bg-white text-center text-lg text-black outline-none transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
                                 hasError
                                     ? "border-red-500 focus:inset-ring-1 focus:inset-ring-red-500"
                                     : "border-black focus:inset-ring-1 focus:inset-ring-black"
