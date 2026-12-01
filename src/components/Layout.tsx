@@ -1,15 +1,17 @@
 import { Outlet} from "react-router";
 import Header from "./Header.tsx";
 import {AuthModal} from "./modal/AuthModal.tsx";
+import Footer from "./Footer.tsx";
 
 const Layout =()=> {
     return (
-        <div className={"min-h-screen"}>
+        <div className={"flex flex-col min-h-screen"}>
+            <Header/>
             <main className={"px-8 flex-1"}>
-                <Header/>
                 <Outlet />
                 <AuthModal/>
             </main>
+            <Footer/>
         </div>
     );
 }
