@@ -1,7 +1,7 @@
 const SearchBar = () => {
     return (
         <>
-            <div className="w-full max-w-md">
+            <div className="w-full">
                 <input
                     type="text"
                     placeholder="Пошук..."
