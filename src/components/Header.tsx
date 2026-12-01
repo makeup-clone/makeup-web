@@ -5,7 +5,7 @@ import UserActions from "./UserActions.tsx";
 
 const Header = () => {
     return (
-        <>
+        <div className={"px-8"}>
             <header>
                 <div className={"flex justify-around items-center py-4 border-b-2 border-gray-800"}>
                     <div className={" flex-3 pr-2 h-full"}>
@@ -22,7 +22,7 @@ const Header = () => {
                     </div>
                 </div>
             </header>
-        </>
+        </div>
     )
 }
 export default Header;
