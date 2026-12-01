@@ -3,6 +3,7 @@ import type {ILoginRequest} from "../interfaces/IAuth/ILoginRequest.ts";
 import type {IProfile} from "../interfaces/IAuth/IProfile.ts";
 import {baseApi} from "./baseApi.ts";
 import type {IGoogleLoginRequest} from "../interfaces/IAuth/IGoogleLoginRequest.ts";
+import type {IResetPasswordReset} from "../interfaces/IAuth/IResetPasswordReset.ts";
 
 export const authApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
@@ -26,7 +27,7 @@ export const authApi = baseApi.injectEndpoints({
 
         googleLogin: build.mutation<void, IGoogleLoginRequest>({
             query: (body) => ({
-                url: 'auth/googleLogin',
+                url: 'auth/google-login',
                 method: 'POST',
                 body,
             }),
@@ -45,12 +46,40 @@ export const authApi = baseApi.injectEndpoints({
             query: () => 'auth/profile',
             providesTags: ['Auth']
         }),
+
+        resetPasswordRequestCode: build.mutation<void, string>({
+            query: (email) => ({
+                url: 'auth/reset-password/request-code',
+                method: 'POST',
+                body: {email},
+            }),
+        }),
+
+        resetPassword: build.mutation<void, IResetPasswordReset>({
+            query: (body) => ({
+                url: 'auth/reset-password/reset',
+                method: 'POST',
+                body,
+            }),
+            invalidatesTags: ['Auth']
+        }),
+
+        refresh: build.mutation<void, void>({
+            query: () => ({
+                url: 'auth/refresh',
+                method: 'POST',
+            }),
+            invalidatesTags: ['Auth']
+        }),
     }),
 });
 
 export const {
+    useResetPasswordRequestCodeMutation,
+    useResetPasswordMutation,
     useGoogleLoginMutation,
     useRegisterMutation,
+    useRefreshMutation,
     useLoginMutation,
     useLogoutMutation,
     useProfileQuery,

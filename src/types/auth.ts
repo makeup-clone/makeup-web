@@ -1,1 +1,1 @@
-export type AuthModalMode = "login" | "register" | "forgot-password" |null;
+export type AuthModalMode = "login" | "register" | "forgot-password" | "email-verification" | null;

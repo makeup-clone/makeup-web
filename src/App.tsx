@@ -14,7 +14,7 @@ import {useLogoutMutation} from "./apis/authApi.ts";
 
 function App() {
     const { user, isLoading } = useAuth();
-    const { openForgotPassword } = useAuthModal();
+    const { openForgotPassword, openEmailVerification } = useAuthModal();
     const [ logout ] = useLogoutMutation();
 
     return (
@@ -35,6 +35,7 @@ function App() {
                         <Route path="/profile" element={<Profile isLoading={isLoading}
                                                                  user={user}
                                                                  onOpenForgotPassword={openForgotPassword}
+                                                                 onOpenEmailVerification={openEmailVerification}
                                                                  onLogout={ async ()=> {
                                                                      await logout().unwrap();
                                                                  }
