@@ -12,7 +12,7 @@ export const useAuth = () => {
     const isAuthenticated = Boolean(user) && !error;
     const isAdmin = Boolean(
         isAuthenticated &&
-        user?.roles?.includes("admin")
+        user?.roles?.some((role) => role.toLowerCase() === "admin")
     );
 
     return {

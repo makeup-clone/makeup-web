@@ -31,6 +31,9 @@
     --color-cream: #F1E8DA;
     --color-olive-light: #9AAA7E;
     --color-cream-light: #F3F1EC;
+    --color-olive-dark: #2C3324;
+    --color-sand: #E2D6C3;
+    --color-danger: #9E3B2F;
 }
 
 @layer base {
