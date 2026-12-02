@@ -8,6 +8,8 @@ import heart3Icon from "../assets/heart3-01.svg";
 import profile3Icon from "../assets/profile3-01.svg";
 import shopping3Icon from "../assets/shopping3-01.svg";
 
+const ACTION_BTN_STYLE = "w-7 h-7 sm:w-9 sm:h-9 shrink-0";
+
 const UserActions = () => {
     const { openLogin } = useAuthModal();
     const { isAuthenticated } = useAuth();
@@ -16,7 +18,7 @@ const UserActions = () => {
 
     const btns = [
         { key: '1',label: <div>
-                <img src={profile3Icon} draggable={false} className="w-8 h-8 shrink-0" alt="profile3"/>
+                <img src={profile3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
             </div>,
             onClick: () => {
                 if (isAuthenticated)
@@ -26,20 +28,20 @@ const UserActions = () => {
             }
         },
         {
-            key: '3', label: <div>
-                <img src={heart3Icon} draggable={false} className="w-9 h-9 shrink-0" alt="heart3"/>
+            key: '2', label: <div>
+                <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
             </div>
         },
         {
-            key: '5', label: <div>
-                <img src={shopping3Icon} draggable={false} className="w-9 h-9 shrink-0" alt="shopping3"/>
+            key: '3', label: <div>
+                <img src={shopping3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
             </div>
         },
     ]
 
     return (
         <>
-            <div className={"flex justify-end items-center space-x-4 w-full relative"}>
+            <div className={"flex justify-end items-center space-x-1 sm:space-x-4 w-full relative"}>
                 {btns.map((btn) => (
                     btn.key === "1" ? (
                         <div ref={btnContainer} key={btn.key} className="relative flex items-center">

@@ -10,7 +10,7 @@ const navItems = [
 const NavLinks = () => {
     return (
         <>
-            <nav className="flex justify-center items-center space-x-1 w-full">
+            <nav className="flex items-center justify-center gap-1 w-full max-w-full overflow-x-auto scrollbar-none">
                 {navItems.map((item) => (
                     <NavItem key={item.to} to={item.to} className={item.className}>
                         {item.label}
