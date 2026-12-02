@@ -1,8 +1,8 @@
 import {type RefObject, useEffect, useRef} from "react";
 import { Link, useNavigate } from "react-router";
-import { useLogoutMutation } from "../apis/authApi.ts";
-import {useProfileMenu} from "../hooks/useProfileMenu.ts";
-import {useAuth} from "../hooks/useAuth.ts";
+import { useLogoutMutation } from "../../apis/authApi.ts";
+import {useProfileMenu} from "../../hooks/useProfileMenu.ts";
+import {useAuth} from "../../hooks/useAuth.ts";
 
 interface ProfileMenuProps {
     profilePath?: string;

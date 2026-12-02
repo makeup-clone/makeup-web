@@ -2,7 +2,7 @@ import UserActionBtn from "./ui/UserActionBtn.tsx";
 import {useAuthModal} from "../hooks/useAuthModal.ts";
 import {useAuth} from "../hooks/useAuth.ts";
 import {useProfileMenu} from "../hooks/useProfileMenu.ts";
-import {ProfileMenu} from "./ProfileMenu.tsx";
+import {ProfileMenu} from "./modal/ProfileMenu.tsx";
 import {useRef} from "react";
 import heart3Icon from "../assets/heart3-01.svg";
 import profile3Icon from "../assets/profile3-01.svg";
