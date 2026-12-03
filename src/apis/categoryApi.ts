@@ -4,7 +4,7 @@ import {baseApi} from "./baseApi.ts";
 export const categoryApi = baseApi.injectEndpoints({
     endpoints: (build) => ({
         getCategories: build.query<ICategory[], void>({
-            query: () => 'categories/getAll',
+            query: () => 'categories',
             providesTags: ['Category'],
         }),
     }),
