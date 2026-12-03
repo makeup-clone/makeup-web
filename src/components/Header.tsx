@@ -8,8 +8,8 @@ const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
-        <header className="px-4 sm:px-8">
-            <div className="border-b-2 border-gray-800 py-4">
+        <header className="px-4 sm:px-8 mb-3">
+            <div className="border-b-2 border-olive-dark py-4">
                 {/* Основний рядок */}
                 <div className="flex items-center justify-between gap-4">
                     {/* Ліва частина: бургер на мобільному + логотип */}
@@ -19,7 +19,7 @@ const Header = () => {
                             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                             aria-label="Відкрити меню"
                             aria-expanded={isMobileMenuOpen}
-                            className="inline-flex w-8 h-8 sm:w-10 sm:h-10 cursor-pointer items-center justify-center rounded-md text-gray-800 transition hover:bg-black/5 lg:hidden"
+                            className="inline-flex w-8 h-8 sm:w-10 sm:h-10 cursor-pointer items-center justify-center rounded-md text-olive-dark transition hover:bg-black/5 lg:hidden"
                         >
                             {isMobileMenuOpen ? (
                                 <svg

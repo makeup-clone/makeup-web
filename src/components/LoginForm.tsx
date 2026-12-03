@@ -169,7 +169,6 @@ export const LoginForm = ({
                             if (onForgotPassword) {
                                 onForgotPassword();
                             }
-                            // TODO: відкриття відновлення пароля
                         }}
                         className={`text-gray-600 transition ${!isGoogleLoggingIn && !isEmailSubmitting && "cursor-pointer hover:underline hover:text-gray-800"}`}
                     >

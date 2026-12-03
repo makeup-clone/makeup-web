@@ -4,7 +4,7 @@ interface UserActionProps {
 }
 
 // const hoverStyle1 = "hover:border-gray-900 border-b py-1 border-transparent transition-colors duration-200";
-const hoverStyle2 = "hover:bg-black/5 rounded transition-colors duration-200";
+const hoverStyle2 = "hover:bg-olive-light/25 text-olive rounded transition-colors duration-200";
 
 const UserActionBtn = ( {children, onClick}:UserActionProps ) => {
     return (

@@ -44,16 +44,17 @@ function App() {
                         }/>} />
                     </Route>
 
+                    <Route element={<AdminRoute/>}>
+                        {/*Захищений маршрут від неавторизованих користувачів і тих хто НЕ містить роль - Адмін*/}
+                        <Route path="/admin" element={<AdminLayout/>}>
+                            <Route index element={<Navigate to="categories" replace />} />
+                            <Route path="categories" element={<AdminCategories/>} />
+                        </Route>
+                    </Route>
+
                     <Route path="*" element={<NotFound/>} />
                 </Route>
 
-                <Route element={<AdminRoute/>}>
-                    {/*Захищений маршрут від неавторизованих користувачів і тих хто НЕ містить роль - Адмін*/}
-                    <Route path="/admin" element={<AdminLayout/>}>
-                        <Route index element={<Navigate to="categories" replace />} />
-                        <Route path="categories" element={<AdminCategories/>} />
-                    </Route>
-                </Route>
             </Routes>
         </>
     )

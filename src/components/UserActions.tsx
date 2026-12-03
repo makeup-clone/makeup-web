@@ -8,7 +8,7 @@ import heart3Icon from "../assets/heart3-01.svg";
 import profile3Icon from "../assets/profile3-01.svg";
 import shopping3Icon from "../assets/shopping3-01.svg";
 
-const ACTION_BTN_STYLE = "w-7 h-7 sm:w-9 sm:h-9 shrink-0";
+const ACTION_BTN_STYLE = "w-7 h-7 sm:w-9 sm:h-9 shrink-0 text-olive";
 
 const UserActions = () => {
     const { openLogin } = useAuthModal();
