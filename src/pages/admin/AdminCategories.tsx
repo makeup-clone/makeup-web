@@ -3,6 +3,8 @@ import {RefreshCw, Search} from "lucide-react";
 import {useGetCategoriesQuery} from "../../apis/categoryApi.ts";
 import type {ICategory} from "../../interfaces/ICategory.ts";
 import CategoryTreeItem from "../../components/admin/CategoryTreeItem.tsx";
+import {useDeleteCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
+import {CategoryMutationPanel} from "../../components/admin/CategoryMutationPanel.tsx";
 
 const countCategories = (categories: ICategory[]): number =>
     categories.reduce((sum, c) => sum + 1 + countCategories(c.children), 0);
@@ -30,6 +32,23 @@ const AdminCategories = () => {
     const visible = useMemo(() => (term ? filterTree(categories, term) : categories), [categories, term]);
     const total = useMemo(() => countCategories(categories), [categories]);
 
+    const [deletingId, setDeletingId] = useState<number | null>(null);
+    const [deleteCategory] = useDeleteCategoryMutation();
+
+    const handleDeleteCategory = async (category: ICategory) => {
+        const confirmed = window.confirm(`Видалити категорію «${category.name}»?`);
+        if (!confirmed) return;
+
+        try {
+            setDeletingId(category.id);
+            await deleteCategory(category.id).unwrap();
+        } catch (error) {
+            console.error("Не вдалося видалити категорію:", error);
+        } finally {
+            setDeletingId(null);
+        }
+    };
+
     return (
         <section className="mx-auto max-w-5xl">
             <header className="flex font-manrope flex-wrap items-end justify-between gap-4">
@@ -53,6 +72,8 @@ const AdminCategories = () => {
                 <StatCard label="Кореневих" value={categories.length}/>
                 <StatCard label="Підкатегорій" value={total - categories.length}/>
             </div>
+
+            <CategoryMutationPanel categories={categories}/>
 
             <div className="mt-6 overflow-hidden rounded-xl border border-sand bg-white">
                 <div className="flex items-center gap-2 border-b border-sand bg-cream px-4 py-3">
@@ -85,7 +106,7 @@ const AdminCategories = () => {
                 {!isLoading && !isError && visible.length > 0 && (
                     <ul>
                         {visible.map((category) => (
-                            <CategoryTreeItem key={category.id} category={category} forceOpen={Boolean(term)}/>
+                            <CategoryTreeItem key={category.id} category={category} forceOpen={Boolean(term)} onDelete={handleDeleteCategory} deletingId={deletingId}/>
                         ))}
                     </ul>
                 )}

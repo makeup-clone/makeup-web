@@ -17,7 +17,7 @@ const AdminSidebar = () => {
                         key={to}
                         to={to}
                         className={({ isActive }) =>
-                            `group text-olive  flex items-center gap-3 whitespace-nowrap rounded-full sm:rounded-l-none s px-4 py-2.5 font-manrope text-sm transition ${
+                            `group text-olive flex items-center gap-3 whitespace-nowrap rounded-full md:rounded-l-none px-4 py-2.5 font-manrope text-sm transition ${
                                 isActive
                                     ? "bg-cream"
                                     : "bg-cream-light hover:bg-olive-light hover:text-cream-light"

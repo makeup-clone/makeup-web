@@ -1,21 +1,30 @@
 import {useState} from "react";
-import {ChevronRight, Folder, FolderOpen} from "lucide-react";
+import {ChevronRight, Folder, FolderOpen, Trash2} from "lucide-react";
 import type {ICategory} from "../../interfaces/ICategory.ts";
 
 interface CategoryTreeItemProps {
     category: ICategory;
     level?: number;
     forceOpen?: boolean;
+    onDelete?: (category: ICategory) => void;
+    deletingId?: number | bigint | null;
 }
 
-const CategoryTreeItem = ({ category, level = 0, forceOpen = false }: CategoryTreeItemProps) => {
+const CategoryTreeItem = ({
+                              category,
+                              level = 0,
+                              forceOpen = false,
+                              onDelete,
+                              deletingId = null,
+                          }: CategoryTreeItemProps) => {
     const [isOpen, setIsOpen] = useState(level === 0);
     const hasChildren = category.children.length > 0;
     const expanded = hasChildren && (isOpen || forceOpen);
+    const isDeleting = deletingId !== null && deletingId === category.id;
 
     return (
         <li>
-            <div className="flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
+            <div className="group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
                 <button
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
@@ -40,6 +49,20 @@ const CategoryTreeItem = ({ category, level = 0, forceOpen = false }: CategoryTr
                         {category.children.length} підкат.
                     </span>
                 )}
+
+                {onDelete && (
+                    <button
+                        type="button"
+                        onClick={() => onDelete(category)}
+                        disabled={isDeleting}
+                        aria-label={`Видалити категорію ${category.name}`}
+                        title="Видалити"
+                        className="group-hover:opacity-100 opacity-0 size-9 shrink-0 cursor-pointer flex items-center justify-center rounded-full text-olive transition hover:bg-sand hover:text-olive-dark disabled:cursor-not-allowed disabled:opacity-70"
+                    >
+                        <Trash2 className="size-4"/>
+                    </button>
+                )}
+
                 <span className="w-16 shrink-0 text-right font-manrope text-xs text-olive/70">
                     #{category.priority}
                 </span>
@@ -48,7 +71,14 @@ const CategoryTreeItem = ({ category, level = 0, forceOpen = false }: CategoryTr
             {expanded && (
                 <ul className="ml-7 border-l border-sand">
                     {category.children.map((child) => (
-                        <CategoryTreeItem key={child.id} category={child} level={level + 1} forceOpen={forceOpen}/>
+                        <CategoryTreeItem
+                            key={child.id}
+                            category={child}
+                            level={level + 1}
+                            forceOpen={forceOpen}
+                            onDelete={onDelete}
+                            deletingId={deletingId}
+                        />
                     ))}
                 </ul>
             )}
