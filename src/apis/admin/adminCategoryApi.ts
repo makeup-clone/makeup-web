@@ -1,24 +1,9 @@
 import {baseApi} from "../baseApi.ts";
+import type {ICategory} from "../../interfaces/ICategory.ts";
 
-export interface ICategory {
+export interface ICategoryUpdate {
     id: number;
-    name: string;
-    urlSlug: string;
-    priority: number;
-    parentId: number | null;
-    children?: ICategory[];
-}
-
-export interface ICategoryUpsert {
-    name: string;
-    urlSlug: string;
-    priority: number;
-    parentId: number | null;
-}
-
-export interface IUpdateCategoryArgs {
-    id: number;
-    body: ICategoryUpsert;
+    body: FormData;
 }
 
 export const adminCategoryApi = baseApi.injectEndpoints({
@@ -28,7 +13,7 @@ export const adminCategoryApi = baseApi.injectEndpoints({
             providesTags: ['Category'],
         }),
 
-        createCategory: build.mutation<ICategory, ICategoryUpsert>({
+        createCategory: build.mutation<ICategory, FormData>({
             query: (body) => ({
                 url: 'admin/categories',
                 method: 'POST',
@@ -37,8 +22,8 @@ export const adminCategoryApi = baseApi.injectEndpoints({
             invalidatesTags: ['Category'],
         }),
 
-        updateCategory: build.mutation<ICategory, IUpdateCategoryArgs>({
-            query: ({ id, body }) => ({
+        updateCategory: build.mutation<ICategory, ICategoryUpdate>({
+            query: ({id, body}) => ({
                 url: `admin/categories/${id}`,
                 method: 'PUT',
                 body,
