@@ -30,10 +30,10 @@ export const CategoryMutationPanel = ({
                                           selectedCategory = null,
                                           onSelectCategory,
                                       }: CategoryMutationPanelProps) => {
-    const [name, setName] = useState("");
-    const [urlSlug, setUrlSlug] = useState("");
-    const [priority, setPriority] = useState<number>(0);
-    const [parentId, setParentId] = useState<number | null>(null);
+    const [name, setName] = useState(selectedCategory?.name ?? "");
+    const [urlSlug, setUrlSlug] = useState(selectedCategory?.urlSlug ?? "");
+    const [priority, setPriority] = useState<number>(selectedCategory?.priority ?? 0);
+    const [parentId, setParentId] = useState<number | null>(selectedCategory?.parentId ?? null);
 
     const categoryOptions = useMemo(
         () => mapCategoriesToOptions(categories, selectedCategory?.id ?? null),
@@ -53,7 +53,12 @@ export const CategoryMutationPanel = ({
             <div className="flex flex-wrap items-center justify-between gap-2 border-b border-sand/70 pb-3">
                 <div>
                     <h2 className="text-sm font-semibold text-olive-dark">
-                        {selectedCategory ? `Редагування: ${selectedCategory.name}` : "Керування категорією"}
+                        {selectedCategory ?
+                            <span>
+                                Редагування: {selectedCategory.name}
+                                <span className="text-olive/65"> id:{selectedCategory.id}</span>
+                            </span>
+                            : "Керування категорією"}
                     </h2>
                     <p className="text-xs text-olive/65">
                         Заповніть форму для створення або повного оновлення (PUT)
@@ -111,6 +116,7 @@ export const CategoryMutationPanel = ({
                         <input
                             id="cat-priority"
                             type="number"
+                            min="0"
                             value={priority}
                             onChange={(e) => setPriority(Number(e.target.value))}
                             className="w-full rounded-full border border-sand hover:border-olive-light bg-white px-4 py-2.5 text-sm text-olive-dark outline-none transition focus:border-olive"
@@ -136,7 +142,8 @@ export const CategoryMutationPanel = ({
                 <div className="flex flex-wrap items-center justify-end gap-2 border-t border-sand/70 pt-3">
                     <button
                         type="button"
-                        className="cursor-pointer rounded-full bg-olive px-4 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light"
+                        disabled={!!selectedCategory}
+                        className="cursor-pointer rounded-full bg-olive px-4 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         Додати
                     </button>
@@ -144,7 +151,7 @@ export const CategoryMutationPanel = ({
                     <button
                         type="button"
                         disabled={!selectedCategory}
-                        className="cursor-pointer rounded-full border border-olive/40 bg-white px-4 py-2.5 text-xs font-medium text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-45"
+                        className="cursor-pointer rounded-full border border-olive/40 bg-white px-4 py-2.5 text-xs font-medium text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         Редагувати
                     </button>
@@ -152,7 +159,7 @@ export const CategoryMutationPanel = ({
                     <button
                         type="button"
                         disabled={!selectedCategory}
-                        className="cursor-pointer rounded-full border border-danger/30 bg-white px-4 py-2.5 text-xs font-medium text-danger transition hover:bg-danger/10 disabled:cursor-not-allowed disabled:opacity-45"
+                        className="cursor-pointer rounded-full border border-danger/30 bg-white px-4 py-2.5 text-xs font-medium text-danger transition hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         Видалити
                     </button>

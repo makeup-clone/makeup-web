@@ -8,6 +8,7 @@ interface CategoryTreeItemProps {
     forceOpen?: boolean;
     onDelete?: (category: ICategory) => void;
     deletingId?: number | bigint | null;
+    setSelectedCategory?: (category: ICategory) => void;
 }
 
 const CategoryTreeItem = ({
@@ -16,15 +17,21 @@ const CategoryTreeItem = ({
                               forceOpen = false,
                               onDelete,
                               deletingId = null,
+                              setSelectedCategory,
                           }: CategoryTreeItemProps) => {
     const [isOpen, setIsOpen] = useState(level === 0);
     const hasChildren = category.children.length > 0;
     const expanded = hasChildren && (isOpen || forceOpen);
     const isDeleting = deletingId !== null && deletingId === category.id;
 
+    const handleSelect = () => {
+        setSelectedCategory?.(category);
+    };
+
     return (
         <li>
-            <div className="group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
+            <div onClick={setSelectedCategory ? handleSelect : undefined}
+                className="cursor-pointer group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
                 <button
                     type="button"
                     onClick={() => setIsOpen((prev) => !prev)}
@@ -78,6 +85,7 @@ const CategoryTreeItem = ({
                             forceOpen={forceOpen}
                             onDelete={onDelete}
                             deletingId={deletingId}
+                            setSelectedCategory={setSelectedCategory}
                         />
                     ))}
                 </ul>

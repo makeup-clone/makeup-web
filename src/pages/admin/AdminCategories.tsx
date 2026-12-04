@@ -26,14 +26,14 @@ const StatCard = ({ label, value }: { label: string; value: number }) => (
 
 const AdminCategories = () => {
     const { data: categories = [], isLoading, isFetching, isError, refetch } = useGetCategoriesQuery();
-    const [search, setSearch] = useState("");
+    const [deleteCategory] = useDeleteCategoryMutation();
 
+    const [search, setSearch] = useState("");
     const term = search.trim().toLowerCase();
     const visible = useMemo(() => (term ? filterTree(categories, term) : categories), [categories, term]);
     const total = useMemo(() => countCategories(categories), [categories]);
-
+    const [selectedCategory, setSelectedCategory] = useState<ICategory | null>(null);
     const [deletingId, setDeletingId] = useState<number | null>(null);
-    const [deleteCategory] = useDeleteCategoryMutation();
 
     const handleDeleteCategory = async (category: ICategory) => {
         const confirmed = window.confirm(`Видалити категорію «${category.name}»?`);
@@ -73,7 +73,11 @@ const AdminCategories = () => {
                 <StatCard label="Підкатегорій" value={total - categories.length}/>
             </div>
 
-            <CategoryMutationPanel categories={categories}/>
+            <CategoryMutationPanel
+                key={selectedCategory?.id ?? "new"}
+                categories={categories}
+                selectedCategory={selectedCategory}
+                onSelectCategory={setSelectedCategory}/>
 
             <div className="mt-6 overflow-hidden rounded-xl border border-sand bg-white">
                 <div className="flex items-center gap-2 border-b border-sand bg-cream px-4 py-3">
@@ -106,7 +110,14 @@ const AdminCategories = () => {
                 {!isLoading && !isError && visible.length > 0 && (
                     <ul>
                         {visible.map((category) => (
-                            <CategoryTreeItem key={category.id} category={category} forceOpen={Boolean(term)} onDelete={handleDeleteCategory} deletingId={deletingId}/>
+                            <CategoryTreeItem
+                                key={category.id}
+                                category={category}
+                                forceOpen={Boolean(term)}
+                                onDelete={handleDeleteCategory}
+                                deletingId={deletingId}
+                                setSelectedCategory={setSelectedCategory}
+                            />
                         ))}
                     </ul>
                 )}
