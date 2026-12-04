@@ -17,7 +17,7 @@ const UserActions = () => {
     const btnContainer = useRef<HTMLDivElement | null>(null);
 
     const btns = [
-        { key: '1',label: <div>
+        { key: '1', title: isAuthenticated ? "Меню профілю" : "Увійти", label: <div>
                 <img src={profile3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
             </div>,
             onClick: () => {
@@ -28,12 +28,12 @@ const UserActions = () => {
             }
         },
         {
-            key: '2', label: <div>
+            key: '2', title: "Фаворити", label: <div>
                 <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
             </div>
         },
         {
-            key: '3', label: <div>
+            key: '3', title: "Кошик", label: <div>
                 <img src={shopping3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
             </div>
         },
@@ -45,13 +45,13 @@ const UserActions = () => {
                 {btns.map((btn) => (
                     btn.key === "1" ? (
                         <div ref={btnContainer} key={btn.key} className="relative flex items-center">
-                            <UserActionBtn onClick={btn.onClick}>
+                            <UserActionBtn onClick={btn.onClick} title={btn.title}>
                                 {btn.label}
                             </UserActionBtn>
                             <ProfileMenu ref={btnContainer}/>
                         </div>
                     ) : (
-                        <UserActionBtn key={btn.key} onClick={btn.onClick}>
+                        <UserActionBtn key={btn.key} onClick={btn.onClick} title={btn.title}>
                             {btn.label}
                         </UserActionBtn>
                     )
