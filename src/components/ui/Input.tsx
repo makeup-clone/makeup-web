@@ -9,9 +9,11 @@ interface AuthInputProps
     containerClassName?: string;
     labelClassName?: string;
     shakeKey?: number;
+    disableErrors?: boolean;
+    disableFocusRing?: boolean;
 }
 
-export const AuthInput = ({
+export const Input = ({
                               label,
                               id,
                               error,
@@ -20,6 +22,8 @@ export const AuthInput = ({
                               containerClassName = "",
                               labelClassName = "",
                               shakeKey,
+                              disableErrors,
+                              disableFocusRing,
                               ...inputProps
                           }: AuthInputProps) => {
     const generatedId = useId();
@@ -44,6 +48,16 @@ export const AuthInput = ({
     ]
         .filter(Boolean)
         .join(" ") || undefined;
+
+    const focusRingClass = disableFocusRing
+        ? ""
+        : hasError
+            ? "focus:inset-ring-1 focus:inset-ring-red-500"
+            : "focus:inset-ring-1 focus:inset-ring-black";
+
+    const borderClass = hasError
+        ? "border-red-500"
+        : "border-black";
 
     return (
         <div className={`flex flex-col gap-1.5 ${containerClassName}`}>
@@ -71,15 +85,14 @@ export const AuthInput = ({
                     id={inputId}
                     aria-invalid={hasError}
                     aria-describedby={describedBy}
-                    className={`h-11 w-full rounded-full border bg-white px-4 text-sm text-black outline-none transition-colors autofill:shadow-[inset_0_0_0_1000px_var(--color-cream-light)] ${
-                        hasError
-                            ? "border-red-500 focus:inset-ring-1 focus:inset-ring-red-500"
-                            : "border-black focus:inset-ring-1 focus:inset-ring-black"
-                    } ${className}`}
+                    className={`h-11 w-full rounded-full border bg-white px-4 text-sm text-olive-dark outline-none transition-colors autofill:shadow-[inset_0_0_0_1000px_var(--color-cream-light)]
+                     ${borderClass}
+                     ${focusRingClass}
+                     ${className}`}
                     {...inputProps}
                 />
 
-                {hasError && (
+                {hasError && !disableErrors && (
                     <p
                         id={errorId}
                         role="alert"

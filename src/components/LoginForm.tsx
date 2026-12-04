@@ -1,5 +1,5 @@
 import {type SyntheticEvent, useState} from "react";
-import {AuthInput} from "./ui/AuthInput.tsx";
+import {Input} from "./ui/Input.tsx";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {loginSchema} from "../validation/auth/loginSchema.ts";
 import {z} from "zod";
@@ -131,7 +131,7 @@ export const LoginForm = ({
 
             {/* Основна форма входу за email і паролем */}
             <form onSubmit={handleSubmit} noValidate className="flex flex-col">
-                <AuthInput
+                <Input
                     label="Електронна пошта"
                     type="email"
                     autoComplete="email"
@@ -145,7 +145,7 @@ export const LoginForm = ({
                     shakeKey={shakeKey}
                 />
 
-                <AuthInput
+                <Input
                     containerClassName="mt-4"
                     label="Пароль"
                     type="password"
