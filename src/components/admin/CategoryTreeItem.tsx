@@ -1,6 +1,6 @@
 import {useState} from "react";
 import {ChevronRight, Folder, FolderOpen, Trash2} from "lucide-react";
-import type {ICategory} from "../../interfaces/ICategory.ts";
+import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 
 interface CategoryTreeItemProps {
     category: ICategory;
@@ -34,7 +34,10 @@ const CategoryTreeItem = ({
                 className="cursor-pointer group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
                 <button
                     type="button"
-                    onClick={() => setIsOpen((prev) => !prev)}
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        setIsOpen((prev) => !prev)
+                    }}
                     disabled={!hasChildren}
                     aria-label={expanded ? "Згорнути" : "Розгорнути"}
                     className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-olive transition hover:bg-sand disabled:invisible"
@@ -51,28 +54,36 @@ const CategoryTreeItem = ({
                     <p className="truncate font-manrope text-xs text-olive/60">/{category.urlSlug}</p>
                 </div>
 
-                {hasChildren && (
-                    <span className="hidden rounded-full bg-cream px-2.5 py-0.5 font-manrope text-xs text-olive sm:inline">
+                <div className="flex shrink-0 items-center gap-2 sm:gap-5">
+                    {hasChildren && (
+                        <span className="hidden rounded-full bg-cream px-2.5 py-0.5 sm:me-5 font-manrope text-xs text-olive sm:inline">
                         {category.children?.length} підкат.
                     </span>
-                )}
+                    )}
 
-                {onDelete && (
-                    <button
-                        type="button"
-                        onClick={() => onDelete(category)}
-                        disabled={isDeleting}
-                        aria-label={`Видалити категорію ${category.name}`}
-                        title="Видалити"
-                        className="group-hover:opacity-100 opacity-0 size-9 shrink-0 cursor-pointer flex items-center justify-center rounded-full text-olive transition hover:bg-sand hover:text-olive-dark disabled:cursor-not-allowed disabled:opacity-70"
-                    >
-                        <Trash2 className="size-4"/>
-                    </button>
-                )}
+                    {onDelete && (
+                        <button
+                            type="button"
+                            onClick={(e) => {
+                                e.stopPropagation();
+                                onDelete(category)
+                            }}
+                            disabled={isDeleting}
+                            aria-label={`Видалити категорію ${category.name}`}
+                            title="Видалити"
+                            className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-olive transition hover:bg-sand hover:text-olive-dark disabled:cursor-not-allowed ${
+                                isDeleting ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus:opacity-100"
+                            }`}
+                        >
+                            <Trash2 className="size-4"/>
+                        </button>
+                    )}
 
-                <span className="w-16 shrink-0 text-right font-manrope text-xs text-olive/70">
+                    <span className="shrink-0 text-right font-manrope text-xs text-olive/70">
                     #{category.priority}
                 </span>
+                </div>
+
             </div>
 
             {expanded && (

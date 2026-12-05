@@ -1,7 +1,7 @@
-import {useMemo, useState} from "react";
+import {useMemo, useRef, useState} from "react";
 import {RefreshCw, Search} from "lucide-react";
 import {useGetCategoriesQuery} from "../../apis/categoryApi.ts";
-import type {ICategory} from "../../interfaces/ICategory.ts";
+import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 import CategoryTreeItem from "../../components/admin/CategoryTreeItem.tsx";
 import {useDeleteCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
 import {CategoryMutationPanel} from "../../components/admin/CategoryMutationPanel.tsx";
@@ -34,6 +34,22 @@ const AdminCategories = () => {
     const total = useMemo(() => countCategories(categories), [categories]);
     const [selectedCategory, setSelectedCategory] = useState<ICategory | null>(null);
     const [deletingId, setDeletingId] = useState<number | null>(null);
+    const mutationPanelRef = useRef<HTMLDivElement | null>(null);
+
+    const handleSelectCategory = (category: ICategory | null) => {
+        setSelectedCategory(category);
+    };
+
+    const handleSelectFromTree = (category: ICategory | null) => {
+        setSelectedCategory(category);
+
+        if (category) {
+            mutationPanelRef.current?.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            });
+        }
+    };
 
     const handleDeleteCategory = async (category: ICategory) => {
         const confirmed = window.confirm(`Видалити категорію «${category.name}»?`);
@@ -73,14 +89,15 @@ const AdminCategories = () => {
                 <StatCard label="Підкатегорій" value={total - categories.length}/>
             </div>
 
-            <CategoryMutationPanel
-                key={selectedCategory?.id ?? "new"}
-                categories={categories}
-                selectedCategory={selectedCategory}
-                onSelectCategory={setSelectedCategory}
-                onDelete={handleDeleteCategory}
-                deletingId={deletingId}
-            />
+            <div ref={mutationPanelRef} className="scroll-mt-6">
+                <CategoryMutationPanel
+                    key={selectedCategory?.id ?? "new"}
+                    categories={categories}
+                    selectedCategory={selectedCategory}
+                    onSelectCategory={handleSelectCategory}
+                    onDelete={handleDeleteCategory}
+                />
+            </div>
 
             <div className="mt-6 overflow-hidden rounded-xl border border-sand bg-white">
                 <div className="flex items-center gap-2 border-b border-sand bg-cream px-4 py-3">
@@ -119,7 +136,7 @@ const AdminCategories = () => {
                                 forceOpen={Boolean(term)}
                                 onDelete={handleDeleteCategory}
                                 deletingId={deletingId}
-                                setSelectedCategory={setSelectedCategory}
+                                setSelectedCategory={handleSelectFromTree}
                             />
                         ))}
                     </ul>
