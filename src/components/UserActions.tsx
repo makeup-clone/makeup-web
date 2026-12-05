@@ -2,11 +2,13 @@ import UserActionBtn from "./ui/UserActionBtn.tsx";
 import {useAuthModal} from "../hooks/useAuthModal.ts";
 import {useAuth} from "../hooks/useAuth.ts";
 import {useProfileMenu} from "../hooks/useProfileMenu.ts";
-import {ProfileMenu} from "./ProfileMenu.tsx";
+import {ProfileMenu} from "./modal/ProfileMenu.tsx";
 import {useRef} from "react";
 import heart3Icon from "../assets/heart3-01.svg";
 import profile3Icon from "../assets/profile3-01.svg";
 import shopping3Icon from "../assets/shopping3-01.svg";
+
+const ACTION_BTN_STYLE = "w-7 h-7 sm:w-9 sm:h-9 shrink-0 text-olive";
 
 const UserActions = () => {
     const { openLogin } = useAuthModal();
@@ -15,8 +17,8 @@ const UserActions = () => {
     const btnContainer = useRef<HTMLDivElement | null>(null);
 
     const btns = [
-        { key: '1',label: <div>
-                <img src={profile3Icon} draggable={false} className="w-8 h-8 shrink-0" alt="profile3"/>
+        { key: '1', title: isAuthenticated ? "Меню профілю" : "Увійти", label: <div>
+                <img src={profile3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
             </div>,
             onClick: () => {
                 if (isAuthenticated)
@@ -26,30 +28,30 @@ const UserActions = () => {
             }
         },
         {
-            key: '3', label: <div>
-                <img src={heart3Icon} draggable={false} className="w-9 h-9 shrink-0" alt="heart3"/>
+            key: '2', title: "Фаворити", label: <div>
+                <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
             </div>
         },
         {
-            key: '5', label: <div>
-                <img src={shopping3Icon} draggable={false} className="w-9 h-9 shrink-0" alt="shopping3"/>
+            key: '3', title: "Кошик", label: <div>
+                <img src={shopping3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
             </div>
         },
     ]
 
     return (
         <>
-            <div className={"flex justify-end items-center space-x-4 w-full relative"}>
+            <div className={"flex justify-end items-center space-x-1 sm:space-x-4 w-full relative"}>
                 {btns.map((btn) => (
                     btn.key === "1" ? (
                         <div ref={btnContainer} key={btn.key} className="relative flex items-center">
-                            <UserActionBtn onClick={btn.onClick}>
+                            <UserActionBtn onClick={btn.onClick} title={btn.title}>
                                 {btn.label}
                             </UserActionBtn>
                             <ProfileMenu ref={btnContainer}/>
                         </div>
                     ) : (
-                        <UserActionBtn key={btn.key} onClick={btn.onClick}>
+                        <UserActionBtn key={btn.key} onClick={btn.onClick} title={btn.title}>
                             {btn.label}
                         </UserActionBtn>
                     )

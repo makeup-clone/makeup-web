@@ -1,10 +1,10 @@
 import { type SyntheticEvent, useEffect, useState } from "react";
-import { AuthInput } from "./ui/AuthInput.tsx";
+import { Input } from "./ui/Input.tsx";
 import { StepDots } from "./ui/StepDots.tsx";
 import { CodeInput } from "./ui/CodeInput.tsx";
 import { useAuth } from "../hooks/useAuth.ts";
 import {useConfirmCodeMutation, useRequestCodeMutation} from "../apis/emailVerifacationApi.ts";
-import {step1Schema, step2Schema} from "../validation/auth/emailVerification.ts";
+import {step1Schema, step2Schema} from "../validation/auth/emailVerificationSchema.ts";
 import {z} from "zod";
 import {useRefreshMutation} from "../apis/authApi.ts";
 type VerifyEmailStep = 1 | 2 | 3;
@@ -202,7 +202,7 @@ export const EmailVerificationForm = ({
                         noValidate
                         className="mt-6 flex flex-1 flex-col"
                     >
-                        <AuthInput
+                        <Input
                             label="Електронна пошта"
                             type="email"
                             autoComplete="email"

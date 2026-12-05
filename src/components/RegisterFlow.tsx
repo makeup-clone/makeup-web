@@ -1,5 +1,5 @@
 import {type SyntheticEvent, useState} from "react";
-import {AuthInput} from "./ui/AuthInput.tsx";
+import {Input} from "./ui/Input.tsx";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {StepDots} from "./ui/StepDots.tsx";
 import {useAuthModal} from "../hooks/useAuthModal.ts";
@@ -248,7 +248,7 @@ export const RegisterFlow = ({
                         </h2>
                         {/* Поля 1-го кроку */}
                         <form id="register-step-1" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
-                            <AuthInput
+                            <Input
                                 label="Ім'я"
                                 type="text"
                                 autoComplete="given-name"
@@ -261,7 +261,7 @@ export const RegisterFlow = ({
                                 shakeKey={shakeKey}
                             />
 
-                            <AuthInput
+                            <Input
                                 containerClassName="mt-4"
                                 label="Прізвище"
                                 type="text"
@@ -275,7 +275,7 @@ export const RegisterFlow = ({
                                 shakeKey={shakeKey}
                             />
 
-                            <AuthInput
+                            <Input
                                 containerClassName="mt-4"
                                 label="Електронна пошта"
                                 type="email"
@@ -300,7 +300,7 @@ export const RegisterFlow = ({
                         </h2>
                         {/* Поля 2-го кроку */}
                         <form id="register-step-2" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
-                            <AuthInput
+                            <Input
                                 label="Пароль"
                                 type="password"
                                 autoComplete="new-password"
@@ -314,7 +314,7 @@ export const RegisterFlow = ({
                                 shakeKey={shakeKey}
                             />
 
-                            <AuthInput
+                            <Input
                                 containerClassName="mt-4"
                                 label="Підтвердити пароль"
                                 type="password"

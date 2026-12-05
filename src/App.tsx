@@ -1,4 +1,6 @@
-import {Route, Routes} from "react-router";
+import {Navigate, Route, Routes} from "react-router";
+import AdminLayout from "./components/admin/AdminLayout.tsx";
+import AdminCategories from "./pages/admin/AdminCategories.tsx";
 import Layout from "./components/Layout.tsx";
 import Home from "./pages/Home.tsx";
 import Catalog from "./pages/Catalog.tsx";
@@ -44,10 +46,15 @@ function App() {
 
                     <Route element={<AdminRoute/>}>
                         {/*Захищений маршрут від неавторизованих користувачів і тих хто НЕ містить роль - Адмін*/}
+                        <Route path="/admin" element={<AdminLayout/>}>
+                            <Route index element={<Navigate to="categories" replace />} />
+                            <Route path="categories" element={<AdminCategories/>} />
+                        </Route>
                     </Route>
 
                     <Route path="*" element={<NotFound/>} />
                 </Route>
+
             </Routes>
         </>
     )

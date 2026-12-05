@@ -2,7 +2,7 @@ import {z} from "zod";
 
 export const step1Schema = z.object({
     firstName: z.string().trim().min(1, "Введіть ім'я"),
-    lastName: z.string().trim().min(1, "Введіть прізвище"),
+    // lastName: z.string().trim().min(1, "Введіть прізвище"),
     email: z
         .string()
         .trim()

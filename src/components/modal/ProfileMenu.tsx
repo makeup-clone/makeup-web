@@ -1,7 +1,8 @@
 import {type RefObject, useEffect, useRef} from "react";
 import { Link, useNavigate } from "react-router";
-import { useLogoutMutation } from "../apis/authApi.ts";
-import {useProfileMenu} from "../hooks/useProfileMenu.ts";
+import { useLogoutMutation } from "../../apis/authApi.ts";
+import {useProfileMenu} from "../../hooks/useProfileMenu.ts";
+import {useAuth} from "../../hooks/useAuth.ts";
 
 interface ProfileMenuProps {
     profilePath?: string;
@@ -10,6 +11,7 @@ interface ProfileMenuProps {
 
 export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps) => {
     const { isOpen, closeMenu } = useProfileMenu();
+    const { isAdmin } = useAuth();
     const menuRef = useRef<HTMLDivElement | null>(null);
     const navigate = useNavigate();
 
@@ -69,6 +71,17 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
             >
                 Особистий кабінет
             </Link>
+
+            {isAdmin && (
+                <Link
+                    to="/admin"
+                    role="menuitem"
+                    onClick={closeMenu}
+                    className="block border-t border-black/10 px-4 py-3.5 transition hover:bg-cream-light"
+                >
+                    Адмін панель
+                </Link>
+            )}
 
             <div className="border-t border-black/10" />
 
