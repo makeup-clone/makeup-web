@@ -19,8 +19,8 @@ const CategoryTreeItem = ({
                               deletingId = null,
                               setSelectedCategory,
                           }: CategoryTreeItemProps) => {
-    const [isOpen, setIsOpen] = useState(level === 0);
-    const hasChildren = category.children.length > 0;
+    const [isOpen, setIsOpen] = useState(false);
+    const hasChildren = (category.children?.length ?? 0) > 0;
     const expanded = hasChildren && (isOpen || forceOpen);
     const isDeleting = deletingId !== null && deletingId === category.id;
 
@@ -53,7 +53,7 @@ const CategoryTreeItem = ({
 
                 {hasChildren && (
                     <span className="hidden rounded-full bg-cream px-2.5 py-0.5 font-manrope text-xs text-olive sm:inline">
-                        {category.children.length} підкат.
+                        {category.children?.length} підкат.
                     </span>
                 )}
 
@@ -77,7 +77,7 @@ const CategoryTreeItem = ({
 
             {expanded && (
                 <ul className="ml-7 border-l border-sand">
-                    {category.children.map((child) => (
+                    {category.children?.map((child) => (
                         <CategoryTreeItem
                             key={child.id}
                             category={child}

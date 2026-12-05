@@ -1,4 +1,4 @@
-import {type FormEvent, useMemo, useState} from "react";
+import {type FormEvent, useEffect, useMemo, useState} from "react";
 import type {ICategory} from "../../interfaces/ICategory.ts";
 import {SearchableSelect, type SelectOption} from "../ui/SearchableSelect.tsx";
 import {useCreateCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
@@ -11,6 +11,7 @@ interface CategoryMutationPanelProps {
     categories: ICategory[];
     selectedCategory?: ICategory | null;
     onSelectCategory?: (category: ICategory | null) => void;
+    onDelete?: (category: ICategory) => void;
 }
 
 interface CategoryErrors {
@@ -41,29 +42,45 @@ const mapCategoriesToOptions = (
             depth,
             disabled: disabledId !== null && c.id === disabledId,
         },
-        ...mapCategoriesToOptions(c.children, disabledId, depth + 1),
+        ...mapCategoriesToOptions(c.children ?? [], disabledId, depth + 1),
     ]);
 
 export const CategoryMutationPanel = ({
                                           categories,
                                           selectedCategory = null,
                                           onSelectCategory,
+                                          onDelete,
                                       }: CategoryMutationPanelProps) => {
 
 
     const [name, setName] = useState(selectedCategory?.name ?? "");
     const [urlSlug, setUrlSlug] = useState(selectedCategory?.urlSlug ?? "");
-    const [priority, setPriority] = useState<number>(selectedCategory?.priority ?? 1);
+    const [priority, setPriority] = useState<string>(
+        selectedCategory?.priority !== undefined ? String(selectedCategory.priority) : ""
+    );
     const [parentId, setParentId] = useState<number | null>(selectedCategory?.parentId ?? null);
     const [categoryErrors, setCategoryErrors] = useState<CategoryErrors>(INITIAL_CATEGORY_ERRORS);
+    const [submitError, setSubmitError] = useState<string | null>(null);
     const [shakeKey, setShakeKey] = useState(0);
+    const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
-    const [createCategory, { isLoading: isCreating, error: createError}] = useCreateCategoryMutation();
+    const [createCategory, { isLoading: isCreating}] = useCreateCategoryMutation();
 
     const categoryOptions = useMemo(
         () => mapCategoriesToOptions(categories, selectedCategory?.id ?? null),
         [categories, selectedCategory?.id]
     );
+
+
+    useEffect(() => {
+        if (!successMessage) return;
+
+        const timer = window.setTimeout(() => {
+            setSuccessMessage(null);
+        }, 3500);
+
+        return () => window.clearTimeout(timer);
+    }, [successMessage]);
 
     const mapCategoryZodErrors = (error: z.ZodError): Partial<CategoryErrors> => {
         const mapped: Partial<CategoryErrors> = {};
@@ -78,19 +95,26 @@ export const CategoryMutationPanel = ({
         return mapped;
     };
 
+    const clearFieldError = (field: keyof CategoryErrors) => {
+        setCategoryErrors((prev) => ({ ...prev, [field]: undefined }));
+    };
+
     const handleClear = () => {
         setName("");
         setUrlSlug("");
-        setPriority(1);
+        setPriority("");
         setParentId(null);
         onSelectCategory?.(null);
     };
 
     const handleCreate = async () => {
+        setSubmitError(null);
+
+        const parsedPriority = priority.trim() === "" ? Number.NaN : Number(priority);
         const result = categoriesSchema.safeParse({
             name,
             urlSlug,
-            priority: Number.isNaN(priority) ? -1 : priority,
+            priority: parsedPriority,
             parentId,
         });
 
@@ -106,13 +130,42 @@ export const CategoryMutationPanel = ({
             setShakeKey((prev) => prev + 1);
             return;
         }
+
+        setCategoryErrors(INITIAL_CATEGORY_ERRORS);
+
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("urlSlug", urlSlug);
+        formData.append("priority", priority);
+        if (parentId !== null && parentId !== undefined) {
+            formData.append("parentId", String(parentId));
+        }
+
+        try {
+            const created = await createCategory(formData).unwrap();
+            handleClear();
+            setSuccessMessage(
+                created?.name
+                    ? `Категорію «${created.name}» успішно додано`
+                    : "Категорію успішно додано"
+            );
+        } catch (err) {
+
+            const data = (err as { data?: { message?: string | string[]; error?: string } })?.data;
+            const message = Array.isArray(data?.message)
+                ? data.message[0]
+                : data?.message || data?.error || "Виникла помилка при створенні категорією";
+
+            setSubmitError(message);
+            setShakeKey((prev) => prev + 1);
+            return
+        }
     };
 
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         if (!selectedCategory) {
             await handleCreate();
-            console.log(categoryErrors)
         }
     };
 
@@ -150,9 +203,9 @@ export const CategoryMutationPanel = ({
                         <Input
                             className={`bg-white px-4 py-2.5 text-sm text-olive-dark outline-none transition
                                 ${categoryErrors.name ?
-                                "border-red-400" :
-                                "border-sand hover:border-olive-light "
-                            }`}
+                                    "border-red-400" :
+                                    "border-sand hover:border-olive-light"
+                                }`}
                             id="category-name"
                             labelClassName="text-xs font-medium text-olive"
                             placeholder="Обличчя"
@@ -160,7 +213,10 @@ export const CategoryMutationPanel = ({
                             type="text"
                             required
                             value={name}
-                            onChange={(e) => setName(e.target.value)}
+                            onChange={(e) => {
+                                setName(e.target.value);
+                                clearFieldError("name");
+                            }}
                             shakeKey={shakeKey}
                             error={categoryErrors.name}
                             disableErrors={true}
@@ -173,9 +229,9 @@ export const CategoryMutationPanel = ({
                         <Input
                             className={`bg-white px-4 py-2.5 text-sm text-olive-dark outline-none transition
                                 ${categoryErrors.name ?
-                                "border-red-400" :
-                                "border-sand hover:border-olive-light "
-                            }`}
+                                    "border-red-400" :
+                                    "border-sand hover:border-olive-light"
+                                }`}
                             labelClassName="text-xs font-medium text-olive"
                             id="category-slug"
                             placeholder="face-care"
@@ -183,7 +239,10 @@ export const CategoryMutationPanel = ({
                             type="text"
                             required
                             value={urlSlug}
-                            onChange={(e) => setUrlSlug(e.target.value)}
+                            onChange={(e) => {
+                                setUrlSlug(e.target.value);
+                                clearFieldError("urlSlug");
+                            }}
                             shakeKey={shakeKey}
                             error={categoryErrors.urlSlug}
                             disableErrors={true}
@@ -195,17 +254,21 @@ export const CategoryMutationPanel = ({
                     <div>
                         <Input
                             className={`bg-white px-4 py-2.5 text-sm text-olive-dark outline-none transition
-                                ${categoryErrors.priority ?
-                                    "border-red-400" :
-                                    "border-sand hover:border-olive-light "
+                                ${categoryErrors.priority
+                                    ? "border-red-400"
+                                    : "border-sand hover:border-olive-light"
                                 }`}
                             labelClassName="text-xs font-medium text-olive"
+                            id="category-priority"
                             placeholder="1"
                             label="Пріоритет"
                             type="number"
                             min="1"
                             value={priority}
-                            onChange={(e) => setPriority(Number(e.target.value))}
+                            onChange={(e) => {
+                                setPriority(e.target.value);
+                                clearFieldError("priority");
+                            }}
                             shakeKey={shakeKey}
                             error={categoryErrors.priority}
                             disableErrors={true}
@@ -260,10 +323,34 @@ export const CategoryMutationPanel = ({
                             {categoryErrors.parentId}
                         </p>
                     )}
+                    {submitError && (
+                        <p role="alert"
+                           className="mt-1.5 text-xs leading-snug text-red-500"
+                        >
+                            {submitError}
+                        </p>
+                    )}
                 </div>
 
 
                 <div className="flex flex-wrap items-center justify-end gap-2 border-t border-sand/70 pt-3">
+                    {successMessage && (
+                        <div
+                            role="status"
+                            className="me-auto flex items-center justify-between gap-3 rounded-xl border border-emerald-300 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-700"
+                        >
+                            <span>{successMessage}</span>
+                            <button
+                                type="button"
+                                onClick={() => setSuccessMessage(null)}
+                                className="cursor-pointer text-emerald-600 transition hover:text-emerald-900"
+                                aria-label="Закрити повідомлення"
+                            >
+                                ✕
+                            </button>
+                        </div>
+                    )}
+
                     <button
                         type="submit"
                         disabled={!!selectedCategory || isCreating}
@@ -283,8 +370,14 @@ export const CategoryMutationPanel = ({
                     </button>
 
                     <button
-                        type="submit"
+                        type="button"
                         disabled={!selectedCategory || isCreating}
+                        onClick={() => {
+                            if (selectedCategory) {
+                                onDelete?.(selectedCategory);
+                                handleClear()
+                            }
+                        }}
                         className="flex gap-2 items-center cursor-pointer rounded-full border border-danger/30 bg-white px-4 py-2.5 text-xs font-medium text-danger transition hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <Trash size="16"/>

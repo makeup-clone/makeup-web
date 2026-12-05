@@ -7,12 +7,12 @@ import {useDeleteCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
 import {CategoryMutationPanel} from "../../components/admin/CategoryMutationPanel.tsx";
 
 const countCategories = (categories: ICategory[]): number =>
-    categories.reduce((sum, c) => sum + 1 + countCategories(c.children), 0);
+    categories.reduce((sum, c) => sum + 1 + countCategories(c.children ?? []), 0);
 
 // Лишає категорії, у яких назва або slug збігаються з пошуком, разом із їхніми батьками
 const filterTree = (categories: ICategory[], term: string): ICategory[] =>
     categories.flatMap((c) => {
-        const children = filterTree(c.children, term);
+        const children = filterTree(c.children ?? [], term);
         const matches = c.name.toLowerCase().includes(term) || c.urlSlug.toLowerCase().includes(term);
         return matches || children.length > 0 ? [{ ...c, children: matches ? c.children : children }] : [];
     });
@@ -77,7 +77,10 @@ const AdminCategories = () => {
                 key={selectedCategory?.id ?? "new"}
                 categories={categories}
                 selectedCategory={selectedCategory}
-                onSelectCategory={setSelectedCategory}/>
+                onSelectCategory={setSelectedCategory}
+                onDelete={handleDeleteCategory}
+                deletingId={deletingId}
+            />
 
             <div className="mt-6 overflow-hidden rounded-xl border border-sand bg-white">
                 <div className="flex items-center gap-2 border-b border-sand bg-cream px-4 py-3">
