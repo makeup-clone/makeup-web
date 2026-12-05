@@ -1,10 +1,6 @@
 import {baseApi} from "../baseApi.ts";
-import type {ICategory} from "../../interfaces/ICategory.ts";
-
-export interface ICategoryUpdate {
-    id: number;
-    body: FormData;
-}
+import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
+import type {ICategoryUpdate} from "../../interfaces/ICategoty/ICategoryUpdate.ts";
 
 export const adminCategoryApi = baseApi.injectEndpoints({
     endpoints: (build) => ({

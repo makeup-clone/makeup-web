@@ -1,7 +1,7 @@
 import {type FormEvent, useEffect, useMemo, useState} from "react";
-import type {ICategory} from "../../interfaces/ICategory.ts";
+import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 import {SearchableSelect, type SelectOption} from "../ui/SearchableSelect.tsx";
-import {useCreateCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
+import {useCreateCategoryMutation, useUpdateCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
 import {categoriesSchema} from "../../validation/admin/categoriesSchema.ts";
 import {z} from "zod";
 import {Input} from "../ui/Input.tsx";
@@ -65,6 +65,7 @@ export const CategoryMutationPanel = ({
     const [successMessage, setSuccessMessage] = useState<string | null>(null);
 
     const [createCategory, { isLoading: isCreating}] = useCreateCategoryMutation();
+    const [updateCategory, { isLoading: isUpdating}] = useUpdateCategoryMutation();
 
     const categoryOptions = useMemo(
         () => mapCategoriesToOptions(categories, selectedCategory?.id ?? null),
@@ -162,11 +163,92 @@ export const CategoryMutationPanel = ({
         }
     };
 
+    const handleUpdate = async () => {
+        setSubmitError(null);
+
+        const parsedPriority = priority.trim() === "" ? Number.NaN : Number(priority);
+        const result = categoriesSchema.safeParse({
+            name,
+            urlSlug,
+            priority: parsedPriority,
+            parentId,
+        });
+
+        if (!result.success) {
+            setCategoryErrors({
+                name: undefined,
+                urlSlug: undefined,
+                priority: undefined,
+                parentId: undefined,
+                ...mapCategoryZodErrors(result.error),
+            });
+
+            setShakeKey((prev) => prev + 1);
+            return;
+        }
+
+        setCategoryErrors(INITIAL_CATEGORY_ERRORS);
+
+        const formData = new FormData();
+        formData.append("name", name);
+        formData.append("urlSlug", urlSlug);
+        formData.append("priority", priority);
+        if (parentId !== null && parentId !== undefined) {
+            formData.append("parentId", String(parentId));
+        }
+
+        try {
+            if (selectedCategory) {
+                const updated = await updateCategory({id: selectedCategory.id, body:formData}).unwrap();
+                handleClear();
+                // Повідомлення на цей час, для оновлення не будуть працювати,
+                // тому що оновлення працює поки існує selectedCategory,
+                // а коли стається оновлення, відбувається очистка полів,
+                // в тому числі очистка selectedCategory, а коли змінюється selectedCategory,
+                // міняється ключ в компоненті всієї панелі, ця зміна ключа компонента заставляє
+                // перемальовувати всю панель, разом із внутрішніми елементами.
+                // Тому навіть якщо повідомлення про успішне оновлення категорії,
+                // записується та виводиться, воно в цей же момент перемальовується і
+                // онулюється до початкового стейту, тобто до null
+                // TODO: Зробити систему виводу системних повідомлень
+                setSuccessMessage(
+                    updated?.name
+                        ? `Категорію «${updated.name}» успішно оновлено`
+                        : "Категорію успішно оновлено"
+                );
+            }
+        } catch (err) {
+
+            const data = (err as { data?: { message?: string | string[]; error?: string } })?.data;
+            const message = Array.isArray(data?.message)
+                ? data.message[0]
+                : data?.message || data?.error || "Виникла помилка при оновленні категорією";
+
+            setSubmitError(message);
+            setShakeKey((prev) => prev + 1);
+            return
+        }
+    };
+
     const handleSubmit = async (e: FormEvent) => {
         e.preventDefault();
         if (!selectedCategory) {
             await handleCreate();
+        } else if (selectedCategory) {
+            await handleUpdate();
         }
+    };
+
+    const findCategoryById = (items: ICategory[], targetId: number): ICategory | null => {
+        for (const item of items) {
+            if (item.id === targetId) return item;
+
+            if (item.children?.length) {
+                const foundInChildren = findCategoryById(item.children, targetId);
+                if (foundInChildren) return foundInChildren;
+            }
+        }
+        return null;
     };
 
     return (
@@ -184,6 +266,24 @@ export const CategoryMutationPanel = ({
                     <p className="text-xs text-olive/65">
                         Заповніть форму для створення або повного оновлення (PUT)
                     </p>
+                </div>
+
+                <div>
+                    {/*<label className="mb-1 block text-xs font-medium text-olive">*/}
+                    {/*    Батьківська категорія*/}
+                    {/*</label>*/}
+                    <SearchableSelect
+                        options={categoryOptions}
+                        value={selectedCategory?.id ?? null}
+                        onChange={(id) => {
+                            const found = id === null ? null : findCategoryById(categories, id);
+                            onSelectCategory?.(found);
+                        }}
+                        placeholder="Оберіть категорію для редагування"
+                        clearOptionLabel="Не обрано (створення нової)"
+                        className="w-70"
+                        dropDownButtonClassName="px-4 py-2.5 text-xs"
+                    />
                 </div>
 
                 <button
@@ -353,7 +453,7 @@ export const CategoryMutationPanel = ({
 
                     <button
                         type="submit"
-                        disabled={!!selectedCategory || isCreating}
+                        disabled={!!selectedCategory || isCreating || isUpdating}
                         className="flex gap-2 items-center cursor-pointer rounded-full bg-olive px-4 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <CirclePlus size="16"/>
@@ -362,16 +462,16 @@ export const CategoryMutationPanel = ({
 
                     <button
                         type="submit"
-                        disabled={!selectedCategory || isCreating}
+                        disabled={!selectedCategory || isCreating || isUpdating}
                         className="flex gap-2 items-center cursor-pointer rounded-full border border-olive/40 bg-white px-4 py-2.5 text-xs font-medium text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <PencilSparkles size="16"/>
-                        Редагувати
+                        {isCreating ? "Редагування..." : "Редагувати"}
                     </button>
 
                     <button
                         type="button"
-                        disabled={!selectedCategory || isCreating}
+                        disabled={!selectedCategory || isCreating || isUpdating}
                         onClick={() => {
                             if (selectedCategory) {
                                 onDelete?.(selectedCategory);

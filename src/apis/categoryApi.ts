@@ -1,4 +1,4 @@
-import type {ICategory} from "../interfaces/ICategory.ts";
+import type {ICategory} from "../interfaces/ICategoty/ICategory.ts";
 import {baseApi} from "./baseApi.ts";
 
 export const categoryApi = baseApi.injectEndpoints({
