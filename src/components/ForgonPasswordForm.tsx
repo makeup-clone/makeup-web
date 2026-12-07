@@ -6,8 +6,6 @@ import {CodeInput} from "./ui/CodeInput.tsx";
 import {z} from "zod";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {useResetPasswordMutation, useResetPasswordRequestCodeMutation} from "../apis/authApi.ts";
-import {useAuth} from "../hooks/useAuth.ts";
-
 type ResetPasswordStep = 1 | 2 | 3 | 4;
 
 const RESEND_TIMEOUT_SECONDS = 60;
@@ -15,6 +13,8 @@ const RESEND_TIMEOUT_SECONDS = 60;
 interface ForgotPasswordFormProps {
     onBackToLogin: () => void;
     onSuccess: () => void;
+    isAuthenticated?: boolean;
+    initialEmail?: string;
 }
 
 interface ForgotPasswordFormData {
@@ -48,18 +48,21 @@ const INITIAL_ERRORS_DATA: ErrorsForgotPasswordFormData = {
 export const ForgotPasswordForm = ({
                                        onBackToLogin,
                                        onSuccess,
+                                       isAuthenticated = false,
+                                       initialEmail = "",
                                    }: ForgotPasswordFormProps) => {
     const [step, setStep] = useState<ResetPasswordStep>(1);
     const [shakeKey, setShakeKey] = useState(0);
     const [rememberMe, setRememberMe] = useState(false)
     const [resendSeconds, setResendSeconds] = useState(0);
-    const [formData, setFormData] = useState<ForgotPasswordFormData>(INITIAL_DATA);
+    const [formData, setFormData] = useState<ForgotPasswordFormData>(() => ({...INITIAL_DATA, email: initialEmail}));
     const [errorsFormData, setErrorsFormData] = useState<ErrorsForgotPasswordFormData>(INITIAL_ERRORS_DATA);
     const [errors, setErrors] = useState<string | undefined>(undefined);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     const [resetPasswordRequestCode, {isLoading: isCodeSending}] = useResetPasswordRequestCodeMutation();
     const [resetPassword, {isLoading: isResetingPassword}] = useResetPasswordMutation();
-    const {isAuthenticated} = useAuth();
 
     useEffect(() => {
         if (resendSeconds <= 0) return;
@@ -325,7 +328,7 @@ export const ForgotPasswordForm = ({
                     >
                         <Input
                             label="Новий пароль"
-                            type="password"
+                            type={showPassword ? "text" : "password"}
                             autoComplete="new-password"
                             helperText="Пароль має містити мінімум 8 символів"
                             value={formData.newPassword}
@@ -336,12 +339,15 @@ export const ForgotPasswordForm = ({
                             }}
                             error={errorsFormData.newPassword}
                             shakeKey={shakeKey}
+                            isPassword={true}
+                            showPassword={showPassword}
+                            setShowPassword={setShowPassword}
                         />
 
                         <Input
                             containerClassName="mt-4"
                             label="Підтвердити пароль"
-                            type="password"
+                            type={showConfirmPassword ? "text" : "password"}
                             autoComplete="new-password"
                             value={formData.confirmPassword}
                             onChange={(e) => {
@@ -351,6 +357,9 @@ export const ForgotPasswordForm = ({
                             }}
                             error={errorsFormData.confirmPassword}
                             shakeKey={shakeKey}
+                            isPassword={true}
+                            showPassword={showConfirmPassword}
+                            setShowPassword={setShowConfirmPassword}
                         />
 
                         <CheckboxField
@@ -449,7 +458,7 @@ export const ForgotPasswordForm = ({
                         onClick={onSuccess}
                         className="flex mb-10 h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
                     >
-                        На головну
+                        Готово
                     </button>
                 )}
 

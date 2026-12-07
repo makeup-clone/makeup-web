@@ -37,7 +37,7 @@ export const AuthModal = () => {
 
     // Не рендеримо модалку, якщо вона закрита або не задано режим
     if (!isOpen || !mode) {
-        return null;
+        return;
     }
 
     // Фіксуємо успішну авторизацію/реєстрацію та закриваємо модалку
@@ -104,6 +104,8 @@ export const AuthModal = () => {
                     <ForgotPasswordForm
                         onBackToLogin={() => setMode("login")}
                         onSuccess={handleAuthComplete}
+                        isAuthenticated={isAuthenticated}
+                        initialEmail={user?.email}
                     />
                 )}
 
