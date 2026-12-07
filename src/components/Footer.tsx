@@ -36,7 +36,7 @@ const Footer = () => {
                     <div>
                         <Link
                             to="/"
-                            className="inline-block font-bodoni text-3xl tracking-[0.16em] font-stretch-150%  text-cream uppercase"
+                            className="inline-block font-bodoni text-3xl tracking-[0.16em] text-cream uppercase"
                         >
                             UNTOUCHED
                         </Link>

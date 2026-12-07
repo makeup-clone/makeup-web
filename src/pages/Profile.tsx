@@ -115,7 +115,7 @@ const Profile = ({
         .toUpperCase();
 
     return (
-        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
+        <div className="mx-auto max-w-5xl py-8 sm:py-10">
             {/* Верхній блок профілю */}
             <section className="relative overflow-hidden rounded-2xl border border-black/10 bg-cream-light/50 p-6 sm:p-8">
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">

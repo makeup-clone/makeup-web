@@ -1,4 +1,4 @@
-import type {ICategory} from "../interfaces/ICategory.ts";
+import type {ICategory} from "../interfaces/ICategoty/ICategory.ts";
 import {useGetCategoriesQuery} from "../apis/categoryApi.ts";
 
 export const TestCategoryComponent = () => {

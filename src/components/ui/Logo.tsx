@@ -6,7 +6,7 @@ const Logo = () => {
         <>
             <div className={"flex justify-start items-center hover:cursor-pointer"}>
                 <Link to={"/"}>
-                    <img src={logoSrc} className={'max-h-14 max-w-50 select-none'} draggable={false} alt="logo" />
+                    <img src={logoSrc} className="h-auto w-28 max-h-9 sm:w-36 sm:max-h-11 md:w-44 md:max-h-12 lg:max-w-50 lg:max-h-14 select-none object-contain" draggable={false} alt="UNTOUCHED" />
                 </Link>
             </div>
         </>

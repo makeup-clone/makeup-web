@@ -1,5 +1,5 @@
 import {type SyntheticEvent, useEffect, useState} from "react";
-import { AuthInput } from "./ui/AuthInput.tsx";
+import { Input } from "./ui/Input.tsx";
 import {step1Schema, step2Schema, step3Schema} from "../validation/auth/forgotPasswordSchema.ts";
 import {StepDots} from "./ui/StepDots.tsx";
 import {CodeInput} from "./ui/CodeInput.tsx";
@@ -244,7 +244,7 @@ export const ForgotPasswordForm = ({
                         noValidate
                         className="mt-6 flex flex-1 flex-col"
                     >
-                        <AuthInput
+                        <Input
                             label="Електронна пошта"
                             type="email"
                             autoComplete="email"
@@ -323,7 +323,7 @@ export const ForgotPasswordForm = ({
                         noValidate
                         className="mt-6 flex flex-1 flex-col"
                     >
-                        <AuthInput
+                        <Input
                             label="Новий пароль"
                             type="password"
                             autoComplete="new-password"
@@ -338,7 +338,7 @@ export const ForgotPasswordForm = ({
                             shakeKey={shakeKey}
                         />
 
-                        <AuthInput
+                        <Input
                             containerClassName="mt-4"
                             label="Підтвердити пароль"
                             type="password"

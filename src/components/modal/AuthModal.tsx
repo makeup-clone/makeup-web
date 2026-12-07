@@ -86,28 +86,28 @@ export const AuthModal = () => {
                 </button>
 
                 {/* Перемикання між формою входу та багатоетапною реєстрацією */}
-                {mode === "login" && (
+                {mode === "login" && !isLoading && (
                     <LoginForm
                         onSwitchToRegister={() => setMode("register")}
                         onForgotPassword={() => setMode("forgot-password")}
                     />
                 )}
 
-                {mode === "register" && (
+                {mode === "register" && !isLoading && (
                     <RegisterFlow
                         onSwitchToLogin={() => setMode("login")}
                         onSuccess={handleAuthComplete}
                     />
                 )}
 
-                {mode === "forgot-password" && (
+                {mode === "forgot-password" && !isLoading && (
                     <ForgotPasswordForm
                         onBackToLogin={() => setMode("login")}
                         onSuccess={handleAuthComplete}
                     />
                 )}
 
-                {mode === "email-verification" && (
+                {mode === "email-verification" && !isLoading && (
                     <EmailVerificationForm
                         onSuccess={handleAuthComplete}
                         initialEmail={user?.email}

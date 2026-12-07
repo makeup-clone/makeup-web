@@ -3,8 +3,6 @@ export interface ICategory {
     name: string;
     urlSlug: string;
     priority: number;
-    image: string | null;
-    description: string | null;
     parentId: number | null;
-    children: ICategory[];
+    children?: ICategory[];
 }

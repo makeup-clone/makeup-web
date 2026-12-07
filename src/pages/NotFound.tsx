@@ -9,8 +9,8 @@ const NotFound = () => {
     // const primaryLabel = isAuthenticated ? "До профілю" : "На сторінку входу";
 
     return (
-        <main className="flex min-h-[70vh] flex-col items-center justify-center px-4 text-center">
-            <p className="text-3xl font-bold uppercase tracking-widest text-neutral-400">
+        <main className="flex font-manrope min-h-[70vh] flex-col items-center justify-center px-4 text-center bg-white">
+            <p className="text-5xl font-bodoni font-bold uppercase tracking-widest text-olive">
                 404
             </p>
 
@@ -18,15 +18,15 @@ const NotFound = () => {
                 Сторінку не знайдено
             </h1>
 
-            <p className="mt-2 max-w-md text-sm text-neutral-600">
+            <p className="mt-2 max-w-sm text-sm text-neutral-600">
                 Перевірте адресу або скористайтеся кнопками нижче, щоб повернутися до роботи.
             </p>
 
-            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-1">
                 <button
                     type="button"
                     onClick={() => navigate(-1)}
-                    className="rounded-lg border border-neutral-300 px-4 py-2 text-sm font-medium text-neutral-700 transition hover:bg-neutral-100"
+                    className="cursor-pointer rounded-l-full w-28 px-4 py-2 text-sm font-medium text-olive transition bg-cream-light hover:bg-cream"
                 >
                     Назад
                 </button>
@@ -34,7 +34,7 @@ const NotFound = () => {
                 {!isLoading && (
                     <Link
                         to={"/"}
-                        className="rounded-lg bg-neutral-900 px-4 py-2 text-sm font-medium text-white transition hover:bg-neutral-800"
+                        className="rounded-r-full bg-olive w-28 px-4 py-2 text-sm font-medium text-white transition hover:bg-olive-light"
                     >
                         На головну
                     </Link>
