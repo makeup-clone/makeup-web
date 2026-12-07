@@ -1,4 +1,5 @@
 import {type InputHTMLAttributes, useEffect, useId, useRef} from "react";
+import {Eye, EyeOff} from "lucide-react";
 
 interface AuthInputProps
     extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
@@ -6,11 +7,16 @@ interface AuthInputProps
     id?: string;
     error?: string;
     helperText?: string;
-    containerClassName?: string;
-    labelClassName?: string;
     shakeKey?: number;
     disableErrors?: boolean;
     disableFocusRing?: boolean;
+    isPassword?: boolean;
+    showPassword?: boolean;
+    setShowPassword?: (showPassword: boolean) => void;
+
+    containerClassName?: string;
+    labelClassName?: string;
+    showPasswordBtnClassName?: string;
 }
 
 export const Input = ({
@@ -24,6 +30,10 @@ export const Input = ({
                               shakeKey,
                               disableErrors,
                               disableFocusRing,
+                              isPassword,
+                              showPassword,
+                              setShowPassword,
+                              showPasswordBtnClassName,
                               ...inputProps
                           }: AuthInputProps) => {
     const generatedId = useId();
@@ -81,16 +91,42 @@ export const Input = ({
                 ref={containerRef}
                 className={`flex flex-col gap-1.5`}
             >
-                <input
-                    id={inputId}
-                    aria-invalid={hasError}
-                    aria-describedby={describedBy}
-                    className={`h-11 w-full rounded-full border bg-white px-4 text-sm text-olive-dark outline-none transition-colors autofill:shadow-[inset_0_0_0_1000px_var(--color-cream-light)]
+                <div className='relative'>
+                    <input
+                        id={inputId}
+                        aria-invalid={hasError}
+                        aria-describedby={describedBy}
+                        className={`h-11 w-full rounded-full border bg-white px-4 text-sm text-olive-dark outline-none transition-colors autofill:shadow-[inset_0_0_0_1000px_var(--color-cream-light)]
                      ${borderClass}
                      ${focusRingClass}
                      ${className}`}
-                    {...inputProps}
-                />
+                        {...inputProps}
+                    />
+                    {isPassword &&
+                        <button
+                            type="button"
+                            onClick={() => setShowPassword?.(!showPassword)}
+                            aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
+                            title={showPassword ? "Приховати пароль" : "Показати пароль"}
+                            className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 text-olive/75 transition hover:bg-cream hover:text-olive-dark ${showPasswordBtnClassName}`}
+                        >
+                            <Eye
+                                className={`size-4 transition-all duration-200 ease-out ${
+                                    showPassword
+                                        ? "scale-75 rotate-12 opacity-0"
+                                        : "scale-100 rotate-0 opacity-100"
+                                }`}
+                            />
+                            <EyeOff
+                                className={`absolute top-1.5 size-4 transition-all duration-200 ease-out ${
+                                    showPassword
+                                        ? "scale-100 rotate-0 opacity-100"
+                                        : "scale-75 -rotate-12 opacity-0"
+                                }`}
+                            />
+                        </button>
+                    }
+                </div>
 
                 {hasError && !disableErrors && (
                     <p
