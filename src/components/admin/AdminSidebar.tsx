@@ -1,11 +1,9 @@
 import {Link, NavLink} from "react-router";
-import {ArrowLeft, FolderTree} from "lucide-react";
+import {ArrowLeft, FolderTree, Package} from "lucide-react";
 
 const links = [
     { to: "/admin/categories", label: "Категорії", icon: FolderTree },
-    { to: "/admin/products", label: "Продукти", icon: FolderTree },
-    { to: "/admin/products", label: "Продукти", icon: FolderTree },
-    { to: "/admin/products", label: "Продукти", icon: FolderTree },
+    { to: "/admin/products", label: "Товари", icon: Package },
 ];
 
 const AdminSidebar = () => {
