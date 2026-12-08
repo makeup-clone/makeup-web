@@ -7,7 +7,7 @@ const Layout =()=> {
     return (
         <div className={"flex flex-col min-h-screen"}>
             <Header/>
-            <main className={"px-4 sm:px-8 flex-1"}>
+            <main className={"px-4 sm:px-8 overflow-x-clip flex-1"}>
                 <Outlet />
                 <AuthModal/>
             </main>

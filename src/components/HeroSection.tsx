@@ -1,0 +1,138 @@
+import { Link } from "react-router";
+import heroSerum from "../assets/hero-serum.webp";
+import heroPerfume from "../assets/hero-perfume.webp";
+import heroBodycare from "../assets/hero-bodycare.webp";
+import heroModel from "../assets/hero-model.webp";
+import {ArrowLeft} from "lucide-react";
+
+interface PreviewItem {
+    id: string;
+    src: string;
+    alt: string;
+    to: string;
+}
+
+const PREVIEW_ITEMS: PreviewItem[] = [
+    {
+        id: "skincare",
+        src: heroSerum,
+        alt: "Засоби для догляду за шкірою",
+        to: "/catalog?category=skincare",
+    },
+    {
+        id: "perfume",
+        src: heroPerfume,
+        alt: "Парфумерія",
+        to: "/catalog?category=perfume",
+    },
+    {
+        id: "bodycare",
+        src: heroBodycare,
+        alt: "Засоби для тіла",
+        to: "/catalog?category=body",
+    },
+];
+
+export const HeroSection = () => {
+    return (
+        // <section className="relative overflow-hidden bg-[#EFE6DA] py-10 sm:py-14 lg:py-16">
+        //     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
+        //         <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+        //             {/* Ліва колонка: заголовок, опис, CTA та 3 міні-картки */}
+        //             {/*<div className="relative z-10 lg:col-span-7">*/}
+        //             {/*    <h1 className="font-serif text-4xl leading-[1.05] tracking-tight text-olive sm:text-6xl xl:text-7xl">*/}
+        //             {/*        <span className="block">Краса бути</span>*/}
+        //             {/*        <span className="mt-1 block pl-12 sm:pl-24 md:pl-36 lg:pl-44">*/}
+        //             {/*            Собою*/}
+        //             {/*        </span>*/}
+        //             {/*    </h1>*/}
+        //
+        //             {/*    <p className="mt-6 max-w-md text-sm leading-relaxed text-gray-700 sm:mt-8 sm:text-base">*/}
+        //             {/*        Догляд, макіяж та парфуми від світових брендів — без фільтрів і*/}
+        //             {/*        зайвого. Підберемо засоби саме під ваш тип шкіри і доставимо вже*/}
+        //             {/*        завтра.*/}
+        //             {/*    </p>*/}
+        //
+        //             {/*    <div className="mt-6">*/}
+        //             {/*        <Link*/}
+        //             {/*            to="/catalog"*/}
+        //             {/*            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-olive px-6 text-sm font-medium text-white transition hover:bg-olive-light"*/}
+        //             {/*        >*/}
+        //             {/*            <span>Перейти до каталогу</span>*/}
+        //             {/*            <span aria-hidden="true">*/}
+        //             {/*                <ArrowLeft size={14} className="rotate-180"/>*/}
+        //             {/*            </span>*/}
+        //             {/*        </Link>*/}
+        //             {/*    </div>*/}
+        //
+        //             {/*    /!* Нижній ряд із 3 прев'ю *!/*/}
+        //             {/*    <div className="mt-10 grid max-w-md grid-cols-3 gap-4 sm:mt-14 sm:gap-5">*/}
+        //             {/*        {PREVIEW_ITEMS.map((item) => (*/}
+        //             {/*            <Link*/}
+        //             {/*                key={item.id}*/}
+        //             {/*                to={item.to}*/}
+        //             {/*                className="group relative aspect-square overflow-hidden rounded-2xl bg-white/60 shadow-xs transition hover:-translate-y-0.5"*/}
+        //             {/*            >*/}
+        //             {/*                <img*/}
+        //             {/*                    src={item.src}*/}
+        //             {/*                    alt={item.alt}*/}
+        //             {/*                    className="h-full w-full object-cover transition duration-300 group-hover:scale-105"*/}
+        //             {/*                />*/}
+        //             {/*            </Link>*/}
+        //             {/*        ))}*/}
+        //             {/*    </div>*/}
+        //             {/*</div>*/}
+        //
+        //             {/* Права колонка: портрет із декоративною рамкою та оливковим блоком */}
+        //             <div className="absolute min-h-fit">
+        //                 {/* Тонка декоративна рамка зверху зліва */}
+        //                 <div
+        //                     aria-hidden="true"
+        //                     className="pointer-events-none absolute -top-5 -left-4 h-[88%] w-[82%] rounded-3xl border border-olive/40 sm:-top-7 sm:-left-7"
+        //                 />
+        //
+        //                 {/* Суцільний оливковий блок знизу справа */}
+        //                 <div
+        //                     aria-hidden="true"
+        //                     className="pointer-events-none absolute -right-4 -bottom-5 h-[42%] w-[65%] rounded-2xl bg-olive sm:-right-8 sm:-bottom-8"
+        //                 />
+        //
+        //                 {/* Головне фото */}
+        //                 <div className="relative z-10 aspect-4/5 w-full overflow-hidden rounded-3xl bg-stone-200 shadow-sm">
+        //                     <img
+        //                         src={heroModel}
+        //                         alt="Модель із природним макіяжем та доглянутою шкірою"
+        //                         className="h-full w-full object-cover object-top"
+        //                     />
+        //                 </div>
+        //             </div>
+        //         </div>
+        //     </div>
+        // </section>
+
+        <section className="relative min-h-130 w-full sm:min-h-165 lg:min-h-200">
+            {/* Контейнер, який центрується на великих екранах і задає "край" контенту */}
+            <div className="relative mx-auto h-full min-h-130 w-full max-w-6xl px-4 sm:min-h-165 sm:px-8 lg:min-h-200 lg:px-12">
+                <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-4 -bottom-1 z-0 h-110 w-72 sm:right-8 sm:bottom-5 sm:h-135 sm:w-90 lg:right-12 lg:bottom-5 lg:h-165 lg:w-107.5"
+                >
+                    {/* Тонка декоративна рамка зверху зліва */}
+                    <div className="absolute -top-12 -left-12 h-[64%] w-[84%] rounded-2xl border-2 border-olive sm:-top-18 sm:-left-18" />
+
+                    {/* Суцільний оливковий блок знизу справа в межах контейнера */}
+                    <div className="absolute -right-8 -bottom-4 h-[68%] w-[78%] rounded-tr-2xl bg-olive sm:-right-16 sm:-bottom-10 lg:-right-20" />
+
+                    {/* Головне фото */}
+                    <div className="relative z-10 overflow-hidden rounded-2xl bg-stone-200 shadow-sm">
+                        <img
+                            src={heroModel}
+                            alt="hero-model"
+                            className="h-full w-full object-contain object-center"
+                        />
+                    </div>
+                </div>
+            </div>
+        </section>
+    );
+};

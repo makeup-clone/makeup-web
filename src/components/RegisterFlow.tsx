@@ -69,6 +69,8 @@ export const RegisterFlow = ({
     const [acceptTerms, setAcceptTerms] = useState(false);
     const [acceptPersonalData, setAcceptPersonalData] = useState(false);
     const [acceptMarketing, setAcceptMarketing] = useState(false);
+    const [showPassword, setShowPassword] = useState(false);
+    const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
     // Лічильник для перезапуску анімації трясіння без зміни ключа інпуту
     const [shakeKey, setShakeKey] = useState(0);
@@ -302,7 +304,7 @@ export const RegisterFlow = ({
                         <form id="register-step-2" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
                             <Input
                                 label="Пароль"
-                                type="password"
+                                type={showPassword ? "text" : "password"}
                                 autoComplete="new-password"
                                 helperText="Пароль має містити мінімум 8 символів"
                                 value={formData.password}
@@ -312,12 +314,15 @@ export const RegisterFlow = ({
                                 }}
                                 error={errorsFormData.password}
                                 shakeKey={shakeKey}
+                                isPassword={true}
+                                showPassword={showPassword}
+                                setShowPassword={setShowPassword}
                             />
 
                             <Input
                                 containerClassName="mt-4"
                                 label="Підтвердити пароль"
-                                type="password"
+                                type={showConfirmPassword ? "text" : "password"}
                                 autoComplete="new-password"
                                 value={formData.confirmPassword}
                                 onChange={(e) => {
@@ -326,6 +331,9 @@ export const RegisterFlow = ({
                                 }}
                                 error={errorsFormData.confirmPassword}
                                 shakeKey={shakeKey}
+                                isPassword={true}
+                                showPassword={showConfirmPassword}
+                                setShowPassword={setShowConfirmPassword}
                             />
 
                             <CheckboxField

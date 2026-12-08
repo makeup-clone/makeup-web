@@ -40,7 +40,8 @@ const CategoryTreeItem = ({
                     }}
                     disabled={!hasChildren}
                     aria-label={expanded ? "Згорнути" : "Розгорнути"}
-                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center rounded text-olive transition hover:bg-sand disabled:invisible"
+                    title={expanded ? "Згорнути" : "Розгорнути"}
+                    className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-olive transition hover:bg-sand disabled:invisible"
                 >
                     <ChevronRight className={`size-4 transition-transform ${expanded ? "rotate-90" : ""}`}/>
                 </button>

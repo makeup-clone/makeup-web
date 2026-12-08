@@ -44,6 +44,7 @@ export const LoginForm = ({
     const [errors, setErrors] = useState<LoginErrors>(INITIAL_LOGIN_ERRORS);
     const [rememberMe, setRememberMe] = useState(false);
     const [shakeKey, setShakeKey] = useState(0);
+    const [showPassword, setShowPassword] = useState(false);
 
     const [isEmailSubmitting, setIsEmailSubmitting] = useState(false);
     const [isGoogleLoggingIn, setIsGoogleLoggingIn] = useState(false);
@@ -148,7 +149,7 @@ export const LoginForm = ({
                 <Input
                     containerClassName="mt-4"
                     label="Пароль"
-                    type="password"
+                    type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     required
                     value={formData.password}
@@ -158,6 +159,9 @@ export const LoginForm = ({
                     }}
                     error={errors.password}
                     shakeKey={shakeKey}
+                    isPassword={true}
+                    showPassword={showPassword}
+                    setShowPassword={setShowPassword}
                 />
 
                 {/* Кнопка відновлення пароля */}

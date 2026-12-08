@@ -222,7 +222,7 @@ const Profile = ({
                         <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
                     </div>
                     <p className="mt-3 text-2xl font-medium text-gray-900">
-                        {user.roles?.includes("admin") ? "Адміністратор" : "Користувач"}
+                        {user.roles?.includes("Admin") ? "Адміністратор" : "Користувач"}
                     </p>
                     <p className="mt-1 text-xs text-gray-500">
                         Стандартний доступ до кабінету
