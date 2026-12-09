@@ -110,21 +110,22 @@ export const HeroSection = () => {
         //     </div>
         // </section>
 
-        <section className="relative min-h-130 w-full sm:min-h-165 lg:min-h-200">
+        <section className="mt-18 relative min-h-130 w-full sm:min-h-165 lg:min-h-179">
             {/* Контейнер, який центрується на великих екранах і задає "край" контенту */}
-            <div className="relative mx-auto h-full min-h-130 w-full max-w-6xl px-4 sm:min-h-165 sm:px-8 lg:min-h-200 lg:px-12">
+            <div className="relative mx-auto h-full min-h-130 w-full max-w-6xl sm:min-h-165 lg:min-h-179">
+                {/*Фонове зображення*/}
                 <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute right-4 -bottom-1 z-0 h-110 w-72 sm:right-8 sm:bottom-5 sm:h-135 sm:w-90 lg:right-12 lg:bottom-5 lg:h-165 lg:w-107.5"
+                    className="pointer-events-none absolute right-4 -bottom-1 z-0 h-110 w-72 sm:right-8 sm:bottom-0 sm:h-135 sm:w-90 lg:right-12 lg:h-165 lg:w-107.5"
                 >
                     {/* Тонка декоративна рамка зверху зліва */}
-                    <div className="absolute -top-12 -left-12 h-[64%] w-[84%] rounded-2xl border-2 border-olive sm:-top-18 sm:-left-18" />
+                    <div className="absolute -top-12 -left-12 h-[64%] w-[78%] rounded-2xl border-2 border-olive sm:-top-14 sm:-left-12" />
 
                     {/* Суцільний оливковий блок знизу справа в межах контейнера */}
-                    <div className="absolute -right-8 -bottom-4 h-[68%] w-[78%] rounded-tr-2xl bg-olive sm:-right-16 sm:-bottom-10 lg:-right-20" />
+                    <div className="absolute -right-8 -bottom-4 h-[64%] w-[78%] rounded-tr-2xl bg-olive sm:-right-16 sm:-bottom-5 lg:-right-20" />
 
                     {/* Головне фото */}
-                    <div className="relative z-10 overflow-hidden rounded-2xl bg-stone-200 shadow-sm">
+                    <div className="relative z-10 overflow-hidden rounded-2xl bg-transparent shadow-sm">
                         <img
                             src={heroModel}
                             alt="hero-model"
