@@ -1,9 +1,10 @@
-import { Link } from "react-router";
 import heroSerum from "../assets/hero-serum.webp";
 import heroPerfume from "../assets/hero-perfume.webp";
 import heroBodycare from "../assets/hero-bodycare.webp";
 import heroModel from "../assets/hero-model.webp";
 import {ArrowLeft} from "lucide-react";
+import {Button} from "./ui/Button.tsx";
+import {useNavigate} from "react-router";
 
 interface PreviewItem {
     id: string;
@@ -34,6 +35,7 @@ const PREVIEW_ITEMS: PreviewItem[] = [
 ];
 
 export const HeroSection = () => {
+    const navigate = useNavigate();
     return (
         // <section className="relative overflow-hidden bg-[#EFE6DA] py-10 sm:py-14 lg:py-16">
         //     <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-10">
@@ -113,23 +115,39 @@ export const HeroSection = () => {
         <section className="mt-6 sm:mt-12 lg:mt-18 relative min-h-121 w-full sm:min-h-149 lg:min-h-179">
             {/* Контейнер, який центрується на великих екранах і задає "край" контенту */}
             <div className="relative mx-auto h-full min-h-121 w-full max-w-6xl sm:min-h-149 lg:min-h-179">
-                {/*<div className="relative z-10">*/}
-                {/*    <h1 className="font-bodoni text-olive leading-tight">*/}
-                {/*        <span className="leading-none lg:text-8xl">Краса бути</span>*/}
-                {/*        <span className="leading-none lg:text-[11rem] block ms-64">Собою</span>*/}
-                {/*    </h1>*/}
-                {/*</div>*/}
 
+                {/*Заголовок*/}
                 <div className="relative z-10 lg:max-w-[58%]">
                     <h1 className="font-bodoni text-olive leading-none">
-                        <span className="block text-[clamp(1.5rem,5.5vw,5rem)] sm:text-[clamp(2rem,5.5vw,5rem)] lg:text-[clamp(3.75rem,6.5vw,6rem)]">
+                        <span className="block text-[clamp(1.5rem,5.5vw,5rem)] sm:text-[clamp(2rem,5.5vw,5rem)] lg:text-[clamp(3.75rem,7vw,6rem)]">
                             Краса бути
                         </span>
                         <span
-                            className="block ms-[clamp(4rem,14vw,14rem)] text-[clamp(3.5rem,10vw,13rem)] sm:ms-[clamp(4rem,14vw,14rem)] sm:text-[clamp(4rem,11vw,13rem)] lg:ms-[clamp(12rem,16vw,16rem)] lg:text-[clamp(5rem,11vw,11rem)]">
+                            className="block ms-[clamp(4rem,14vw,14rem)] text-[clamp(3.5rem,10vw,13rem)] sm:ms-[clamp(4rem,14vw,14rem)] sm:text-[clamp(4rem,11vw,13rem)] lg:ms-[clamp(12rem,18vw,16rem)] lg:text-[clamp(5rem,13vw,11rem)]">
                             Собою
                         </span>
                     </h1>
+                </div>
+
+                {/*Опис*/}
+                <div className="relative z-10 font-bodoni">
+                    <p className="mt-6 sm:mt-10 max-w-[42%] text-sm sm:text-base lg:max-w-97 lg:text-lg leading-relaxed text-olive-dark">
+                        Догляд, макіяж та парфуми від світових брендів — без фільтрів і
+                        зайвого. Підберемо засоби саме під ваш тип шкіри і доставимо вже
+                        завтра.
+                    </p>
+                </div>
+
+                {/*Перехід до каталогу*/}
+                <div className="relative z-10">
+                    <Button
+                        onClick={() => navigate("/catalog")}
+                        className="mt-4 sm:px-5 h-9 sm:h-10 sm:mt-6">
+                        <div className="flex font-manrope text-sm items-center gap-1.5">
+                            <span className="text-xs sm:text-sm">Перейти до каталогу</span>
+                            <span><ArrowLeft size="14" className="rotate-180"/></span>
+                        </div>
+                    </Button>
                 </div>
 
                 {/*Фонове зображення*/}
