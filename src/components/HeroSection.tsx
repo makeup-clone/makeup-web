@@ -110,19 +110,38 @@ export const HeroSection = () => {
         //     </div>
         // </section>
 
-        <section className="mt-18 relative min-h-130 w-full sm:min-h-165 lg:min-h-179">
+        <section className="mt-6 sm:mt-12 lg:mt-18 relative min-h-121 w-full sm:min-h-149 lg:min-h-179">
             {/* Контейнер, який центрується на великих екранах і задає "край" контенту */}
-            <div className="relative mx-auto h-full min-h-130 w-full max-w-6xl sm:min-h-165 lg:min-h-179">
+            <div className="relative mx-auto h-full min-h-121 w-full max-w-6xl sm:min-h-149 lg:min-h-179">
+                {/*<div className="relative z-10">*/}
+                {/*    <h1 className="font-bodoni text-olive leading-tight">*/}
+                {/*        <span className="leading-none lg:text-8xl">Краса бути</span>*/}
+                {/*        <span className="leading-none lg:text-[11rem] block ms-64">Собою</span>*/}
+                {/*    </h1>*/}
+                {/*</div>*/}
+
+                <div className="relative z-10 lg:max-w-[58%]">
+                    <h1 className="font-bodoni text-olive leading-none">
+                        <span className="block text-[clamp(1.5rem,5.5vw,5rem)] sm:text-[clamp(2rem,5.5vw,5rem)] lg:text-[clamp(3.75rem,6.5vw,6rem)]">
+                            Краса бути
+                        </span>
+                        <span
+                            className="block ms-[clamp(4rem,14vw,14rem)] text-[clamp(3.5rem,10vw,13rem)] sm:ms-[clamp(4rem,14vw,14rem)] sm:text-[clamp(4rem,11vw,13rem)] lg:ms-[clamp(12rem,16vw,16rem)] lg:text-[clamp(5rem,11vw,11rem)]">
+                            Собою
+                        </span>
+                    </h1>
+                </div>
+
                 {/*Фонове зображення*/}
                 <div
                     aria-hidden="true"
                     className="pointer-events-none absolute right-4 -bottom-1 z-0 h-110 w-72 sm:right-8 sm:bottom-0 sm:h-135 sm:w-90 lg:right-12 lg:h-165 lg:w-107.5"
                 >
                     {/* Тонка декоративна рамка зверху зліва */}
-                    <div className="absolute -top-12 -left-12 h-[64%] w-[78%] rounded-2xl border-2 border-olive sm:-top-14 sm:-left-12" />
+                    <div className="absolute -top-12 -left-12 h-[62%] w-[78%] rounded-2xl border-2 border-olive sm:-top-14 sm:-left-12" />
 
                     {/* Суцільний оливковий блок знизу справа в межах контейнера */}
-                    <div className="absolute -right-8 -bottom-4 h-[64%] w-[78%] rounded-tr-2xl bg-olive sm:-right-16 sm:-bottom-5 lg:-right-20" />
+                    <div className="absolute -right-8 bottom-1 h-[62%] w-[78%] rounded-tr-2xl bg-olive sm:bottom-0 sm:-right-16 lg:-right-20" />
 
                     {/* Головне фото */}
                     <div className="relative z-10 overflow-hidden rounded-2xl bg-transparent shadow-sm">
