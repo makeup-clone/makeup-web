@@ -1,7 +1,7 @@
 import {type InputHTMLAttributes, useEffect, useId, useRef} from "react";
 import {Eye, EyeOff} from "lucide-react";
 
-interface AuthInputProps
+interface InputProps
     extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
     label: string;
     id?: string;
@@ -35,7 +35,7 @@ export const Input = ({
                               setShowPassword,
                               showPasswordBtnClassName,
                               ...inputProps
-                          }: AuthInputProps) => {
+                          }: InputProps) => {
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const errorId = `${inputId}-error`;

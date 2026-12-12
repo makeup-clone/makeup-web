@@ -1,6 +1,8 @@
 import {Navigate, Route, Routes} from "react-router";
 import AdminLayout from "./components/admin/AdminLayout.tsx";
 import AdminCategories from "./pages/admin/AdminCategories.tsx";
+import AdminProducts from "./pages/admin/AdminProducts.tsx";
+import AdminProductEdit from "./pages/admin/AdminProductEdit.tsx";
 import Layout from "./components/Layout.tsx";
 import Home from "./pages/Home.tsx";
 import Catalog from "./pages/Catalog.tsx";
@@ -49,6 +51,9 @@ function App() {
                         <Route path="/admin" element={<AdminLayout/>}>
                             <Route index element={<Navigate to="categories" replace />} />
                             <Route path="categories" element={<AdminCategories/>} />
+                            <Route path="products" element={<AdminProducts/>} />
+                            <Route path="products/new" element={<AdminProductEdit/>} />
+                            <Route path="products/:id" element={<AdminProductEdit/>} />
                         </Route>
                     </Route>
 
