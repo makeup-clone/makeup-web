@@ -277,7 +277,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
                                 disabled={!state.name.trim()}
                                 title="Згенерувати з назви"
                                 aria-label="Згенерувати слаг з назви"
-                                className="flex h-11 cursor-pointer items-center rounded-full border border-sand bg-white px-3 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex h-11 w-11 cursor-pointer items-center rounded-full border border-sand bg-white px-3 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Wand2 className="size-4"/>
                             </button>

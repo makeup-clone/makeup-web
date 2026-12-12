@@ -56,9 +56,9 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
 
     return (
         <div>
-            <div className="flex flex-wrap gap-3">
+            <div className="grid grid-cols-[repeat(auto-fill,128px)] justify-center gap-3.5">
                 {images.map((item, index) => (
-                    <div key={item.key} className="group relative size-28 overflow-hidden rounded-xl border border-sand bg-white">
+                    <div key={item.key} className="group relative size-32 overflow-hidden rounded-xl border border-sand bg-white">
                         <img src={item.url} alt="" className="size-full object-contain"/>
 
                         {index === 0 && (
@@ -77,7 +77,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                             onClick={() => handleRemove(item)}
                             aria-label="Видалити зображення"
                             title="Видалити зображення"
-                            className="absolute right-1.5 top-1.5 cursor-pointer rounded-full bg-white/90 p-1 text-danger transition hover:bg-danger hover:text-white"
+                            className="absolute right-1.5 top-1.5 cursor-pointer rounded-full bg-white/90 p-0.5 text-danger transition hover:bg-danger hover:text-white"
                         >
                             <X className="size-3.5"/>
                         </button>
@@ -88,7 +88,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                                 onClick={() => handleMove(index, -1)}
                                 disabled={index === 0 || images[index - 1].kind !== item.kind}
                                 aria-label="Перемістити ліворуч"
-                                className="cursor-pointer rounded-full bg-white/90 p-1 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
+                                className="cursor-pointer rounded-full bg-cream-light p-0.5 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 <ChevronLeft className="size-3.5"/>
                             </button>
@@ -97,7 +97,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                                 onClick={() => handleMove(index, 1)}
                                 disabled={index === images.length - 1 || images[index + 1].kind !== item.kind}
                                 aria-label="Перемістити праворуч"
-                                className="cursor-pointer rounded-full bg-white/90 p-1 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
+                                className="cursor-pointer rounded-full bg-cream-light  p-0.5 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 <ChevronRight className="size-3.5"/>
                             </button>
@@ -109,7 +109,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                     <button
                         type="button"
                         onClick={() => inputRef.current?.click()}
-                        className="flex size-28 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-olive/40 bg-white text-xs text-olive transition hover:bg-cream"
+                        className="flex size-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-olive/40 bg-white text-xs text-olive transition hover:bg-cream"
                     >
                         <ImagePlus className="size-5"/>
                         Додати
