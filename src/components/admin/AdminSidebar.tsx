@@ -8,8 +8,8 @@ const links = [
 
 const AdminSidebar = () => {
     return (
-        <aside className="flex w-full shrink-0 flex-col md:min-h-screen md:w-64">
-            <nav className="flex flex-1 gap-2 sm:gap-1 overflow-x-auto p-3 sm:pl-1 py-4 md:flex-col">
+        <aside className="flex w-full pt-1 shrink-0 flex-col md:sticky md:top-0 md:h-dvh md:w-64 md:self-start">
+            <nav className="flex flex-1 gap-2 overflow-x-auto p-3 py-4 sm:gap-1 sm:pl-1 md:flex-col md:overflow-y-auto">
                 {links.map(({ to, label, icon: Icon }) => (
                     <NavLink
                         key={to}
@@ -50,7 +50,7 @@ const AdminSidebar = () => {
 
             <Link
                 to="/"
-                className="my-3 me-3 flex items-center gap-2 rounded-r-full px-4 py-2.5 font-manrope text-sm text-cream-light  transition bg-olive hover:bg-olive-light"
+                className="md:sticky md:bottom-3 my-3 me-3 flex items-center gap-2 rounded-r-full px-4 py-2.5 font-manrope text-sm text-cream-light transition bg-olive hover:bg-olive-light"
             >
                 <ArrowLeft className="size-4"/>
                 На сайт
