@@ -72,13 +72,20 @@ const buildFormData = (state: ProductFormState): FormData => {
     fd.append("description", state.description);
     fd.append("directionsForUse", state.directionsForUse);
 
-    state.variants.forEach((v, i) => {
-        if (v.id !== null) fd.append(`variants[${i}].id`, String(v.id));
-        fd.append(`variants[${i}].sku`, v.sku.trim());
-        fd.append(`variants[${i}].volume`, v.volume.trim());
-        fd.append(`variants[${i}].price`, String(Number(v.price)));
-        if (v.oldPrice.trim() !== "") fd.append(`variants[${i}].oldPrice`, String(Number(v.oldPrice)));
-        fd.append(`variants[${i}].quantity`, String(Number(v.quantity)));
+    // Кожен варіант передаємо як окремий JSON-об'єкт.
+    state.variants.forEach((v) => {
+        const variant = {
+            id: v.id,
+            sku: v.sku.trim(),
+            volume: v.volume.trim() || null,
+            price: Number(v.price),
+            oldPrice: v.oldPrice.trim() !== ""
+                ? Number(v.oldPrice)
+                : null,
+            quantity: Number(v.quantity),
+        };
+
+        fd.append("Variants", JSON.stringify(variant));
     });
 
     state.images.forEach((img) => {
