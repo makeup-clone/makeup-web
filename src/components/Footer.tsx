@@ -28,7 +28,7 @@ const Footer = () => {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="mt-5 bg-olive text-cream">
+        <footer className="bg-olive text-cream">
             <div className="mx-auto px-8 pt-14 pb-8">
                 {/* Верхній блок: 4 колонки (ліва ширша під бренд + 3 колонки навігації/контактів) */}
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
