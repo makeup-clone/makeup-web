@@ -82,7 +82,7 @@ const AdminProducts = () => {
                         type="button"
                         onClick={() => refetch()}
                         disabled={isFetching}
-                        className="flex cursor-pointer items-center gap-2 rounded-full border border-olive/40 bg-white px-4 py-2.5 text-sm text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-60"
+                        className="flex cursor-pointer items-center gap-2 rounded-full ring-1 ring-inset ring-sand bg-white px-4 py-2.5 text-sm text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-60"
                     >
                         <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`}/>
                         Оновити
