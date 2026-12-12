@@ -15,7 +15,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     secondary:
         "px-4 rounded-full border border-sand bg-white text-xs text-olive hover:bg-cream",
     soft:
-        "px-4 rounded-l-full bg-cream-light text-sm font-medium text-olive hover:bg-cream",
+        "px-4 rounded-full bg-cream-light text-sm font-medium text-olive hover:bg-cream",
 };
 
 const cn = (...classes: Array<string | false | null | undefined>) =>
