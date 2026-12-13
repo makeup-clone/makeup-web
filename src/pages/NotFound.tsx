@@ -9,7 +9,7 @@ const NotFound = () => {
     // const primaryLabel = isAuthenticated ? "До профілю" : "На сторінку входу";
 
     return (
-        <main className="flex font-manrope min-h-[70vh] flex-col items-center justify-center px-4 text-center bg-white">
+        <div className="flex font-manrope min-h-[70vh] flex-col items-center justify-center px-4 mb-4 text-center bg-white">
             <p className="text-5xl font-bodoni font-bold uppercase tracking-widest text-olive">
                 404
             </p>
@@ -40,7 +40,7 @@ const NotFound = () => {
                     </Link>
                 )}
             </div>
-        </main>
+        </div>
     );
 };
 
