@@ -269,9 +269,6 @@ export const CategoryMutationPanel = ({
                 </div>
 
                 <div>
-                    {/*<label className="mb-1 block text-xs font-medium text-olive">*/}
-                    {/*    Батьківська категорія*/}
-                    {/*</label>*/}
                     <SearchableSelect
                         options={categoryOptions}
                         value={selectedCategory?.id ?? null}
@@ -361,7 +358,7 @@ export const CategoryMutationPanel = ({
                             labelClassName="text-xs font-medium text-olive"
                             id="category-priority"
                             placeholder="1"
-                            label="Пріоритет"
+                            label="Пріоритет *"
                             type="number"
                             min="1"
                             value={priority}
