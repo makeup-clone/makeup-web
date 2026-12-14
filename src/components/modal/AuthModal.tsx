@@ -85,6 +85,12 @@ export const AuthModal = () => {
                     ✕
                 </button>
 
+
+                {isLoading && (
+                    <p>Завантаження авторизації...</p>
+                )}
+
+
                 {/* Перемикання між формою входу та багатоетапною реєстрацією */}
                 {mode === "login" && !isLoading && (
                     <LoginForm

@@ -19,8 +19,8 @@ import {TestCategoryComponent} from "./components/TestCategoryComponent.tsx";
 
 
 function App() {
-    const { user, isLoading } = useAuth();
-    const { openForgotPassword, openEmailVerification } = useAuthModal();
+    const { user, isLoading, isAuthenticated } = useAuth();
+    const { openForgotPassword, openEmailVerification, openLogin } = useAuthModal();
     const [ logout ] = useLogoutMutation();
 
     return (
@@ -30,7 +30,9 @@ function App() {
                     <Route index element={<Home/>} />
                     <Route path="/about-us" element={<AboutUs/>} />
                     <Route path="/contacts" element={<Contacts/>} />
-                    <Route path="/basket" element={<Basket/>} />
+                    <Route path="/basket" element={<Basket isAuthenticated={isAuthenticated}
+                                                           openLogin={openLogin}
+                    />} />
 
                     <Route element={<GuestRoute/>}>
                         {/*Захищений маршрут від авторизованих користувачів*/}
