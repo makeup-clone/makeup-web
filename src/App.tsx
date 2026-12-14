@@ -8,9 +8,10 @@ import Home from "./pages/Home.tsx";
 import Catalog from "./pages/Catalog.tsx";
 import AboutUs from "./pages/AboutUs.tsx";
 import Contacts from "./pages/Contacts.tsx";
-import {AdminRoute, GuestRoute, PrivateRoute} from "./routes/RoutesGuard.tsx";
+import Basket from "./pages/Basket.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Profile from "./pages/Profile.tsx";
+import {AdminRoute, GuestRoute, PrivateRoute} from "./routes/RoutesGuard.tsx";
 import {useAuth} from "./hooks/useAuth.ts";
 import {useAuthModal} from "./hooks/useAuthModal.ts";
 import {useLogoutMutation} from "./apis/authApi.ts";
@@ -29,6 +30,7 @@ function App() {
                     <Route index element={<Home/>} />
                     <Route path="/about-us" element={<AboutUs/>} />
                     <Route path="/contacts" element={<Contacts/>} />
+                    <Route path="/basket" element={<Basket/>} />
 
                     <Route element={<GuestRoute/>}>
                         {/*Захищений маршрут від авторизованих користувачів*/}
