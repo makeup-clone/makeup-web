@@ -13,9 +13,9 @@ const Basket = ({
                 }:BasketProps) => {
     return (
         <section className="bg-white mb-4 font-manrope">
-            <div className="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[70vh]">
+            <div className="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[70vh] px-8">
                 {/*Заголовок*/}
-                <h1 className="text-5xl font-bodoni text-olive mb-12">
+                <h1 className="text-3xl sm:text-5xl mb-6 sm:mb-12 font-bodoni text-olive">
                     Кошик
                 </h1>
 
@@ -24,19 +24,19 @@ const Basket = ({
                     <div className="flex flex-col items-center justify-center">
                         {/*Іконка кошика*/}
                         <div>
-                            <img src={shoppingIcon} draggable={false} className="size-14 sm:size-24" alt="shopping"/>
+                            <img src={shoppingIcon} draggable={false} className="size-14 sm:size-24 select-none" alt="shopping"/>
                         </div>
 
                         {/*Опис*/}
                         <div>
-                            <p className="mt-2 mb-5 leading-none">
+                            <p className="text-sm sm:text-base mt-2 mb-3 sm:mb-5 leading-none">
                                 У кошику немає товарів
                             </p>
                         </div>
 
                         {/*Кнопка повернення*/}
                         <div>
-                            <Button className="py-2.5 px-22">
+                            <Button className="text-xs sm:text-base py-2.5 px-12 sm:px-22">
                                 <Link to="/">
                                     Повернутися до магазину
                                 </Link>
@@ -46,7 +46,7 @@ const Basket = ({
                     :
                     <div className="flex flex-col items-center justify-center">
                         {/*Опис розбитий на два рядки*/}
-                        <div className="mt-2 mb-5 text-center">
+                        <div className="text-center text-sm sm:text-base mt-2 mb-3 sm:mb-5 leading-none">
                             <p>
                                 Увійдіть в акаунт UNTOUCHED
                             </p>
@@ -57,7 +57,7 @@ const Basket = ({
 
                         {/*Кнопка відкриття авторизації*/}
                         <div>
-                            <Button className="py-2.5 px-22"
+                            <Button className="text-xs sm:text-base py-2.5 px-12 sm:px-22"
                                     onClick={() => openLogin()}
                             >
                                 Увійти або зареєструватися
