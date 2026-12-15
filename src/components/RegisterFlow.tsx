@@ -6,6 +6,7 @@ import {useAuthModal} from "../hooks/useAuthModal.ts";
 import {z} from "zod";
 import {step1Schema, step2Schema, step3Schema} from "../validation/auth/registerSchema.ts";
 import {useRegisterMutation} from "../apis/authApi.ts";
+import {Button} from "./ui/Button.tsx";
 
 // Допустимі кроки багатоетапної реєстрації
 type RegisterStep = 1 | 2 | 3 | 4 | 5;
@@ -468,53 +469,44 @@ export const RegisterFlow = ({
 
                 {step < 5 ? (
                         step === 1 ? (
-                            <button
+                            <Button
                                 type="submit"
                                 form={`register-step-${step}`}
-                                className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                                className="h-11 w-full px-5 font-medium"
                             >
                                 Далі
-                            </button>) : (
+                            </Button>) : (
                             <div className="flex gap-px">
-                                <button
-                                    type="button"
+                                <Button
                                     onClick={handlePrevStep}
-                                    className="flex h-11 w-full cursor-pointer items-center justify-center rounded-l-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                                    className="h-11 w-full px-5 font-medium rounded-r-none"
                                 >
                                     Назад
-                                </button>
+                                </Button>
                                 {step === 4 ?(
-                                    <button
-                                        type="button"
+                                    <Button
                                         onClick={handleFinalRegister}
-                                        disabled={isLoading}
-                                        className={`flex h-11 w-full items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition ${!isLoading && "cursor-pointer hover:bg-olive-light"}`}
+                                        isLoading={isLoading}
+                                        className="h-11 w-full px-5 font-medium rounded-l-none"
                                     >
-                                        {isLoading && (
-                                            <span
-                                                aria-hidden="true"
-                                                className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                                            />
-                                        )}
-                                        <span className="text-nowrap" >{isLoading ? "Створюємо акаунт..." : "Створити акаунт"}</span>
-                                    </button>) : (
-                                    <button
+                                        <span className="text-nowrap">{isLoading ? "Створюємо акаунт..." : "Створити акаунт"}</span>
+                                    </Button>) : (
+                                    <Button
                                         type="submit"
                                         form={`register-step-${step}`}
-                                        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                                        className="h-11 w-full px-5 font-medium rounded-l-none"
                                     >
                                         Далі
-                                    </button>)}
+                                    </Button>)}
                             </div>
                         )
                 ) : (
-                    <button
-                        type="button"
+                    <Button
                         onClick={onSuccess}
-                        className="flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                        className="h-11 w-full px-5 font-medium"
                     >
                         На головну
-                    </button>
+                    </Button>
                 )}
 
                 {/* Індикатор прогресу по 5 кроках */}

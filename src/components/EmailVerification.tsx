@@ -7,6 +7,7 @@ import {useConfirmCodeMutation, useRequestCodeMutation} from "../apis/emailVerif
 import {step1Schema, step2Schema} from "../validation/auth/emailVerificationSchema.ts";
 import {z} from "zod";
 import {useRefreshMutation} from "../apis/authApi.ts";
+import {Button} from "./ui/Button.tsx";
 type VerifyEmailStep = 1 | 2 | 3;
 
 const TOTAL_STEPS: VerifyEmailStep = 3;
@@ -300,18 +301,13 @@ export const EmailVerificationForm = ({
 
             <div className={`${isAuthenticated ? "mb-4" : ""}`}>
                 {step === 1 && (
-                    <button
+                    <Button
                         type="submit"
-                        disabled={resendSeconds > 0 || isCodeSending}
+                        disabled={resendSeconds > 0}
+                        isLoading={isCodeSending}
                         form="verify-email-1"
-                        className={`${resendSeconds <= 0 && !isCodeSending && "cursor-pointer hover:bg-olive-light"} mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition  disabled:opacity-70`}
+                        className="mt-auto mb-10 h-11 w-full px-5 font-medium"
                     >
-                        {isCodeSending && (
-                            <span
-                                aria-hidden="true"
-                                className="me-2 h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                            />
-                        )}
                         {resendSeconds > 0 ? (
                             <span>
                                 Надіслати код повторно через <span>{resendSeconds} с</span>
@@ -319,35 +315,27 @@ export const EmailVerificationForm = ({
                         ) : (
                             <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код"}</span>
                         )}
-
-                    </button>
+                    </Button>
                 )}
 
                 {step === 2 && (
-                    <button
+                    <Button
                         type="submit"
-                        disabled={isVerifying}
+                        isLoading={isVerifying}
                         form="verify-email-2"
-                        className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isVerifying && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                        className="mt-auto mb-10 h-11 w-full px-5 font-medium"
                     >
-                        {isVerifying && (
-                            <span
-                                aria-hidden="true"
-                                className="me-2 h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                            />
-                        )}
                         <span>{isVerifying ? "Перевіряємо..." : "Підтвердити"}</span>
-                    </button>
+                    </Button>
                 )}
 
                 {step === 3 && (
-                    <button
-                        type="button"
+                    <Button
                         onClick={onSuccess}
-                        className="mb-10 flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                        className="mb-10 h-11 w-full px-5 font-medium"
                     >
                         Готово
-                    </button>
+                    </Button>
                 )}
 
                 <StepDots totalSteps={TOTAL_STEPS}

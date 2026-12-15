@@ -5,6 +5,7 @@ import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 import CategoryTreeItem from "../../components/admin/CategoryTreeItem.tsx";
 import {useDeleteCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
 import {CategoryMutationPanel} from "../../components/admin/CategoryMutationPanel.tsx";
+import {Button} from "../../components/ui/Button.tsx";
 
 const countCategories = (categories: ICategory[]): number =>
     categories.reduce((sum, c) => sum + 1 + countCategories(c.children ?? []), 0);
@@ -72,15 +73,14 @@ const AdminCategories = () => {
                     <h1 className="text-3xl text-olive-dark sm:text-4xl">Категорії</h1>
                     <p className="mt-1 text-sm text-olive/70">Ієрархія категорій каталогу</p>
                 </div>
-                <button
-                    type="button"
+                <Button
                     onClick={() => refetch()}
                     disabled={isFetching}
-                    className="flex cursor-pointer items-center gap-2 rounded-full bg-olive px-4 py-2.5 font-manrope text-sm text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-60"
+                    className="py-2.5 font-manrope"
                 >
                     <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`}/>
                     Оновити
-                </button>
+                </Button>
             </header>
 
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">

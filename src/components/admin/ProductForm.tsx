@@ -19,6 +19,7 @@ import {Input} from "../ui/Input.tsx";
 import {ProductImagesEditor} from "./ProductImagesEditor.tsx";
 import {ProductVariantsEditor} from "./ProductVariantsEditor.tsx";
 import {createEmptyVariant} from "../../utils/createEmptyVariant.ts";
+import {Button} from "../ui/Button.tsx";
 
 const MAX_IMAGES = 10;
 const MAX_FILE_MB = 10;
@@ -378,16 +379,16 @@ export const ProductForm = ({product}: ProductFormProps) => {
                     </button>
                 )}
 
-                <button
+                <Button
                     type="submit"
                     disabled={isBusy}
-                    className="flex cursor-pointer items-center gap-2 rounded-full bg-olive px-5 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-70"
+                    className="px-5 py-2.5 text-xs font-medium"
                 >
                     {isEdit ? <PencilSparkles className="size-4"/> : <CirclePlus className="size-4"/>}
                     {isEdit
                         ? (isUpdating ? "Збереження..." : "Зберегти зміни")
                         : (isCreating ? "Створення..." : "Створити товар")}
-                </button>
+                </Button>
             </div>
         </form>
     );
