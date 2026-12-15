@@ -8,18 +8,20 @@ import Home from "./pages/Home.tsx";
 import Catalog from "./pages/Catalog.tsx";
 import AboutUs from "./pages/AboutUs.tsx";
 import Contacts from "./pages/Contacts.tsx";
-import {AdminRoute, GuestRoute, PrivateRoute} from "./routes/RoutesGuard.tsx";
+import Basket from "./pages/Basket.tsx";
 import NotFound from "./pages/NotFound.tsx";
 import Profile from "./pages/Profile.tsx";
+import {AdminRoute, GuestRoute, PrivateRoute} from "./routes/RoutesGuard.tsx";
 import {useAuth} from "./hooks/useAuth.ts";
 import {useAuthModal} from "./hooks/useAuthModal.ts";
 import {useLogoutMutation} from "./apis/authApi.ts";
 import {TestCategoryComponent} from "./components/TestCategoryComponent.tsx";
+import Favorites from "./pages/Favorites.tsx";
 
 
 function App() {
-    const { user, isLoading } = useAuth();
-    const { openForgotPassword, openEmailVerification } = useAuthModal();
+    const { user, isLoading, isAuthenticated } = useAuth();
+    const { openForgotPassword, openEmailVerification, openLogin } = useAuthModal();
     const [ logout ] = useLogoutMutation();
 
     return (
@@ -29,6 +31,12 @@ function App() {
                     <Route index element={<Home/>} />
                     <Route path="/about-us" element={<AboutUs/>} />
                     <Route path="/contacts" element={<Contacts/>} />
+                    <Route path="/basket" element={<Basket isAuthenticated={isAuthenticated}
+                                                           openLogin={openLogin}
+                    />} />
+                    <Route path="/favorites" element={<Favorites isAuthenticated={isAuthenticated}
+                                                           openLogin={openLogin}
+                    />} />
 
                     <Route element={<GuestRoute/>}>
                         {/*Захищений маршрут від авторизованих користувачів*/}

@@ -1,15 +1,10 @@
 import {Link, useNavigate} from "react-router";
-import {useAuth} from "../hooks/useAuth.ts";
 
 const NotFound = () => {
     const navigate = useNavigate();
-    const { isLoading } = useAuth();
-
-    // const primaryTarget = isAuthenticated ? "/profile" : "/login";
-    // const primaryLabel = isAuthenticated ? "До профілю" : "На сторінку входу";
 
     return (
-        <div className="flex font-manrope min-h-[70vh] flex-col items-center justify-center px-4 mb-4 text-center bg-white">
+        <div className="flex font-manrope min-h-[40vh] sm:min-h-[70vh] flex-col items-center justify-center px-4 mb-4 text-center bg-white">
             <p className="text-5xl font-bodoni font-bold uppercase tracking-widest text-olive">
                 404
             </p>
@@ -31,14 +26,12 @@ const NotFound = () => {
                     Назад
                 </button>
 
-                {!isLoading && (
-                    <Link
-                        to={"/"}
-                        className="rounded-r-full bg-olive w-28 px-4 py-2 text-sm font-medium text-white transition hover:bg-olive-light"
-                    >
-                        На головну
-                    </Link>
-                )}
+                <Link
+                    to={"/"}
+                    className="rounded-r-full bg-olive w-28 px-4 py-2 text-sm font-medium text-white transition hover:bg-olive-light"
+                >
+                    На головну
+                </Link>
             </div>
         </div>
     );

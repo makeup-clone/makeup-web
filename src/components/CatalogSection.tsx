@@ -125,7 +125,7 @@ const CatalogSection = ({categories}: CategoriesPageProps) => {
     const groups = activeCategory?.children ?? [];
 
     return (
-        <section className="bg-white">
+        <section>
             <div className="mx-auto max-w-6xl px-6 py-10 md:px-14 md:py-12">
                 <nav
                     aria-label="Основні категорії"
