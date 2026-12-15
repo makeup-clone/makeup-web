@@ -16,6 +16,7 @@ import {useAuth} from "./hooks/useAuth.ts";
 import {useAuthModal} from "./hooks/useAuthModal.ts";
 import {useLogoutMutation} from "./apis/authApi.ts";
 import {TestCategoryComponent} from "./components/TestCategoryComponent.tsx";
+import Favorites from "./pages/Favorites.tsx";
 
 
 function App() {
@@ -31,6 +32,9 @@ function App() {
                     <Route path="/about-us" element={<AboutUs/>} />
                     <Route path="/contacts" element={<Contacts/>} />
                     <Route path="/basket" element={<Basket isAuthenticated={isAuthenticated}
+                                                           openLogin={openLogin}
+                    />} />
+                    <Route path="/favorites" element={<Favorites isAuthenticated={isAuthenticated}
                                                            openLogin={openLogin}
                     />} />
 

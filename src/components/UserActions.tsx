@@ -40,6 +40,7 @@ const UserActions = () => {
                 <div>
                     <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
                 </div>,
+            onClick: () => {navigate("/favorites")}
         },
         {
             key: '3',
