@@ -3,12 +3,16 @@ import Logo from "./ui/Logo.tsx";
 import SearchBar from "./ui/SearchBar.tsx";
 import NavLinks from "./NavLinks.tsx";
 import UserActions from "./UserActions.tsx";
+import {SnowCaps} from "./SnowCap.tsx";
+import {Garland} from "./Garland.tsx";
 
 const Header = () => {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
-        <header className="px-4 sm:px-8 mb-3">
+        <header className="relative px-4 sm:px-8 mb-3">
+            <SnowCaps position="hang-top"/>
+            <Garland className="px-4 sm:px-8"/>
             <div className="border-b-2 border-olive-dark py-4">
                 {/* Основний рядок */}
                 <div className="flex items-center justify-between gap-4">
