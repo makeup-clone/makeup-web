@@ -9,6 +9,7 @@ import {AuthModalProvider} from "./context/AuthModalProvider.tsx";
 import {ProfileMenuProvider} from "./context/ProfileMenuProvider.tsx";
 import {GoogleOAuthProvider} from "@react-oauth/google";
 import APP_ENV from "./env";
+import "./i18n";
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
