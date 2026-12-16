@@ -1,19 +1,22 @@
 import NavItem from "./ui/NavItem.tsx";
+import { useTranslation } from "react-i18next";
 
 const navItems = [
-    { to: '/', label: 'Головна' },
-    { to: '/catalog', label: 'Каталог' },
-    { to: '/about-us', label: 'Про нас', className: 'text-nowrap' },
-    { to: '/contacts', label: 'Контакти' },
+    { to: '/', label: "nav.home" },
+    { to: '/catalog', label: "nav.catalog" },
+    { to: '/about-us', label: "nav.aboutUs", className: 'text-nowrap' },
+    { to: '/contacts', label: "nav.contacts" },
 ];
 
 const NavLinks = () => {
+    const { t } = useTranslation("common");
+
     return (
         <>
             <nav className="flex items-center justify-center gap-1 w-full max-w-full overflow-x-auto scrollbar-none">
                 {navItems.map((item) => (
                     <NavItem key={item.to} to={item.to} className={item.className}>
-                        {item.label}
+                        {t(item.label)}
                     </NavItem>
                 ))}
             </nav>

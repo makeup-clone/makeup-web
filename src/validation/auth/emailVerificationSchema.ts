@@ -1,17 +1,19 @@
 import {z} from "zod";
+import type { TFunction } from "i18next";
 
-export const step1Schema = z.object({
-    email: z
-        .string()
-        .trim()
-        .min(1, "Введіть електронну пошту")
-        .email("Некоректний формат електронної пошти"),
+export const createEmailVerificationSchema = (t: TFunction<"validation">) => ({
+    step1Schema: z.object({
+        email: z
+            .string()
+            .trim()
+            .min(1, t("auth.emailRequired"))
+            .email(t("auth.emailInvalid")),
+    }),
+    step2Schema: z.object({
+        code: z
+            .string()
+            .trim()
+            .length(6, t("auth.codeLength"))
+            .regex(/^\d{6}$/, t("auth.codeDigitsOnly")),
+    }),
 });
-
-export const step2Schema = z.object({
-    code: z
-        .string()
-        .trim()
-        .length(6, "Введіть 6-значний код підтвердження")
-        .regex(/^\d{6}$/, "Код має складатися лише з 6 цифр"),
-})

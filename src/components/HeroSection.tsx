@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import heroSerum from "../assets/hero-serum.webp";
 import heroPerfume from "../assets/hero-perfume.webp";
 import heroBodycare from "../assets/hero-bodycare.webp";
@@ -17,24 +18,27 @@ const PREVIEW_ITEMS: PreviewItem[] = [
     {
         id: "skincare",
         src: heroSerum,
-        alt: "Засоби для догляду за шкірою",
+        alt: "hero.previews.skincare",
         to: "/catalog?category=skincare",
     },
     {
         id: "perfume",
         src: heroPerfume,
-        alt: "Парфумерія",
+        alt: "hero.previews.perfume",
         to: "/catalog?category=perfume",
     },
     {
         id: "bodycare",
         src: heroBodycare,
-        alt: "Засоби для тіла",
+        alt: "hero.previews.bodycare",
         to: "/catalog?category=body",
     },
 ];
 
 export const HeroSection = () => {
+    const { t, i18n } = useTranslation("common");
+    const isEn = i18n.resolvedLanguage?.startsWith("en");
+
     const navigate = useNavigate();
     return (
         <section className="mt-6 sm:mt-12 lg:mt-18 relative min-h-121 w-full sm:min-h-149 lg:min-h-179">
@@ -44,22 +48,25 @@ export const HeroSection = () => {
                 {/*Заголовок*/}
                 <div className="relative z-10 lg:max-w-[58%]">
                     <h1 className="font-bodoni text-olive leading-none">
-                        <span className="block text-[clamp(1.5rem,5.5vw,5rem)] sm:text-[clamp(2rem,5.5vw,5rem)] lg:text-[clamp(3.75rem,7vw,6rem)]">
-                            Краса бути
-                        </span>
                         <span
-                            className="block ms-[clamp(4rem,14vw,14rem)] text-[clamp(3.5rem,10vw,13rem)] sm:ms-[clamp(4rem,14vw,14rem)] sm:text-[clamp(4rem,11vw,13rem)] lg:ms-[clamp(12rem,18vw,16rem)] lg:text-[clamp(5rem,13vw,11rem)]">
-                            Собою
-                        </span>
+                            className={`block ${
+                                isEn
+                                    ? "text-[clamp(1.5rem,5.5vw,3.5rem)] sm:text-[clamp(2rem,5.5vw,3.5em)] lg:text-[clamp(3.75rem,7vw,4.5rem)]"
+                                    : "text-[clamp(1.5rem,5.5vw,5rem)] sm:text-[clamp(2rem,5.5vw,5rem)] lg:text-[clamp(3.75rem,7vw,6rem)]"
+                            }`}>
+                                    {t("hero.titleLine1")}
+                                </span>
+                        <span
+                            className={"block ms-[clamp(4rem,14vw,14rem)] text-[clamp(3.5rem,10vw,13rem)] sm:ms-[clamp(4rem,14vw,14rem)] sm:text-[clamp(4rem,11vw,13rem)] lg:ms-[clamp(12rem,18vw,16rem)] lg:text-[clamp(5rem,13vw,11rem)]"}>
+                                    {t("hero.titleLine2")}
+                                </span>
                     </h1>
                 </div>
 
                 {/*Опис*/}
                 <div className="relative z-10 font-bodoni">
                     <p className="mt-6 sm:mt-10 max-w-[42%] text-sm sm:text-base lg:max-w-97 lg:text-lg leading-relaxed text-olive-dark">
-                        Догляд, макіяж та парфуми від світових брендів — без фільтрів і
-                        зайвого. Підберемо засоби саме під ваш тип шкіри і доставимо вже
-                        завтра.
+                        {t("hero.description")}
                     </p>
                 </div>
 
@@ -69,7 +76,7 @@ export const HeroSection = () => {
                         onClick={() => navigate("/catalog")}
                         className="mt-4 sm:px-5 h-9 sm:h-10 sm:mt-6">
                         <div className="flex font-manrope text-sm items-center gap-1.5">
-                            <span className="text-xs sm:text-sm">Перейти до каталогу</span>
+                            <span className="text-xs sm:text-sm">{t("hero.catalogCta")}</span>
                             <span><ArrowLeft size="14" className="rotate-180"/></span>
                         </div>
                     </Button>

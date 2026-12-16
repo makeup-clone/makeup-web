@@ -1,6 +1,7 @@
-import { type FC, useMemo} from "react";
+import { type FC, useMemo } from "react";
 import { Link, useSearchParams } from "react-router";
-import type {ICategory} from "../interfaces/ICategoty/ICategory.ts";
+import { useTranslation } from "react-i18next";
+import type { ICategory } from "../interfaces/ICategoty/ICategory.ts";
 
 interface NestedCategoryListProps {
     items: ICategory[];
@@ -74,7 +75,8 @@ interface CategoriesPageProps {
     categories: ICategory[];
 }
 
-const CatalogSection = ({categories}: CategoriesPageProps) => {
+const CatalogSection = ({ categories }: CategoriesPageProps) => {
+    const { t } = useTranslation("common");
     const [searchParams, setSearchParams] = useSearchParams();
     const activeBranch = searchParams.get("branch") ?? "";
 
@@ -128,7 +130,7 @@ const CatalogSection = ({categories}: CategoriesPageProps) => {
         <section>
             <div className="mx-auto max-w-6xl px-6 py-10 md:px-14 md:py-12">
                 <nav
-                    aria-label="Основні категорії"
+                    aria-label={t("catalog.mainCategoriesAriaLabel")}
                     className="mb-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 md:gap-14"
                 >
                     {categories.map((category) => {

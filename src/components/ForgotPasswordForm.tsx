@@ -1,6 +1,7 @@
-import {type SyntheticEvent, useEffect, useState} from "react";
+import { useTranslation } from "react-i18next";
+import {type SyntheticEvent, useEffect, useMemo, useState} from "react";
 import { Input } from "./ui/Input.tsx";
-import {step1Schema, step2Schema, step3Schema} from "../validation/auth/forgotPasswordSchema.ts";
+import {createForgotPasswordSchema} from "../validation/auth/forgotPasswordSchema.ts";
 import {StepDots} from "./ui/StepDots.tsx";
 import {CodeInput} from "./ui/CodeInput.tsx";
 import {z} from "zod";
@@ -51,6 +52,8 @@ export const ForgotPasswordForm = ({
                                        isAuthenticated = false,
                                        initialEmail = "",
                                    }: ForgotPasswordFormProps) => {
+    const { t } = useTranslation("auth");
+    const { step1Schema, step2Schema, step3Schema } = useMemo(() => createForgotPasswordSchema(t), [t]);
     const [step, setStep] = useState<ResetPasswordStep>(1);
     const [shakeKey, setShakeKey] = useState(0);
     const [rememberMe, setRememberMe] = useState(false)
@@ -118,7 +121,7 @@ export const ForgotPasswordForm = ({
                 )?.data;
                 const message = Array.isArray(data?.message)
                     ? data.message[0]
-                    : data?.message || data?.error || "Не вдалося надіслати код";
+                    : data?.message || data?.error || t("forgotPassword.errors.sendCodeFailed");
 
                 setErrors(message);
                 setShakeKey((prev) => prev + 1);
@@ -137,7 +140,7 @@ export const ForgotPasswordForm = ({
             )?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Не вдалося оновити пароль";
+                : data?.message || data?.error || t("forgotPassword.errors.resetFailed");
 
             setErrors(message);
             setShakeKey((prev) => prev + 1);
@@ -238,7 +241,7 @@ export const ForgotPasswordForm = ({
             {step === 1 && (
                 <div className="flex flex-1 flex-col">
                     <h2 className="text-center text-xl font-medium tracking-tight">
-                        Відновлення пароля
+                        В{t("forgotPassword.step1.title")}
                     </h2>
 
                     <form
@@ -269,7 +272,7 @@ export const ForgotPasswordForm = ({
             {step === 2 && (
                 <div className="flex flex-1 flex-col">
                     <h2 className="text-center text-xl font-medium tracking-tight">
-                        Перевірка коду
+                        {t("forgotPassword.step2.title")}
                     </h2>
 
                     <form
@@ -279,8 +282,8 @@ export const ForgotPasswordForm = ({
                         className="mt-6 flex flex-1 flex-col"
                     >
                         <CodeInput
-                            label="Введіть код із листа"
-                            helperText={`Введіть шестизначний код, який надіслано на вказану електронну адресу ${formData.email && `(${formData.email})`}.`}
+                            label={t("forgotPassword.step2.codeLabel")}
+                            helperText={formData.email ? t("forgotPassword.step2.codeHelperWithEmail", { email: formData.email }) : t("forgotPassword.step2.codeHelperGeneric")}
                             value={formData.code}
                             onChange={(e) => {
                                 updateField("code", e);
@@ -300,13 +303,10 @@ export const ForgotPasswordForm = ({
                             >
                                 {resendSeconds > 0 ? (
                                     <span className="text-xs text-gray-500">
-                                        Надіслати код повторно через {" "}
-                                        <span>
-                                            {resendSeconds} с
-                                        </span>
+                                        {t("forgotPassword.resend.countdown", { seconds: resendSeconds })}
                                     </span>) : (
                                     <>
-                                        <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код повторно"}</span>
+                                        <span>{isCodeSending ? t("forgotPassword.resend.sending") : t("forgotPassword.resend.action")}</span>
                                     </>)}
                             </button>
                         </div>

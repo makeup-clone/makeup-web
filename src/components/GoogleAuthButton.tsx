@@ -1,4 +1,5 @@
 import { GoogleLogin, type CredentialResponse } from "@react-oauth/google";
+import { useTranslation } from "react-i18next";
 import {useGoogleLoginMutation} from "../apis/authApi.ts";
 import googleIcon from "../assets/googleIcon.svg";
 
@@ -9,8 +10,14 @@ interface GoogleAuthButtonProps {
     isGoogleLoggingIn?: boolean;
 }
 
-export const GoogleAuthButton = ({ isEmailSubmitting, setIsGoogleLoggingIn, isGoogleLoggingIn, rememberMe }: GoogleAuthButtonProps) => {
-    const [googleLogin, { isLoading }] = useGoogleLoginMutation ();
+export const GoogleAuthButton = ({
+                                     isEmailSubmitting,
+                                     setIsGoogleLoggingIn,
+                                     isGoogleLoggingIn,
+                                     rememberMe,
+                                 }: GoogleAuthButtonProps) => {
+    const { t } = useTranslation("auth");
+    const [googleLogin, { isLoading }] = useGoogleLoginMutation();
 
     const handleGoogleSuccess = async (credentialResponse: CredentialResponse) => {
         const idToken = credentialResponse.credential;
@@ -19,10 +26,10 @@ export const GoogleAuthButton = ({ isEmailSubmitting, setIsGoogleLoggingIn, isGo
         try {
             await googleLogin({
                 googleIdToken: idToken,
-                rememberMe
+                rememberMe,
             }).unwrap();
         } catch (error) {
-            console.error("Помилка входу через Google:", error);
+            console.error(t("google.loginError"), error);
         }
     };
 
@@ -34,7 +41,7 @@ export const GoogleAuthButton = ({ isEmailSubmitting, setIsGoogleLoggingIn, isGo
                 className={`flex h-11 w-full items-center justify-center rounded-full border bg-white px-5 text-sm transition-colors ${!isLoading && !isEmailSubmitting && "cursor-pointer group-hover:bg-cream-light"} disabled:opacity-70`}
             >
                 <span>
-                    {isLoading ? "Вхід..." : "Увійти через Google"}
+                    {isLoading ? t("google.signingIn") : t("google.signInWithGoogle")}
                 </span>
 
                 <img
@@ -55,7 +62,7 @@ export const GoogleAuthButton = ({ isEmailSubmitting, setIsGoogleLoggingIn, isGo
                         >
                             <GoogleLogin
                                 click_listener={() => {
-                                    setIsGoogleLoggingIn?.(true)
+                                    setIsGoogleLoggingIn?.(true);
                                 }}
                                 onSuccess={handleGoogleSuccess}
                                 onError={() => {

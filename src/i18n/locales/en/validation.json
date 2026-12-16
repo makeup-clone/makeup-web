@@ -1,0 +1,62 @@
+{
+  "common": {
+    "minChars": "Must be at least {{count}} characters",
+    "maxChars": "Too long (maximum {{count}} characters)",
+    "slugRequired": "URL slug is required",
+    "slugTooLong": "URL slug is too long",
+    "slugInvalid": "Use only lowercase Latin letters, numbers, and hyphens",
+    "slugInvalidExample": "Use only lowercase Latin letters, numbers, and hyphens (e.g., face-care)",
+    "mustBeNumber": "Must be a number",
+    "mustBeInteger": "Must be an integer",
+    "nonNegative": "Cannot be negative",
+    "positive": "Must be greater than 0"
+  },
+  "admin": {
+    "categories": {
+      "priorityNumber": "Priority must be a number",
+      "priorityInt": "Priority must be an integer",
+      "priorityNonNegative": "Priority cannot be negative"
+    },
+    "products": {
+      "brandRequired": "Select a brand",
+      "categoryRequired": "Select a category",
+      "shortDescriptionMax": "Short description is too long (maximum {{count}} characters)",
+      "descriptionMax": "Description is too long (maximum {{count}} characters)",
+      "directionsMax": "Directions for use are too long (maximum {{count}} characters)",
+      "variantsMin": "Add at least one variant",
+      "imagesMax": "No more than {{count}} images",
+      "duplicateSku": "Variant SKUs must be unique",
+      "variant": {
+        "skuRequired": "SKU is required",
+        "skuTooLong": "SKU is too long",
+        "volumeTooLong": "Volume is too long",
+        "priceNumber": "Price must be a number",
+        "pricePositive": "Price must be greater than 0",
+        "oldPriceNumber": "Old price must be a number",
+        "oldPricePositive": "Old price must be greater than 0",
+        "oldPriceGreaterThanCurrent": "Old price must be greater than current price",
+        "quantityNumber": "Quantity must be a number",
+        "quantityInt": "Quantity must be an integer",
+        "quantityNonNegative": "Quantity cannot be negative"
+      }
+    }
+  },
+  "auth": {
+    "emailRequired": "Enter your email address",
+    "emailInvalid": "Invalid email format",
+    "codeLength": "Enter the 6-digit verification code",
+    "codeDigitsOnly": "Code must contain only 6 digits",
+    "passwordRequired": "Enter your password",
+    "createPassword": "Create a password",
+    "newPasswordRequired": "Create a password",
+    "passwordMinLength": "At least {{count}} characters",
+    "newPasswordMinLength": "New password must be at least {{count}} characters",
+    "confirmPasswordRequired": "Confirm your password",
+    "confirmNewPasswordRequired": "Confirm your new password",
+    "passwordsMismatch": "Passwords do not match",
+    "firstNameRequired": "Enter your first name",
+    "lastNameRequired": "Enter your last name",
+    "acceptTermsRequired": "You must agree to the terms of use",
+    "acceptPersonalDataRequired": "You must consent to the processing of personal data"
+  }
+}

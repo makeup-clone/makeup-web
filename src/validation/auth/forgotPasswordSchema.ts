@@ -1,29 +1,30 @@
 import {z} from "zod";
+import type { TFunction } from "i18next";
 
-export const step1Schema = z.object({
-    email: z
-        .string()
-        .trim()
-        .min(1, "Введіть електронну пошту")
-        .email("Некоректний формат електронної пошти"),
-});
+export const createForgotPasswordSchema = (t: TFunction<"validation">) => ({
+    step1Schema: z.object({
+        email: z
+            .string()
+            .trim()
+            .min(1, t("auth.emailRequired"))
+            .email(t("auth.emailInvalid")),
+    }),
 
-export const step2Schema = z.object({
-    code: z
-        .string()
-        .trim()
-        .length(6, "Введіть 6-значний код підтвердження")
-        .regex(/^\d{6}$/, "Код має складатися лише з 6 цифр"),
+    step2Schema: z.object({
+        code: z
+            .string()
+            .trim()
+            .length(6, t("auth.codeLength"))
+            .regex(/^\d{6}$/, t("auth.codeDigitsOnly")),
+    }),
+    step3Schema: z.object({
+        newPassword: z
+            .string()
+            .min(1, t("auth.newPasswordRequired"))
+            .min(8, t("auth.newPasswordMinLength", { count: 8 })),
+        confirmPassword: z.string().min(1, t("auth.confirmNewPasswordRequired")),
+    }).refine((data) => data.newPassword === data.confirmPassword, {
+        path: ["confirmPassword"],
+        message: t("auth.passwordsMismatch"),
+    })
 })
-
-export const step3Schema = z.object({
-    newPassword: z
-        .string()
-        .min(1, "Створіть пароль")
-        .min(8, "Новий пароль має містити щонайменше 8 символів"),
-    confirmPassword: z.string().min(1, "Підтвердіть новий пароль"),
-})
-    .refine((data) => data.newPassword === data.confirmPassword, {
-    path: ["confirmPassword"],
-    message: "Паролі не співпадають",
-});

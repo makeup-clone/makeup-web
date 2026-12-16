@@ -1,5 +1,6 @@
 import {type InputHTMLAttributes, useEffect, useId, useRef} from "react";
 import {Eye, EyeOff} from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 interface InputProps
     extends Omit<InputHTMLAttributes<HTMLInputElement>, "id"> {
@@ -36,6 +37,7 @@ export const Input = ({
                               showPasswordBtnClassName,
                               ...inputProps
                           }: InputProps) => {
+    const { t } = useTranslation("common");
     const generatedId = useId();
     const inputId = id ?? generatedId;
     const errorId = `${inputId}-error`;
@@ -68,6 +70,10 @@ export const Input = ({
     const borderClass = hasError
         ? "border-red-500"
         : "border-black";
+
+    const passwordToggleLabel = showPassword
+        ? t("ui.input.hidePassword")
+        : t("ui.input.showPassword");
 
     return (
         <div className={`flex flex-col gap-1.5 ${containerClassName}`}>
@@ -106,8 +112,8 @@ export const Input = ({
                         <button
                             type="button"
                             onClick={() => setShowPassword?.(!showPassword)}
-                            aria-label={showPassword ? "Приховати пароль" : "Показати пароль"}
-                            title={showPassword ? "Приховати пароль" : "Показати пароль"}
+                            aria-label={passwordToggleLabel}
+                            title={passwordToggleLabel}
                             className={`absolute right-2.5 top-1/2 -translate-y-1/2 cursor-pointer rounded-full p-1.5 text-olive/75 transition hover:bg-cream hover:text-olive-dark ${showPasswordBtnClassName}`}
                         >
                             <Eye
