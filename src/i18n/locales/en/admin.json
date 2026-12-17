@@ -1,0 +1,204 @@
+{
+  "categories": {
+    "title": "Categories",
+    "subtitle": "Catalog category hierarchy",
+    "refresh": "Refresh",
+    "stats": {
+      "total": "Total",
+      "root": "Root",
+      "subcategories": "Subcategories"
+    },
+    "searchPlaceholder": "Search by name or slug",
+    "loading": "Loading categories...",
+    "loadError": "Failed to load categories. Check your server connection.",
+    "noSearchResults": "Nothing found.",
+    "empty": "No categories yet.",
+    "confirmDelete": "Delete category “{{name}}”?"
+  },
+  "products": {
+    "edit": {
+      "loading": "Loading product...",
+      "notFound": "Product not found.",
+      "backToList": "Back to products list"
+    },
+    "list": {
+      "title": "Products",
+      "totalCount": "Total: {{count}}",
+      "refresh": "Refresh",
+      "addProduct": "Add product",
+      "searchPlaceholder": "Search by name or slug",
+      "allCategories": "All categories",
+      "searchCategoryPlaceholder": "Search category...",
+      "allBrands": "All brands",
+      "searchBrandPlaceholder": "Search brand...",
+      "loading": "Loading products...",
+      "loadError": "Failed to load products. Check your server connection.",
+      "empty": "No products found.",
+      "confirmDelete": "Delete product “{{name}}”? Reviews and variants will also be deleted.",
+      "deleteError": "Failed to delete product",
+      "priceFromValue": "{{price}} ₴",
+      "variantsCount": "variants: {{count}}",
+      "columns": {
+        "product": "Product",
+        "brand": "Brand",
+        "category": "Category",
+        "priceFrom": "Price from",
+        "stock": "Stock"
+      },
+      "actions": {
+        "edit": "Edit",
+        "delete": "Delete"
+      },
+      "pagination": {
+        "previousPage": "Previous page",
+        "nextPage": "Next page",
+        "pageOf": "Page {{page}} of {{totalPages}}"
+      }
+    }
+  },
+  "sidebar": {
+    "categories": "Categories",
+    "products": "Products",
+    "backToSite": "Back to site"
+  },
+  "mutationPanel": {
+    "titleEdit": "Editing: {{name}}",
+    "titleManage": "Category management",
+    "subtitle": "Fill in the form to create or fully update (PUT)",
+    "selectForEditPlaceholder": "Select a category to edit",
+    "clearSelectOption": "None selected (create new)",
+    "clearForm": "Clear form",
+    "fields": {
+      "nameLabel": "Name *",
+      "namePlaceholder": "Face",
+      "slugLabel": "URL slug *",
+      "slugPlaceholder": "face-care",
+      "priorityLabel": "Priority",
+      "priorityPlaceholder": "1",
+      "parentLabel": "Parent category",
+      "parentPlaceholder": "Root category",
+      "parentClearOption": "Root category (no parent)",
+      "parentSearchPlaceholder": "Search by name or slug..."
+    },
+    "toast": {
+      "createdWithName": "Category \"{{name}}\" has been added",
+      "createdDefault": "Category has been added",
+      "updatedWithName": "Category \"{{name}}\" has been updated",
+      "updatedDefault": "Category has been updated",
+      "close": "Close notification"
+    },
+    "errors": {
+      "createFailed": "An error occurred while creating the category",
+      "updateFailed": "An error occurred while updating the category"
+    },
+    "actions": {
+      "add": "Add",
+      "adding": "Adding...",
+      "edit": "Edit",
+      "editing": "Saving...",
+      "delete": "Delete"
+    }
+  },
+  "treeItem": {
+    "collapse": "Collapse",
+    "expand": "Expand",
+    "subcategoriesCount": "{{count}} subcat.",
+    "deleteAria": "Delete category {{name}}",
+    "deleteTitle": "Delete"
+  },
+  "productForm": {
+    "backToList": "Back to products",
+    "titleEdit": "Edit product",
+    "titleCreate": "New product",
+    "meta": "id: {{id}} · rating {{rating}} · reviews {{reviewsCount}}",
+    "sections": {
+      "basic": "Basic info",
+      "description": "Description",
+      "variants": "Variants (volume, price, stock)",
+      "images": "Images"
+    },
+    "fields": {
+      "nameLabel": "Name *",
+      "namePlaceholder": "Telescopic Mascara",
+      "generateSlugTitle": "Generate from name",
+      "generateSlugAria": "Generate slug from name",
+      "slugLabel": "URL slug *",
+      "slugPlaceholder": "telescopic-mascara",
+      "brandLabel": "Brand *",
+      "brandPlaceholder": "Select a brand",
+      "brandSearchPlaceholder": "Search brand...",
+      "categoryLabel": "Category *",
+      "categoryPlaceholder": "Select a category",
+      "categorySearchPlaceholder": "Search by name or slug...",
+      "shortDescriptionLabel": "Short description",
+      "descriptionLabel": "Full description",
+      "directionsForUseLabel": "Directions for use"
+    },
+    "toast": {
+      "updated": "Product \"{{name}}\" has been updated"
+    },
+    "confirmDelete": "Delete product \"{{name}}\"? Reviews and variants will also be deleted.",
+    "errors": {
+      "updateFailed": "Failed to update product",
+      "createFailed": "Failed to create product",
+      "deleteFailed": "Failed to delete product"
+    },
+    "actions": {
+      "delete": "Delete",
+      "deleting": "Deleting...",
+      "saveChanges": "Save changes",
+      "saving": "Saving...",
+      "createProduct": "Create product",
+      "creating": "Creating..."
+    }
+  },
+  "imagesEditor": {
+    "errors": {
+      "invalidOrTooLarge": "Some files were skipped: only images up to {{maxMb}} MB are allowed",
+      "maxImagesExceeded": "No more than {{maxImages}} images per product"
+    },
+    "badges": {
+      "main": "Main",
+      "new": "New"
+    },
+    "actions": {
+      "remove": "Remove image",
+      "moveLeft": "Move left",
+      "moveRight": "Move right",
+      "add": "Add"
+    },
+    "helper": "{{current}}/{{max}}. The first image is the main one. Files are converted to WebP."
+  },
+  "variantsEditor": {
+    "columns": {
+      "sku": {
+        "label": "SKU *",
+        "placeholder": "LOREAL-TEL-BLACK"
+      },
+      "volume": {
+        "label": "Volume / shade",
+        "placeholder": "50 ml"
+      },
+      "price": {
+        "label": "Price, ₴ *",
+        "placeholder": "416.00"
+      },
+      "oldPrice": {
+        "label": "Old price, ₴",
+        "placeholder": "—"
+      },
+      "quantity": {
+        "label": "Quantity *",
+        "placeholder": "0"
+      }
+    },
+    "actions": {
+      "remove": "Remove variant",
+      "removeDisabled": "Product must have at least one variant",
+      "addVariant": "Add variant"
+    }
+  },
+  "menu": {
+    "adminPanel": "Admin panel"
+  }
+}

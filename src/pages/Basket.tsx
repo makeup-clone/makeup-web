@@ -1,6 +1,7 @@
 import shoppingIcon from "../assets/shopping.svg";
 import {Button} from "../components/ui/Button.tsx";
 import {Link} from "react-router";
+import { useTranslation } from "react-i18next";
 
 interface BasketProps {
     isAuthenticated: boolean;
@@ -11,12 +12,14 @@ const Basket = ({
     isAuthenticated,
     openLogin,
                 }:BasketProps) => {
+    const { t } = useTranslation();
+
     return (
         <section className="bg-white mb-4 font-manrope">
             <div className="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[70vh] px-8">
                 {/*Заголовок*/}
                 <h1 className="text-3xl sm:text-5xl mb-6 sm:mb-12 font-bodoni text-olive">
-                    Кошик
+                    {t("basket.title")}
                 </h1>
 
                 {/*Основний контент*/}
@@ -30,7 +33,7 @@ const Basket = ({
                         {/*Опис*/}
                         <div>
                             <p className="text-sm sm:text-base mt-2 mb-3 sm:mb-5 leading-none">
-                                У кошику немає товарів
+                                {t("basket.emptyDescription")}
                             </p>
                         </div>
 
@@ -38,7 +41,7 @@ const Basket = ({
                         <div>
                             <Button className="text-xs sm:text-base py-2.5 px-12 sm:px-22">
                                 <Link to="/">
-                                    Повернутися до магазину
+                                    {t("basket.backToShop")}
                                 </Link>
                             </Button>
                         </div>
@@ -48,10 +51,10 @@ const Basket = ({
                         {/*Опис розбитий на два рядки*/}
                         <div className="text-center text-sm sm:text-base mt-2 mb-3 sm:mb-5 leading-none">
                             <p>
-                                Увійдіть в акаунт UNTOUCHED
+                                {t("basket.loginTitle")}
                             </p>
                             <p>
-                                Щоб додавати товари в обране, кошик, робити замовлення
+                                {t("basket.loginDescription")}
                             </p>
                         </div>
 
@@ -60,7 +63,7 @@ const Basket = ({
                             <Button className="text-xs sm:text-base py-2.5 px-12 sm:px-22"
                                     onClick={() => openLogin()}
                             >
-                                Увійти або зареєструватися
+                                {t("basket.loginOrRegister")}
                             </Button>
                         </div>
                     </div>

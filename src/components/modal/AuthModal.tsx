@@ -1,12 +1,15 @@
 import {type MouseEvent, useEffect, useRef} from "react";
+import { useTranslation } from "react-i18next";
 import { useAuthModal } from "../../hooks/useAuthModal.ts";
 import {LoginForm} from "../LoginForm.tsx";
 import {RegisterFlow} from "../RegisterFlow.tsx";
-import {ForgotPasswordForm} from "../ForgonPasswordForm.tsx";
+import {ForgotPasswordForm} from "../ForgotPasswordForm.tsx";
 import {useAuth} from "../../hooks/useAuth.ts";
 import {EmailVerificationForm} from "../EmailVerification.tsx";
 
 export const AuthModal = () => {
+    const { t } = useTranslation("common");
+
     // Стан модалки та дії керування нею з хука авторизації
     const { mode, isOpen, closeModal, setMode, authSuccess } = useAuthModal();
     const { user, isAuthenticated, isLoading } = useAuth();
@@ -79,7 +82,7 @@ export const AuthModal = () => {
                 <button
                     type="button"
                     onClick={closeModal}
-                    aria-label="Закрити"
+                    aria-label={t("ui.modal.close")}
                     className="absolute select-none right-4 top-4 px-2 py-1 text-sm font-bold transition hover:text-gray-700 hover:cursor-pointer"
                 >
                     ✕

@@ -1,13 +1,14 @@
-import { type SyntheticEvent, useEffect, useState } from "react";
+import {type SyntheticEvent, useEffect, useMemo, useState} from "react";
 import { Input } from "./ui/Input.tsx";
 import { StepDots } from "./ui/StepDots.tsx";
 import { CodeInput } from "./ui/CodeInput.tsx";
 import { useAuth } from "../hooks/useAuth.ts";
 import {useConfirmCodeMutation, useRequestCodeMutation} from "../apis/emailVerifacationApi.ts";
-import {step1Schema, step2Schema} from "../validation/auth/emailVerificationSchema.ts";
+import {createEmailVerificationSchema} from "../validation/auth/emailVerificationSchema.ts";
 import {z} from "zod";
 import {useRefreshMutation} from "../apis/authApi.ts";
 import {Button} from "./ui/Button.tsx";
+import { useTranslation } from "react-i18next";
 type VerifyEmailStep = 1 | 2 | 3;
 
 const TOTAL_STEPS: VerifyEmailStep = 3;
@@ -37,6 +38,8 @@ export const EmailVerificationForm = ({
                                           onSuccess,
                                           initialEmail = "",
                                       }: EmailVerificationFormProps) => {
+    const { t } = useTranslation("auth");
+    const { step1Schema, step2Schema } = useMemo(() => createEmailVerificationSchema(t), [t]);
     const [step, setStep] = useState<VerifyEmailStep>(1);
     const [shakeKey, setShakeKey] = useState(0);
     const [resendSeconds, setResendSeconds] = useState(0);
@@ -100,7 +103,7 @@ export const EmailVerificationForm = ({
             )?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Не вдалося надіслати код підтвердження";
+                : data?.message || data?.error || t("emailVerification.errors.sendCodeFailed");
 
             setErrors(message);
             setShakeKey((prev) => prev + 1);
@@ -123,7 +126,7 @@ export const EmailVerificationForm = ({
             )?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Не вдалося підтвердити електронну пошту";
+                : data?.message || data?.error || t("emailVerification.errors.verifyFailed");
 
             setErrors(message);
             setShakeKey((prev) => prev + 1);
@@ -194,7 +197,7 @@ export const EmailVerificationForm = ({
             {step === 1 && (
                 <div className="flex flex-1 flex-col">
                     <h2 className="text-center text-xl font-medium tracking-tight">
-                        Підтвердження пошти
+                        {t("emailVerification.step1.title")}
                     </h2>
 
                     <form
@@ -204,11 +207,11 @@ export const EmailVerificationForm = ({
                         className="mt-6 flex flex-1 flex-col"
                     >
                         <Input
-                            label="Електронна пошта"
+                            label={t("emailVerification.step1.emailLabel")}
                             type="email"
                             autoComplete="email"
                             required
-                            helperText="Введіть електронну пошту — ми надішлемо шестизначний код для її підтвердження."
+                            helperText={t("emailVerification.step1.emailHelper")}
                             value={formData.email}
                             onChange={(e) => {
                                 updateField("email", e.target.value);
@@ -225,7 +228,7 @@ export const EmailVerificationForm = ({
             {step === 2 && (
                 <div className="flex flex-1 flex-col">
                     <h2 className="text-center text-xl font-medium tracking-tight">
-                        Перевірка коду
+                        {t("emailVerification.step2.title")}
                     </h2>
 
                     <form
@@ -235,8 +238,8 @@ export const EmailVerificationForm = ({
                         className="mt-6 flex flex-1 flex-col"
                     >
                         <CodeInput
-                            label="Введіть код із листа"
-                            helperText={`Введіть шестизначний код, який надіслано на адресу${formData.email ? ` (${formData.email})` : " електронної пошти"}.`}
+                            label={t("emailVerification.step2.codeLabel")}
+                            helperText={formData.email ? t("emailVerification.step2.codeHelperWithEmail", { email: formData.email }) : t("emailVerification.step2.codeHelperGeneric")}
                             value={formData.code}
                             onChange={(value) => {
                                 updateField("code", value);
@@ -256,11 +259,11 @@ export const EmailVerificationForm = ({
                             >
                                 {resendSeconds > 0 ? (
                                     <span className="text-gray-500">
-                                        Надіслати код повторно через <span>{resendSeconds} с</span>
+                                        {t("emailVerification.resend.countdown", { seconds: resendSeconds })}
                                     </span>
                                 ) : (
                                     <span>
-                                        {isCodeSending ? "Надсилаємо код..." : "Надіслати код повторно"}
+                                        {isCodeSending ? t("emailVerification.resend.sending") : t("emailVerification.resend.action")}
                                     </span>
                                 )}
                             </button>
@@ -273,7 +276,7 @@ export const EmailVerificationForm = ({
                                 }}
                                 className="cursor-pointer text-gray-600 transition hover:text-gray-800 hover:underline"
                             >
-                                Змінити пошту
+                                {t("emailVerification.step2.changeEmail")}
                             </button>
                         </div>
                     </form>
@@ -284,7 +287,7 @@ export const EmailVerificationForm = ({
                 <div className="flex flex-1 flex-col">
                     <div className="my-auto">
                         <h2 className="text-center text-xl font-medium tracking-tight">
-                            Електронну пошту підтверджено
+                            {t("emailVerification.step3.title")}
                         </h2>
                     </div>
                 </div>
@@ -310,10 +313,10 @@ export const EmailVerificationForm = ({
                     >
                         {resendSeconds > 0 ? (
                             <span>
-                                Надіслати код повторно через <span>{resendSeconds} с</span>
+                                {t("emailVerification.resend.countdown", { seconds: resendSeconds })}
                             </span>
                         ) : (
-                            <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код"}</span>
+                            <span>{isCodeSending ? t("emailVerification.resend.sending") : t("emailVerification.step1.submit")}</span>
                         )}
                     </Button>
                 )}
@@ -325,7 +328,7 @@ export const EmailVerificationForm = ({
                         form="verify-email-2"
                         className="mt-auto mb-10 h-11 w-full px-5 font-medium"
                     >
-                        <span>{isVerifying ? "Перевіряємо..." : "Підтвердити"}</span>
+                        <span>{isVerifying ? t("emailVerification.step2.verifying") : t("emailVerification.step2.submit")}</span>
                     </Button>
                 )}
 
@@ -334,7 +337,7 @@ export const EmailVerificationForm = ({
                         onClick={onSuccess}
                         className="mb-10 h-11 w-full px-5 font-medium"
                     >
-                        Готово
+                        {t("emailVerification.step3.done")}
                     </Button>
                 )}
 

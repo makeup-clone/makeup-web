@@ -1,4 +1,5 @@
-import {type SyntheticEvent, useState} from "react";
+import {type SyntheticEvent, useMemo, useState} from "react";
+import { useTranslation } from "react-i18next";
 import {Input} from "./ui/Input.tsx";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {loginSchema} from "../validation/auth/loginSchema.ts";
@@ -36,7 +37,9 @@ export const LoginForm = ({
                               onSwitchToRegister,
                               onForgotPassword,
                           }: LoginFormProps) => {
+    const { t } = useTranslation("auth");
     // Мутація входу та стан серверної помилки (невірні дані / мережа / інше)
+    const schema = useMemo(() => loginSchema(t), [t]);
     const [login, { isLoading }] = useLoginMutation();
     const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -83,7 +86,7 @@ export const LoginForm = ({
         setIsEmailSubmitting(true);
         setSubmitError(null);
 
-        const result = loginSchema.safeParse(formData);
+        const result = schema.safeParse(formData);
 
         if (!result.success) {
             setErrors({
@@ -110,7 +113,7 @@ export const LoginForm = ({
             const data = (err as { data?: { message?: string | string[]; error?: string } })?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Невірна email або пароль";
+                : data?.message || data?.error || t("login.errors.invalidCredentials");
 
             setSubmitError(message);
             setShakeKey((prev) => prev + 1);
@@ -123,18 +126,18 @@ export const LoginForm = ({
     return (
         <div>
             <h2 className="text-center text-xl font-medium tracking-tight">
-                Увійти до особистого кабінету
+                {t("login.title")}
             </h2>
 
              {/*Вхід через Google*/}
             <GoogleAuthButton rememberMe={rememberMe} isEmailSubmitting={isEmailSubmitting} isGoogleLoggingIn={isGoogleLoggingIn} setIsGoogleLoggingIn={setIsGoogleLoggingIn} />
 
-            <div className="my-3 text-center text-sm text-gray-700">або</div>
+            <div className="my-3 text-center text-sm text-gray-700">{t("login.or")}</div>
 
             {/* Основна форма входу за email і паролем */}
             <form onSubmit={handleSubmit} noValidate className="flex flex-col">
                 <Input
-                    label="Електронна пошта"
+                    label={t("login.emailLabel")}
                     type="email"
                     autoComplete="email"
                     required
@@ -149,7 +152,7 @@ export const LoginForm = ({
 
                 <Input
                     containerClassName="mt-4"
-                    label="Пароль"
+                    label={t("login.passwordLabel")}
                     type={showPassword ? "text" : "password"}
                     autoComplete="current-password"
                     required
@@ -177,7 +180,7 @@ export const LoginForm = ({
                         }}
                         className={`text-gray-600 transition ${!isGoogleLoggingIn && !isEmailSubmitting && "cursor-pointer hover:underline hover:text-gray-800"}`}
                     >
-                        Забули пароль?
+                        {t("login.forgotPassword")}
                     </button>
                 </div>
 
@@ -200,28 +203,28 @@ export const LoginForm = ({
                     isLoading={isLoading}
                     className="mt-5 h-11 w-full px-5 font-medium"
                 >
-                    <span>{isLoading ? "Вхід..." : "Увійти"}</span>
+                    <span>{isLoading ? t("login.signingIn") : t("login.submit")}</span>
                 </Button>
 
                 {/* Чекбокс запам'ятовування сесії */}
                 <CheckboxField
                     disabled={isLoading || isGoogleLoggingIn}
                     containerClassName="mt-4"
-                    label={<span>Запам&apos;ятати мене</span>}
+                    label={<span>{t("login.rememberMe")}</span>}
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
                 />
 
                 {/* Перемикання на багатоетапну реєстрацію */}
                 <p className="mt-6 text-center text-xs">
-                    Немає облікового запису?{" "}
+                    {t("login.noAccountPrompt")}{" "}
                     <button
                         type="button"
                         disabled={isGoogleLoggingIn || isEmailSubmitting}
                         onClick={onSwitchToRegister}
                         className={`text-gray-600 transition ${!isGoogleLoggingIn && !isEmailSubmitting && "cursor-pointer hover:underline hover:text-gray-800"}`}
                     >
-                        Зареєструватися
+                        {t("login.registerCta")}
                     </button>
                 </p>
             </form>

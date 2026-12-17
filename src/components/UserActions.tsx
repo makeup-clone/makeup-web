@@ -8,10 +8,13 @@ import heart3Icon from "../assets/heart-01.svg";
 import profile3Icon from "../assets/profile-01.svg";
 import shopping3Icon from "../assets/shopping-01.svg";
 import {useNavigate} from "react-router";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "./LanguageSwitcher.tsx";
 
 const ACTION_BTN_STYLE = "w-7 h-7 sm:w-9 sm:h-9 shrink-0 text-olive";
 
 const UserActions = () => {
+    const { t } = useTranslation("common");
     const { openLogin } = useAuthModal();
     const { isAuthenticated } = useAuth();
     const { toggleMenu } = useProfileMenu();
@@ -21,7 +24,7 @@ const UserActions = () => {
     const btns = [
         {
             key: '1',
-            title: isAuthenticated ? "Меню профілю" : "Увійти",
+            title: isAuthenticated ? t("userActions.profileMenu") : t("userActions.signIn"),
             label:
                 <div>
                     <img src={profile3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
@@ -35,7 +38,7 @@ const UserActions = () => {
         },
         {
             key: '2',
-            title: "Фаворити",
+            title: t("userActions.favorites"),
             label:
                 <div>
                     <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
@@ -44,7 +47,7 @@ const UserActions = () => {
         },
         {
             key: '3',
-            title: "Кошик",
+            title: t("userActions.cart"),
             label:
                 <div>
                     <img src={shopping3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
@@ -70,6 +73,7 @@ const UserActions = () => {
                         </UserActionBtn>
                     )
                 ))}
+                <LanguageSwitcher />
             </div>
         </>
     )

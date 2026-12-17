@@ -1,0 +1,104 @@
+{
+  "footer": {
+    "description": "Краса бути собою. Оригінальна косметика і парфумерія з доставкою по Україні.",
+    "buyers": {
+      "title": "Покупцям",
+      "deliveryAndPayment": "Доставка і оплата",
+      "returns": "Повернення товару",
+      "loyaltyProgram": "Програма лояльності",
+      "giftCertificates": "Подарункові сертифікати"
+    },
+    "company": {
+      "title": "Компанія",
+      "about": "Про нас",
+      "stores": "Наші магазини",
+      "careers": "Вакансії",
+      "blog": "Блог"
+    },
+    "contacts": {
+      "title": "Контакти",
+      "workingHours": "Щодня 9:00–21:00"
+    },
+    "copyright": "© {{year}} Untouched. Усі права захищено."
+  },
+  "header": {
+    "openMenu": "Відкрити меню",
+    "closeMenu": "Закрити меню"
+  },
+  "hero": {
+    "titleLine1": "Краса бути",
+    "titleLine2": "Собою",
+    "description": "Догляд, макіяж та парфуми від світових брендів — без фільтрів і зайвого. Підберемо засоби саме під ваш тип шкіри і доставимо вже завтра.",
+    "catalogCta": "Перейти до каталогу",
+    "previews": {
+      "skincareAlt": "Засоби для догляду за шкірою",
+      "perfumeAlt": "Парфумерія",
+      "bodycareAlt": "Засоби для тіла"
+    }
+  },
+  "nav": {
+    "home": "Головна",
+    "catalog": "Каталог",
+    "aboutUs": "Про нас",
+    "contacts": "Контакти"
+  },
+  "userActions": {
+    "profileMenu": "Меню профілю",
+    "signIn": "Увійти",
+    "favorites": "Фаворити",
+    "cart": "Кошик"
+  },
+  "notFound": {
+    "title": "Сторінку не знайдено",
+    "description": "Перевірте адресу або скористайтеся кнопками нижче, щоб повернутися до роботи.",
+    "back": "Назад",
+    "goHome": "На головну"
+  },
+  "ui": {
+    "codeInput": {
+      "digitOf": "{{label}} — цифра {{index}} з {{length}}"
+    },
+    "input": {
+      "showPassword": "Показати пароль",
+      "hidePassword": "Приховати пароль"
+    },
+    "searchBar": {
+      "placeholder": "Пошук..."
+    },
+    "modal": {
+      "close": "Закрити"
+    },
+    "stepDots": {
+      "ariaLabel": "Крок {{current}} з {{total}}"
+    }
+  },
+  "profileMenu": {
+    "profile": "Особистий кабінет",
+    "logout": "Вийти",
+    "loggingOut": "Виходимо..."
+  },
+  "basket": {
+    "title": "Кошик",
+    "emptyDescription": "У кошику немає товарів",
+    "backToShop": "Повернутися до магазину",
+    "loginTitle": "Увійдіть в акаунт UNTOUCHED",
+    "loginDescription": "Щоб додавати товари в обране, кошик, робити замовлення",
+    "loginOrRegister": "Увійти або зареєструватися"
+  },
+  "catalog": {
+    "loading": "Завантаження каталогу...",
+    "loadError": "Не вдалося завантажити категорії. Перевірте з'єднання з сервером.",
+    "empty": "Категорій не знайдено.",
+    "mainCategoriesAriaLabel": "Основні категорії"
+  },
+  "contacts": {
+    "title": "Контакти",
+    "login": "Увійти",
+    "register": "Реєстрація"
+  },
+  "favorites": {
+    "title": "Обране",
+    "emptyDescription": "Немає обраних товарів",
+    "backToShop": "Повернутися до магазину"
+  }
+}

@@ -1,24 +1,27 @@
-import {useAuthModal} from "../hooks/useAuthModal.ts";
+import { useAuthModal } from "../hooks/useAuthModal.ts";
+import { useTranslation } from "react-i18next";
 
 const Contacts = () => {
+    const { t } = useTranslation();
     const { openLogin, openRegister } = useAuthModal();
+
     return (
         <>
-            <h1 className={"text-center py-5 text-xl"}>Контакти</h1>
+            <h1 className="text-center py-5 text-xl">{t("contacts.title")}</h1>
             <div className="flex gap-2">
                 <button
                     type="button"
                     onClick={() => openLogin()}
                     className="rounded-lg border px-3 py-1.5 text-sm"
                 >
-                    Увійти
+                    {t("contacts.login")}
                 </button>
                 <button
                     type="button"
                     onClick={() => openRegister()}
                     className="rounded-lg bg-neutral-900 px-3 py-1.5 text-sm text-white"
                 >
-                    Реєстрація
+                    {t("contacts.register")}
                 </button>
             </div>
         </>

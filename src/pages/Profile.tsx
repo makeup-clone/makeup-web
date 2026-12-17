@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { useTranslation } from "react-i18next";
 import {
     Check,
     Copy,
@@ -47,6 +48,7 @@ const Profile = ({
                                 onOpenForgotPassword,
                                 onOpenEmailVerification,
                             }: ProfilePageProps) => {
+    const { t } = useTranslation("auth");
     const navigate = useNavigate();
     const [copiedEmail, setCopiedEmail] = useState(false);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
@@ -92,11 +94,10 @@ const Profile = ({
                 </div>
 
                 <h1 className="mt-5 text-2xl font-medium tracking-tight text-gray-900">
-                    Ви не авторизовані
+                    {t("profile.unauthenticated.title")}
                 </h1>
                 <p className="mt-2 text-sm leading-relaxed text-gray-600">
-                    Увійдіть в акаунт, щоб переглядати особисті дані, історію
-                    замовлень та налаштування безпеки.
+                    {t("profile.unauthenticated.description")}
                 </p>
             </div>
         );
@@ -141,14 +142,14 @@ const Profile = ({
                                 {String(user.isEmailConfirmed).toLowerCase() === "true" ? (
                                     <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-white px-2.5 py-0.5 text-xs font-medium text-olive">
                                         <ShieldCheck className="h-3.5 w-3.5 text-olive" />
-                                        Акаунт активний
+                                        {t("profile.status.active")}
                                     </span>
                                 ) : (
                                     <button
                                         onClick={onOpenEmailVerification}
                                         type="button"
                                         className="cursor-pointer inline-flex items-center gap-1 rounded-full border border-black/10 bg-white hover:bg-gray-100 transition duration-200 px-2.5 py-0.5 text-xs font-medium text-gray-500">
-                                        Акаунт неактивний
+                                        {t("profile.status.inactive")}
                                     </button>
                                 )}
                             </div>
@@ -158,13 +159,13 @@ const Profile = ({
                                 <button
                                     type="button"
                                     onClick={handleCopyEmail}
-                                    title="Скопіювати пошту"
+                                    title={t("profile.email.copy")}
                                     className="inline-flex cursor-pointer items-center gap-1 rounded-md px-1.5 py-0.5 text-xs text-gray-500 transition hover:bg-black/5 hover:text-gray-800"
                                 >
                                     {copiedEmail ? (
                                         <>
                                             <Check className="h-3.5 w-3.5 text-olive" />
-                                            <span>Скопійовано</span>
+                                            <span>{t("profile.email.copied")}</span>
                                         </>
                                     ) : (
                                         <Copy className="h-3.5 w-3.5" />
@@ -174,7 +175,7 @@ const Profile = ({
 
                             {user.id && (
                                 <p className="mt-1 text-xs text-gray-500">
-                                    ID користувача: {user.id}
+                                    {t("profile.userId", { id: user.id })}
                                 </p>
                             )}
                         </div>
@@ -187,7 +188,7 @@ const Profile = ({
                         className="inline-flex h-10 cursor-pointer items-center justify-center gap-2 self-start rounded-full border border-black/15 bg-white px-4 text-xs font-medium text-gray-800 transition hover:border-red-200 hover:bg-red-50 hover:text-red-700 disabled:opacity-50 sm:self-center"
                     >
                         <LogOut className="h-3.5 w-3.5" />
-                        {isLoggingOut ? "Вихід..." : "Вийти з акаунту"}
+                        {isLoggingOut ? t("profile.logout.loggingOut") : t("profile.logout.action")}
                     </button>
                 </div>
             </section>
@@ -196,36 +197,36 @@ const Profile = ({
             <section className="mt-6 grid gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/20">
                     <div className="flex items-center justify-between text-gray-500">
-                        <span className="text-xs font-medium">Замовлення</span>
+                        <span className="text-xs font-medium">{t("profile.stats.orders.title")}</span>
                         <Package className="h-4 w-4" strokeWidth={1.6} />
                     </div>
                     <p className="mt-3 text-2xl font-medium text-gray-900">0</p>
                     <p className="mt-1 text-xs text-gray-500">
-                        Активних замовлень поки немає
+                        {t("profile.stats.orders.empty")}
                     </p>
                 </div>
 
                 <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/20">
                     <div className="flex items-center justify-between text-gray-500">
-                        <span className="text-xs font-medium">Обране</span>
+                        <span className="text-xs font-medium">{t("profile.stats.favorites.title")}</span>
                         <Heart className="h-4 w-4" strokeWidth={1.6} />
                     </div>
                     <p className="mt-3 text-2xl font-medium text-gray-900">0</p>
                     <p className="mt-1 text-xs text-gray-500">
-                        Збережені товари з&apos;являться тут
+                        {t("profile.stats.favorites.empty")}
                     </p>
                 </div>
 
                 <div className="rounded-2xl border border-black/10 bg-white p-5 transition hover:border-black/20">
                     <div className="flex items-center justify-between text-gray-500">
-                        <span className="text-xs font-medium">Статус</span>
+                        <span className="text-xs font-medium">{t("profile.stats.role.title")}</span>
                         <ShieldCheck className="h-4 w-4" strokeWidth={1.6} />
                     </div>
                     <p className="mt-3 text-2xl font-medium text-gray-900">
-                        {user.roles?.includes("Admin") ? "Адміністратор" : "Користувач"}
+                        {user.roles?.includes("Admin") ? t("profile.stats.role.admin") : t("profile.stats.role.user")}
                     </p>
                     <p className="mt-1 text-xs text-gray-500">
-                        Стандартний доступ до кабінету
+                        {t("profile.stats.role.description")}
                     </p>
                 </div>
             </section>
@@ -237,15 +238,15 @@ const Profile = ({
                     <div className="flex items-center justify-between border-b border-black/10 pb-4">
                         <div>
                             <h2 className="text-base font-medium text-gray-900">
-                                Особиста інформація
+                                {t("profile.personalInfo.title")}
                             </h2>
                             <p className="mt-0.5 text-xs text-gray-500">
-                                Поточні дані з профілю користувача
+                                {t("profile.personalInfo.subtitle")}
                             </p>
                         </div>
 
                         <span className="rounded-full bg-cream-light/50 px-3 py-1 text-xs text-gray-600">
-                            Тестовий режим
+                            {t("profile.personalInfo.testMode")}
                         </span>
                     </div>
 
@@ -253,7 +254,7 @@ const Profile = ({
                         <div className="rounded-xl border border-black/5 bg-cream-light/50 p-3.5">
                             <dt className="flex items-center gap-1.5 text-xs text-gray-500">
                                 <User className="h-3.5 w-3.5" />
-                                Ім&apos;я та прізвище
+                                {t("profile.personalInfo.fullName")}
                             </dt>
                             <dd className="mt-1.5 text-sm font-medium text-gray-900">
                                 {displayName}
@@ -263,7 +264,7 @@ const Profile = ({
                         <div className="rounded-xl border border-black/5 bg-cream-light/50 p-3.5">
                             <dt className="flex items-center gap-1.5 text-xs text-gray-500">
                                 <Mail className="h-3.5 w-3.5" />
-                                Електронна пошта
+                                {t("profile.personalInfo.email")}
                             </dt>
                             <dd className="mt-1.5 text-sm font-medium text-gray-900">
                                 {user.email}
@@ -273,19 +274,19 @@ const Profile = ({
                         <div className="rounded-xl border border-black/5 bg-cream-light/50 p-3.5">
                             <dt className="flex items-center gap-1.5 text-xs text-gray-500">
                                 <Phone className="h-3.5 w-3.5" />
-                                Телефон
+                                {t("profile.personalInfo.phone")}
                             </dt>
                             <dd className="mt-1.5 text-sm font-medium text-gray-900">
-                                {user.phone || "Не вказано"}
+                                {user.phone || t("profile.personalInfo.notSpecified")}
                             </dd>
                         </div>
 
                         <div className="rounded-xl border border-black/5 bg-cream-light/50 p-3.5">
                             <dt className="text-xs text-gray-500">
-                                Дата реєстрації
+                                {t("profile.personalInfo.createdAt")}
                             </dt>
                             <dd className="mt-1.5 text-sm font-medium text-gray-900">
-                                {formatCreatedAt(user.createdAt) || "Дані не передано"}
+                                {formatCreatedAt(user.createdAt) || t("profile.personalInfo.noCreatedAt")}
                             </dd>
                         </div>
                     </dl>
@@ -297,28 +298,26 @@ const Profile = ({
                         <div className="flex items-center gap-2 border-b border-black/10 pb-4">
                             <KeyRound className="h-4 w-4 text-gray-700" />
                             <h2 className="text-base font-medium text-gray-900">
-                                Безпека та вхід
+                                {t("profile.security.title")}
                             </h2>
                         </div>
 
                         <p className="mt-4 text-xs leading-relaxed text-gray-600">
-                            Керування паролем та способами входу в обліковий
-                            запис. Секція підготовлена для підключення зміни
-                            пароля та Google-акаунту.
+                            {t("profile.security.description")}
                         </p>
 
                         <div className="mt-4 rounded-xl border border-black/10 bg-cream-light/60 p-3.5 text-xs">
                             <div className="flex items-center justify-between">
                                 <span className="font-medium text-gray-800">
-                                    Google акаунт
+                                    {t("profile.security.googleAccount")}
                                 </span>
                                 {user?.providers?.includes("Google") ? (
                                     <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-green-500">
-                                        Прив&apos;язано
+                                        {t("profile.security.linked")}
                                     </span>
                                 ) :
                                     <span className="rounded-full bg-white px-2 py-0.5 text-[11px] text-gray-500">
-                                        Не прив&apos;язано
+                                        {t("profile.security.notLinked")}
                                     </span>
                                 }
 
@@ -332,7 +331,7 @@ const Profile = ({
                         onClick={onOpenForgotPassword}
                         className="mt-6 flex h-10 w-full cursor-pointer items-center justify-center rounded-full border border-black/15 bg-white px-4 text-xs font-medium text-gray-800 transition hover:bg-cream-light/50"
                     >
-                        Змінити або відновити пароль
+                        {t("profile.security.changeOrResetPassword")}
                     </button>
                 </div>
             </section>

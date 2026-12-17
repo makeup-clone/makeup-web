@@ -1,12 +1,13 @@
-import {type SyntheticEvent, useState} from "react";
+import {type SyntheticEvent, useMemo, useState} from "react";
 import {Input} from "./ui/Input.tsx";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {StepDots} from "./ui/StepDots.tsx";
 import {useAuthModal} from "../hooks/useAuthModal.ts";
 import {z} from "zod";
-import {step1Schema, step2Schema, step3Schema} from "../validation/auth/registerSchema.ts";
+import {createRegisterSchema} from "../validation/auth/registerSchema.ts";
 import {useRegisterMutation} from "../apis/authApi.ts";
 import {Button} from "./ui/Button.tsx";
+import { useTranslation } from "react-i18next";
 
 // Допустимі кроки багатоетапної реєстрації
 type RegisterStep = 1 | 2 | 3 | 4 | 5;
@@ -55,10 +56,12 @@ export const RegisterFlow = ({
                                  onSwitchToLogin,
                                  onSuccess,
                              }: RegisterFlowProps) => {
+    const { t } = useTranslation("auth");
     // Мутація реєстрації та стан серверної помилки
     const [register, { isLoading }] = useRegisterMutation();
     const [submitError, setSubmitError] = useState<string | null>(null);
 
+    const { step1Schema, step2Schema, step3Schema } = useMemo(() => createRegisterSchema(t), [t]);
     // Поточний крок та дані форми / помилки валідації
     const [step, setStep] = useState<RegisterStep>(1);
     const [formData, setFormData] = useState<RegisterFormData>(INITIAL_DATA);
@@ -223,7 +226,7 @@ export const RegisterFlow = ({
             )?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Не вдалося завершити реєстрацію";
+                : data?.message || data?.error || t("register.errors.registerFailed");
 
             setSubmitError(message);
             setShakeKey((prev) => prev + 1);
@@ -247,12 +250,12 @@ export const RegisterFlow = ({
                 {step === 1 && (
                     <div>
                         <h2 className="text-center text-xl font-medium tracking-tight">
-                            Створення нового облікового запису
+                            {t("register.step1.title")}
                         </h2>
                         {/* Поля 1-го кроку */}
                         <form id="register-step-1" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
                             <Input
-                                label="Ім'я"
+                                label={t("register.step1.firstNameLabel")}
                                 type="text"
                                 autoComplete="given-name"
                                 value={formData.firstName}
@@ -266,7 +269,7 @@ export const RegisterFlow = ({
 
                             <Input
                                 containerClassName="mt-4"
-                                label="Прізвище"
+                                label={t("register.step1.lastNameLabel")}
                                 type="text"
                                 autoComplete="family-name"
                                 value={formData.lastName}
@@ -280,7 +283,7 @@ export const RegisterFlow = ({
 
                             <Input
                                 containerClassName="mt-4"
-                                label="Електронна пошта"
+                                label={t("register.step1.emailLabel")}
                                 type="email"
                                 autoComplete="email"
                                 value={formData.email}
@@ -299,15 +302,15 @@ export const RegisterFlow = ({
                 {step === 2 && (
                     <div>
                         <h2 className="text-center text-xl font-medium tracking-tight">
-                            Створіть пароль
+                            {t("register.step2.title")}
                         </h2>
                         {/* Поля 2-го кроку */}
                         <form id="register-step-2" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
                             <Input
-                                label="Пароль"
+                                label={t("register.step2.passwordLabel")}
                                 type={showPassword ? "text" : "password"}
                                 autoComplete="new-password"
-                                helperText="Пароль має містити мінімум 8 символів"
+                                helperText={t("register.step2.passwordHelper")}
                                 value={formData.password}
                                 onChange={(e) => {
                                     updateField("password", e.target.value)
@@ -322,7 +325,7 @@ export const RegisterFlow = ({
 
                             <Input
                                 containerClassName="mt-4"
-                                label="Підтвердити пароль"
+                                label={t("register.step2.confirmPasswordLabel")}
                                 type={showConfirmPassword ? "text" : "password"}
                                 autoComplete="new-password"
                                 value={formData.confirmPassword}
@@ -339,7 +342,7 @@ export const RegisterFlow = ({
 
                             <CheckboxField
                                 containerClassName="mt-4 font-medium"
-                                label="Запам'ятати мене"
+                                label={t("register.step2.rememberMe")}
                                 checked={rememberMe}
                                 onChange={(e) =>
                                     setRememberMe(e.target.checked)
@@ -353,13 +356,13 @@ export const RegisterFlow = ({
                 {step === 3 && (
                     <div>
                         <h2 className="text-center text-xl font-medium tracking-tight">
-                            Погодьтеся з умовами
+                            {t("register.step3.title")}
                         </h2>
                         {/* Чекбокси 3-го кроку */}
                         <form id="register-step-3" onSubmit={handleNextStep} noValidate className="mt-6 flex flex-col">
                             <div className="flex flex-col gap-3.5">
                                 <CheckboxField
-                                    label="Я погоджуюсь з Умовами використання та Політикою конфіденційності *"
+                                    label={t("register.step3.acceptTerms")}
                                     checked={acceptTerms}
                                     onChange={(e) => {
                                         setAcceptTerms(e.target.checked);
@@ -370,7 +373,7 @@ export const RegisterFlow = ({
                                 />
 
                                 <CheckboxField
-                                    label="Я погоджуюсь на обробку персональної інформації *"
+                                    label={t("register.step3.acceptPersonalData")}
                                     checked={acceptPersonalData}
                                     onChange={(e) => {
                                         setAcceptPersonalData(e.target.checked);
@@ -381,14 +384,14 @@ export const RegisterFlow = ({
                                 />
 
                                 <CheckboxField
-                                    label="Я погоджуюсь отримувати новини про новинки, знижки, акції"
+                                    label={t("register.step3.acceptMarketing")}
                                     checked={acceptMarketing}
                                     onChange={(e) =>
                                         setAcceptMarketing(e.target.checked)
                                     }
                                 />
 
-                                <p>* - обов&apos;язкові пункти</p>
+                                <p>{t("register.step3.requiredNote")}</p>
                             </div>
                         </form>
                     </div>
@@ -398,13 +401,13 @@ export const RegisterFlow = ({
                 {step === 4 && (
                     <div>
                         <h2 className="text-center text-xl font-medium tracking-tight">
-                            Перевірте дані
+                            {t("register.step4.title")}
                         </h2>
 
                         <div className="mt-6 space-y-4 rounded-lg p-4 text-sm">
                             <div className="flex items-center justify-between gap-2 border-b border-gray-700 pb-3">
                                 <div>
-                                    <p className="mb-1 text-xs">Особисті дані</p>
+                                    <p className="mb-1 text-xs">{t("register.step4.personalDataTitle")}</p>
                                     <div>
                                         {/*<p className="text-xs m-0 text-gray-600">Прізвище ім&apos;я</p>*/}
                                         <p className="text-[15px]">{formData.firstName} {formData.lastName}</p>
@@ -417,7 +420,7 @@ export const RegisterFlow = ({
                                     onClick={() => handleSetStep(1)}
                                     className="cursor-pointer text-xs font-semibold hover:text-gray-700 hover:underline"
                                 >
-                                    Змінити
+                                    {t("register.step4.change")}
                                 </button>
                             </div>
 
@@ -425,9 +428,9 @@ export const RegisterFlow = ({
                                 <div>
                                     <p className="mb-1 text-xs">Згоди з умовами</p>
                                     <ul className="mt-2 text-[15px] font-medium">
-                                        <li className={`mb-1 ${!acceptTerms && "text-red-700"}`}><span className="me-1">·</span> Умови використання</li>
-                                        <li className={`mb-1 ${!acceptPersonalData && "text-red-700"}`}><span className="me-1">·</span> Обробка персональної інформації</li>
-                                        <li className={`${!acceptMarketing && "text-red-700"}`}><span className="me-1">·</span> Отримання новин</li>
+                                        <li className={`mb-1 ${!acceptTerms && "text-red-700"}`}><span className="me-1">·</span> {t("register.step4.termsItem")}</li>
+                                        <li className={`mb-1 ${!acceptPersonalData && "text-red-700"}`}><span className="me-1">·</span> {t("register.step4.personalDataItem")}</li>
+                                        <li className={`${!acceptMarketing && "text-red-700"}`}><span className="me-1">·</span> {t("register.step4.marketingItem")}</li>
                                     </ul>
                                 </div>
                                 <button
@@ -435,7 +438,7 @@ export const RegisterFlow = ({
                                     onClick={() => handleSetStep(1)}
                                     className="cursor-pointer text-xs font-semibold hover:text-gray-700 hover:underline"
                                 >
-                                    Змінити
+                                    {t("register.step4.change")}
                                 </button>
                             </div>
                         </div>
@@ -446,7 +449,7 @@ export const RegisterFlow = ({
                 {step === 5 && (
                     <div className="my-auto text-center ">
                         <h2 className="text-xl font-medium tracking-tight">
-                            Реєстрація пройшла успішно!
+                            {t("register.step5.title")}
                         </h2>
                     </div>
                 )}
@@ -474,14 +477,14 @@ export const RegisterFlow = ({
                                 form={`register-step-${step}`}
                                 className="h-11 w-full px-5 font-medium"
                             >
-                                Далі
+                                {t("register.navigation.next")}
                             </Button>) : (
                             <div className="flex gap-px">
                                 <Button
                                     onClick={handlePrevStep}
                                     className="h-11 w-full px-5 font-medium rounded-r-none"
                                 >
-                                    Назад
+                                    {t("register.navigation.back")}
                                 </Button>
                                 {step === 4 ?(
                                     <Button
@@ -489,14 +492,14 @@ export const RegisterFlow = ({
                                         isLoading={isLoading}
                                         className="h-11 w-full px-5 font-medium rounded-l-none"
                                     >
-                                        <span className="text-nowrap">{isLoading ? "Створюємо акаунт..." : "Створити акаунт"}</span>
+                                        <span className="text-nowrap" >{isLoading ? t("register.step4.creatingAccount") : t("register.step4.createAccount")}</span>
                                     </Button>) : (
                                     <Button
                                         type="submit"
                                         form={`register-step-${step}`}
                                         className="h-11 w-full px-5 font-medium rounded-l-none"
                                     >
-                                        Далі
+                                        {t("register.navigation.next")}
                                     </Button>)}
                             </div>
                         )
@@ -505,7 +508,7 @@ export const RegisterFlow = ({
                         onClick={onSuccess}
                         className="h-11 w-full px-5 font-medium"
                     >
-                        На головну
+                        {t("register.step5.goHome")}
                     </Button>
                 )}
 
@@ -515,13 +518,13 @@ export const RegisterFlow = ({
                 {/* Перемикання на форму входу на етапах до завершення реєстрації */}
                 {step < 5 && (
                     <p className="mt-5 text-center text-xs font-medium">
-                        Вже є обліковий запис?{" "}
+                        {t("register.hasAccountPrompt")}{" "}
                         <button
                             type="button"
                             onClick={onSwitchToLogin}
                             className="text-gray-600 transition hover:text-gray-800 cursor-pointer  hover:underline"
                         >
-                            Увійти
+                            {t("register.loginCta")}
                         </button>
                     </p>
                 )}

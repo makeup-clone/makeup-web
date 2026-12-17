@@ -1,4 +1,5 @@
 import {type RefObject, useEffect, useRef} from "react";
+import { useTranslation } from "react-i18next";
 import { Link, useNavigate } from "react-router";
 import { useLogoutMutation } from "../../apis/authApi.ts";
 import {useProfileMenu} from "../../hooks/useProfileMenu.ts";
@@ -10,6 +11,9 @@ interface ProfileMenuProps {
 }
 
 export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps) => {
+    const { t } = useTranslation("common");
+    const { t: tAdmin } = useTranslation("admin");
+
     const { isOpen, closeMenu } = useProfileMenu();
     const { isAdmin } = useAuth();
     const menuRef = useRef<HTMLDivElement | null>(null);
@@ -69,7 +73,7 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
                 onClick={closeMenu}
                 className="block px-4 py-3.5 transition rounded-t-xl hover:bg-cream-light"
             >
-                Особистий кабінет
+                {t("profileMenu.profile")}
             </Link>
 
             {isAdmin && (
@@ -79,7 +83,7 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
                     onClick={closeMenu}
                     className="block border-t border-black/10 px-4 py-3.5 transition hover:bg-cream-light"
                 >
-                    Адмін панель
+                    {tAdmin("menu.adminPanel")}
                 </Link>
             )}
 
@@ -92,7 +96,7 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
                 disabled={isLoggingOut}
                 className="flex w-full cursor-pointer items-center rounded-b-xl justify-between px-4 py-3.5 text-left text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
             >
-                <span>{isLoggingOut ? "Виходимо..." : "Вийти"}</span>
+                <span>{isLoggingOut ? t("profileMenu.loggingOut") : t("profileMenu.logout")}</span>
             </button>
         </div>
     );

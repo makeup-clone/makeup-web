@@ -1,12 +1,13 @@
 import {z} from "zod";
+import type { TFunction } from "i18next";
 
-export const loginSchema = z.object({
+export const loginSchema= (t: TFunction<"validation">) => z.object({
     email: z
         .string()
         .trim()
-        .min(1, "Введіть електронну пошту")
-        .email("Невірний формат пошти"),
+        .min(1, t("auth.emailRequired"))
+        .email(t("auth.emailInvalid")),
     password: z
         .string()
-        .min(1, "Введіть пароль"),
+        .min(1, t("auth.passwordRequired")),
 });
