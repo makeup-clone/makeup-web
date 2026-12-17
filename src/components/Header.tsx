@@ -5,7 +5,6 @@ import NavLinks from "./NavLinks.tsx";
 import UserActions from "./UserActions.tsx";
 import {SnowCaps} from "./SnowCap.tsx";
 import {Garland} from "./Garland.tsx";
-import LanguageSwitcher from "./LanguageSwitcher.tsx";
 import { useTranslation } from "react-i18next";
 
 const Header = () => {
@@ -75,7 +74,6 @@ const Header = () => {
                     {/* Дії користувача (профіль, обране, кошик) + переклад*/}
                     <div className="flex shrink-0 items-center justify-end gap-3">
                         <UserActions />
-                        <LanguageSwitcher/>
                     </div>
                 </div>
 

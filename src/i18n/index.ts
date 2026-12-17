@@ -12,7 +12,6 @@ import enAdmin from "./locales/en/admin.json";
 import enValidation from "./locales/en/validation.json";
 
 const savedLang = localStorage.getItem("lang");
-
 const initialLang = savedLang === "uk" || savedLang === "en" ? savedLang : "uk";
 
 i18n.use(initReactI18next).init({

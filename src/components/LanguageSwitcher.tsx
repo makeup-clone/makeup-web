@@ -15,7 +15,7 @@ const LanguageSwitcher = () =>{
     const [isOpen, setIsOpen] = useState(false);
     const { i18n } = useTranslation();
 
-    const savedLang = localStorage.getItem("lang");
+    const savedLang = i18n.resolvedLanguage?.startsWith("en") ? "en" : "uk";
     const initialLang = savedLang === "uk" || savedLang === "en" ? savedLang : "uk";
     const currentItem = LANGUAGES.find((l) => l.code === initialLang) ?? LANGUAGES[0];
     const otherItems = LANGUAGES.filter((l) => l.code !== initialLang);
@@ -38,6 +38,7 @@ const LanguageSwitcher = () =>{
         };
 
         window.addEventListener("mousedown", handleMouseDown);
+        return () => window.removeEventListener("mousedown", handleMouseDown);
     }, [isOpen]);
 
     return(
