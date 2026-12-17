@@ -5,6 +5,7 @@ import {
     useId,
     useRef,
 } from "react";
+import { useTranslation } from "react-i18next";
 
 interface CodeInputProps {
     label: string;
@@ -31,6 +32,7 @@ export const CodeInput = ({
                                  shakeKey,
                                  disabled = false,
                              }: CodeInputProps) => {
+    const { t } = useTranslation("common");
     const baseId = useId();
     const firstInputId = `${baseId}-0`;
     const errorId = `${baseId}-error`;
@@ -191,7 +193,7 @@ export const CodeInput = ({
                             maxLength={1}
                             disabled={disabled}
                             value={digit}
-                            aria-label={`${label} — цифра ${idx + 1} з ${length}`}
+                            aria-label={t("ui.codeInput.digitOf", {label, index: idx + 1, length})}
                             onChange={(e) => handleInput(idx, e.target.value)}
                             onKeyDown={(e) => handleKeyDown(idx, e)}
                             onPaste={(e) => handlePaste(idx, e)}

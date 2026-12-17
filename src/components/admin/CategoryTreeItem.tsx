@@ -1,4 +1,5 @@
 import {useState} from "react";
+import { useTranslation } from "react-i18next";
 import {ChevronRight, Folder, FolderOpen, Trash2} from "lucide-react";
 import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 
@@ -19,6 +20,7 @@ const CategoryTreeItem = ({
                               deletingId = null,
                               setSelectedCategory,
                           }: CategoryTreeItemProps) => {
+    const { t } = useTranslation("admin");
     const [isOpen, setIsOpen] = useState(false);
     const hasChildren = (category.children?.length ?? 0) > 0;
     const expanded = hasChildren && (isOpen || forceOpen);
@@ -31,7 +33,7 @@ const CategoryTreeItem = ({
     return (
         <li>
             <div onClick={setSelectedCategory ? handleSelect : undefined}
-                className="cursor-pointer group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
+                 className="cursor-pointer group flex items-center gap-3 border-b border-sand/60 px-4 py-3 transition hover:bg-cream-light">
                 <button
                     type="button"
                     onClick={(e) => {
@@ -39,8 +41,8 @@ const CategoryTreeItem = ({
                         setIsOpen((prev) => !prev)
                     }}
                     disabled={!hasChildren}
-                    aria-label={expanded ? "Згорнути" : "Розгорнути"}
-                    title={expanded ? "Згорнути" : "Розгорнути"}
+                    aria-label={expanded ? t("treeItem.collapse") : t("treeItem.expand")}
+                    title={expanded ? t("treeItem.collapse") : t("treeItem.expand")}
                     className="flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-olive transition hover:bg-sand disabled:invisible"
                 >
                     <ChevronRight className={`size-4 transition-transform ${expanded ? "rotate-90" : ""}`}/>
@@ -58,7 +60,7 @@ const CategoryTreeItem = ({
                 <div className="flex shrink-0 items-center gap-2 sm:gap-5">
                     {hasChildren && (
                         <span className="hidden rounded-full bg-cream px-2.5 py-0.5 sm:me-5 font-manrope text-xs text-olive sm:inline">
-                        {category.children?.length} підкат.
+                            {t("treeItem.subcategoriesCount", { count: category.children?.length })}
                     </span>
                     )}
 
@@ -70,8 +72,8 @@ const CategoryTreeItem = ({
                                 onDelete(category)
                             }}
                             disabled={isDeleting}
-                            aria-label={`Видалити категорію ${category.name}`}
-                            title="Видалити"
+                            aria-label={t("treeItem.deleteAria", { name: category.name })}
+                            title={t("treeItem.deleteTitle")}
                             className={`flex size-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-olive transition hover:bg-sand hover:text-olive-dark disabled:cursor-not-allowed ${
                                 isDeleting ? "opacity-100" : "opacity-0 group-hover:opacity-100 focus:opacity-100"
                             }`}

@@ -1,0 +1,204 @@
+{
+  "categories": {
+    "title": "Категорії",
+    "subtitle": "Ієрархія категорій каталогу",
+    "refresh": "Оновити",
+    "stats": {
+      "total": "Усього",
+      "root": "Кореневих",
+      "subcategories": "Підкатегорій"
+    },
+    "searchPlaceholder": "Пошук за назвою або slug",
+    "loading": "Завантаження категорій...",
+    "loadError": "Не вдалося завантажити категорії. Перевірте з'єднання з сервером.",
+    "noSearchResults": "Нічого не знайдено.",
+    "empty": "Категорій поки немає.",
+    "confirmDelete": "Видалити категорію «{{name}}»?"
+  },
+  "products": {
+    "edit": {
+      "loading": "Завантаження товару...",
+      "notFound": "Товар не знайдено.",
+      "backToList": "До списку товарів"
+    },
+    "list": {
+      "title": "Товари",
+      "totalCount": "Усього: {{count}}",
+      "refresh": "Оновити",
+      "addProduct": "Додати товар",
+      "searchPlaceholder": "Пошук за назвою або slug",
+      "allCategories": "Усі категорії",
+      "searchCategoryPlaceholder": "Пошук категорії...",
+      "allBrands": "Усі бренди",
+      "searchBrandPlaceholder": "Пошук бренду...",
+      "loading": "Завантаження товарів...",
+      "loadError": "Не вдалося завантажити товари. Перевірте з'єднання з сервером.",
+      "empty": "Товарів не знайдено.",
+      "confirmDelete": "Видалити товар «{{name}}»? Відгуки та варіанти також буде видалено.",
+      "deleteError": "Не вдалося видалити товар",
+      "priceFromValue": "{{price}} ₴",
+      "variantsCount": "варіантів: {{count}}",
+      "columns": {
+        "product": "Товар",
+        "brand": "Бренд",
+        "category": "Категорія",
+        "priceFrom": "Ціна від",
+        "stock": "Залишок"
+      },
+      "actions": {
+        "edit": "Редагувати",
+        "delete": "Видалити"
+      },
+      "pagination": {
+        "previousPage": "Попередня сторінка",
+        "nextPage": "Наступна сторінка",
+        "pageOf": "Сторінка {{page}} з {{totalPages}}"
+      }
+    }
+  },
+  "sidebar": {
+    "categories": "Категорії",
+    "products": "Товари",
+    "backToSite": "На сайт"
+  },
+  "mutationPanel": {
+    "titleEdit": "Редагування: {{name}}",
+    "titleManage": "Керування категорією",
+    "subtitle": "Заповніть форму для створення або повного оновлення (PUT)",
+    "selectForEditPlaceholder": "Оберіть категорію для редагування",
+    "clearSelectOption": "Не обрано (створення нової)",
+    "clearForm": "Очистити форму",
+    "fields": {
+      "nameLabel": "Назва *",
+      "namePlaceholder": "Обличчя",
+      "slugLabel": "URL-слаг *",
+      "slugPlaceholder": "face-care",
+      "priorityLabel": "Пріоритет",
+      "priorityPlaceholder": "1",
+      "parentLabel": "Батьківська категорія",
+      "parentPlaceholder": "Коренева категорія",
+      "parentClearOption": "Коренева категорія (без батька)",
+      "parentSearchPlaceholder": "Пошук за назвою або slug..."
+    },
+    "toast": {
+      "createdWithName": "Категорію «{{name}}» успішно додано",
+      "createdDefault": "Категорію успішно додано",
+      "updatedWithName": "Категорію «{{name}}» успішно оновлено",
+      "updatedDefault": "Категорію успішно оновлено",
+      "close": "Закрити повідомлення"
+    },
+    "errors": {
+      "createFailed": "Виникла помилка при створенні категорії",
+      "updateFailed": "Виникла помилка при оновленні категорії"
+    },
+    "actions": {
+      "add": "Додати",
+      "adding": "Додавання...",
+      "edit": "Редагувати",
+      "editing": "Редагування...",
+      "delete": "Видалити"
+    }
+  },
+  "treeItem": {
+    "collapse": "Згорнути",
+    "expand": "Розгорнути",
+    "subcategoriesCount": "{{count}} підкат.",
+    "deleteAria": "Видалити категорію {{name}}",
+    "deleteTitle": "Видалити"
+  },
+  "productForm": {
+    "backToList": "До списку товарів",
+    "titleEdit": "Редагування товару",
+    "titleCreate": "Новий товар",
+    "meta": "id: {{id}} · рейтинг {{rating}} · відгуків {{reviewsCount}}",
+    "sections": {
+      "basic": "Основне",
+      "description": "Опис",
+      "variants": "Варіанти (об'єм, ціна, залишок)",
+      "images": "Зображення"
+    },
+    "fields": {
+      "nameLabel": "Назва *",
+      "namePlaceholder": "Туш для вій Telescopic",
+      "generateSlugTitle": "Згенерувати з назви",
+      "generateSlugAria": "Згенерувати слаг з назви",
+      "slugLabel": "URL-слаг *",
+      "slugPlaceholder": "telescopic-mascara",
+      "brandLabel": "Бренд *",
+      "brandPlaceholder": "Оберіть бренд",
+      "brandSearchPlaceholder": "Пошук бренду...",
+      "categoryLabel": "Категорія *",
+      "categoryPlaceholder": "Оберіть категорію",
+      "categorySearchPlaceholder": "Пошук за назвою або slug...",
+      "shortDescriptionLabel": "Короткий опис",
+      "descriptionLabel": "Повний опис",
+      "directionsForUseLabel": "Спосіб застосування"
+    },
+    "toast": {
+      "updated": "Товар «{{name}}» оновлено"
+    },
+    "confirmDelete": "Видалити товар «{{name}}»? Відгуки та варіанти також буде видалено.",
+    "errors": {
+      "updateFailed": "Не вдалося оновити товар",
+      "createFailed": "Не вдалося створити товар",
+      "deleteFailed": "Не вдалося видалити товар"
+    },
+    "actions": {
+      "delete": "Видалити",
+      "deleting": "Видалення...",
+      "saveChanges": "Зберегти зміни",
+      "saving": "Збереження...",
+      "createProduct": "Створити товар",
+      "creating": "Створення..."
+    }
+  },
+  "imagesEditor": {
+    "errors": {
+      "invalidOrTooLarge": "Деякі файли пропущено: дозволені лише зображення до {{maxMb}} МБ",
+      "maxImagesExceeded": "Не більше {{maxImages}} зображень на товар"
+    },
+    "badges": {
+      "main": "Головне",
+      "new": "Нове"
+    },
+    "actions": {
+      "remove": "Видалити зображення",
+      "moveLeft": "Перемістити ліворуч",
+      "moveRight": "Перемістити праворуч",
+      "add": "Додати"
+    },
+    "helper": "{{current}}/{{max}}. Перше зображення — головне. Файли конвертуються у WebP."
+  },
+  "variantsEditor": {
+    "columns": {
+      "sku": {
+        "label": "SKU *",
+        "placeholder": "LOREAL-TEL-BLACK"
+      },
+      "volume": {
+        "label": "Об'єм / відтінок",
+        "placeholder": "50 мл"
+      },
+      "price": {
+        "label": "Ціна, ₴ *",
+        "placeholder": "416.00"
+      },
+      "oldPrice": {
+        "label": "Стара ціна, ₴",
+        "placeholder": "—"
+      },
+      "quantity": {
+        "label": "Кількість *",
+        "placeholder": "0"
+      }
+    },
+    "actions": {
+      "remove": "Видалити варіант",
+      "removeDisabled": "Товар має містити хоча б один варіант",
+      "addVariant": "Додати варіант"
+    }
+  },
+  "menu": {
+    "adminPanel": "Адмін панель"
+  }
+}

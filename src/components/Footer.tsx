@@ -1,24 +1,10 @@
 import { Link } from "react-router";
-import {SnowCaps} from "./SnowCap.tsx";
+import { useTranslation } from "react-i18next";
 
 interface FooterLink {
     label: string;
     to: string;
 }
-
-const BUYERS_LINKS: FooterLink[] = [
-    { label: "Доставка і оплата", to: "/" },
-    { label: "Повернення товару", to: "/" },
-    { label: "Програма лояльності", to: "/" },
-    { label: "Подарункові сертифікати", to: "/" },
-];
-
-const COMPANY_LINKS: FooterLink[] = [
-    { label: "Про нас", to: "/" },
-    { label: "Наші магазини", to: "/" },
-    { label: "Вакансії", to: "/" },
-    { label: "Блог", to: "/" },
-];
 
 const CONTACT_LINKS: FooterLink[] = [
     { label: "0 800 300 100", to: "/" },
@@ -26,11 +12,25 @@ const CONTACT_LINKS: FooterLink[] = [
 ];
 
 const Footer = () => {
+    const { t } = useTranslation("common");
     const currentYear = new Date().getFullYear();
 
+    const buyersLinks: FooterLink[] = [
+        { label: t("footer.buyers.deliveryAndPayment"), to: "/" },
+        { label: t("footer.buyers.returns"), to: "/" },
+        { label: t("footer.buyers.loyaltyProgram"), to: "/" },
+        { label: t("footer.buyers.giftCertificates"), to: "/" },
+    ];
+
+    const companyLinks: FooterLink[] = [
+        { label: t("footer.company.about"), to: "/" },
+        { label: t("footer.company.stores"), to: "/" },
+        { label: t("footer.company.careers"), to: "/" },
+        { label: t("footer.company.blog"), to: "/" },
+    ];
+
     return (
-        <footer className="relative bg-olive text-cream">
-            <SnowCaps position="top"/>
+        <footer className="bg-olive text-cream">
             <div className="mx-auto px-8 pt-14 pb-8">
                 {/* Верхній блок: 4 колонки (ліва ширша під бренд + 3 колонки навігації/контактів) */}
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
@@ -43,18 +43,17 @@ const Footer = () => {
                             UNTOUCHED
                         </Link>
                         <p className="mt-4 max-w-xs text-xs leading-relaxed text-olive-400">
-                            Краса бути собою. Оригінальна косметика і парфумерія з
-                            доставкою по Україні.
+                            {t("footer.description")}
                         </p>
                     </div>
 
                     {/* Покупцям */}
                     <div>
                         <h3 className="text-sm font-medium text-cream">
-                            Покупцям
+                            {t("footer.buyers.title")}
                         </h3>
                         <ul className="mt-4 space-y-2.5 text-xs text-olive-400">
-                            {BUYERS_LINKS.map((link) => (
+                            {buyersLinks.map((link) => (
                                 <li key={link.label}>
                                     <Link
                                         to={link.to}
@@ -70,10 +69,10 @@ const Footer = () => {
                     {/* Компанія */}
                     <div>
                         <h3 className="text-sm font-medium text-cream">
-                            Компанія
+                            {t("footer.company.title")}
                         </h3>
                         <ul className="mt-4 space-y-2.5 text-xs text-olive-400">
-                            {COMPANY_LINKS.map((link) => (
+                            {companyLinks.map((link) => (
                                 <li key={link.label}>
                                     <Link
                                         to={link.to}
@@ -89,7 +88,7 @@ const Footer = () => {
                     {/* Контакти */}
                     <div>
                         <h3 className="text-sm font-medium text-cream">
-                            Контакти
+                            {t("footer.contacts.title")}
                         </h3>
                         <ul className="mt-4 space-y-2.5 text-xs text-olive-400">
                             {CONTACT_LINKS.map((link) => (
@@ -102,7 +101,7 @@ const Footer = () => {
                                     </Link>
                                 </li>
                             ))}
-                            <li>Щодня 9:00–21:00</li>
+                            <li>{t("footer.contacts.workingHours")}</li>
                         </ul>
                     </div>
                 </div>
@@ -110,7 +109,7 @@ const Footer = () => {
                 {/* Лінія-розділювач і копірайт */}
                 <div className="mt-18 border-t border-gray-300/25 pt-6">
                     <p className="text-xs text-olive-400">
-                        © {currentYear} Untouched. Усі права захищено.
+                        {t("footer.copyright", { year: currentYear })}
                     </p>
                 </div>
             </div>

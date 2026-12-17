@@ -1,0 +1,104 @@
+{
+  "footer": {
+    "description": "The beauty of being yourself. Authentic cosmetics and perfumery with delivery across Ukraine.",
+    "buyers": {
+      "title": "For Customers",
+      "deliveryAndPayment": "Delivery & Payment",
+      "returns": "Returns",
+      "loyaltyProgram": "Loyalty Program",
+      "giftCertificates": "Gift Certificates"
+    },
+    "company": {
+      "title": "Company",
+      "about": "About Us",
+      "stores": "Our Stores",
+      "careers": "Careers",
+      "blog": "Blog"
+    },
+    "contacts": {
+      "title": "Contacts",
+      "workingHours": "Daily 9:00–21:00"
+    },
+    "copyright": "© {{year}} Untouched. All rights reserved."
+  },
+  "header": {
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
+  },
+  "hero": {
+    "titleLine1": "The beauty of being",
+    "titleLine2": "Yourself",
+    "description": "Skincare, makeup, and fragrances from global brands — no filters or excess. We'll match products to your skin type and deliver as soon as tomorrow.",
+    "catalogCta": "Go to catalog",
+    "previews": {
+      "skincareAlt": "Skincare products",
+      "perfumeAlt": "Perfumery",
+      "bodycareAlt": "Body care products"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "catalog": "Catalog",
+    "aboutUs": "About Us",
+    "contacts": "Contacts"
+  },
+  "userActions": {
+    "profileMenu": "Profile menu",
+    "signIn": "Sign in",
+    "favorites": "Favorites",
+    "cart": "Cart"
+  },
+  "notFound": {
+    "title": "Page not found",
+    "description": "Check the URL or use the buttons below to return.",
+    "back": "Back",
+    "goHome": "Go to home"
+  },
+  "ui": {
+    "codeInput": {
+      "digitOf": "{{label}} — digit {{index}} of {{length}}"
+    },
+    "input": {
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "searchBar": {
+      "placeholder": "Search..."
+    },
+    "modal": {
+      "close": "Close"
+    },
+    "stepDots": {
+      "ariaLabel": "Step {{current}} of {{total}}"
+    }
+  },
+  "profileMenu": {
+    "profile": "Personal account",
+    "logout": "Log out",
+    "loggingOut": "Logging out..."
+  },
+  "basket": {
+    "title": "Basket",
+    "emptyDescription": "There are no items in your basket",
+    "backToShop": "Back to shop",
+    "loginTitle": "Sign in to your UNTOUCHED account",
+    "loginDescription": "To add items to favorites, basket, and place orders",
+    "loginOrRegister": "Sign in or register"
+  },
+  "catalog": {
+    "loading": "Loading catalog...",
+    "loadError": "Failed to load categories. Please check your connection to the server.",
+    "empty": "No categories found.",
+    "mainCategoriesAriaLabel": "Main categories"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "login": "Sign in",
+    "register": "Register"
+  },
+  "favorites": {
+    "title": "Favorites",
+    "emptyDescription": "No favorite items",
+    "backToShop": "Back to shop"
+  }
+}

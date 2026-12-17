@@ -1,0 +1,62 @@
+{
+  "common": {
+    "minChars": "Має містити щонайменше {{count}} символи",
+    "maxChars": "Занадто довга назва / текст (максимум {{count}} символів)",
+    "slugRequired": "URL-слаг обов'язковий",
+    "slugTooLong": "URL-слаг занадто довгий",
+    "slugInvalid": "Використовуйте лише малі латинські літери, цифри та дефіси",
+    "slugInvalidExample": "Використовуйте лише малі латинські літери, цифри та дефіси (наприклад, face-care)",
+    "mustBeNumber": "Значення має бути числом",
+    "mustBeInteger": "Значення має бути цілим числом",
+    "nonNegative": "Значення не може бути від'ємним",
+    "positive": "Значення має бути більшим за 0"
+  },
+  "admin": {
+    "categories": {
+      "priorityNumber": "Пріоритет має бути числом",
+      "priorityInt": "Пріоритет має бути цілим числом",
+      "priorityNonNegative": "Пріоритет не може бути від'ємним"
+    },
+    "products": {
+      "brandRequired": "Оберіть бренд",
+      "categoryRequired": "Оберіть категорію",
+      "shortDescriptionMax": "Короткий опис занадто довгий (максимум {{count}} символів)",
+      "descriptionMax": "Опис занадто довгий (максимум {{count}} символів)",
+      "directionsMax": "Спосіб застосування занадто довгий (максимум {{count}} символів)",
+      "variantsMin": "Додайте хоча б один варіант",
+      "imagesMax": "Не більше {{count}} зображень",
+      "duplicateSku": "SKU варіантів не повинні повторюватися",
+      "variant": {
+        "skuRequired": "SKU обов'язковий",
+        "skuTooLong": "SKU занадто довгий",
+        "volumeTooLong": "Об'єм занадто довгий",
+        "priceNumber": "Ціна має бути числом",
+        "pricePositive": "Ціна має бути більшою за 0",
+        "oldPriceNumber": "Стара ціна має бути числом",
+        "oldPricePositive": "Стара ціна має бути більшою за 0",
+        "oldPriceGreaterThanCurrent": "Стара ціна має бути більшою за поточну",
+        "quantityNumber": "Кількість має бути числом",
+        "quantityInt": "Кількість має бути цілим числом",
+        "quantityNonNegative": "Кількість не може бути від'ємною"
+      }
+    }
+  },
+  "auth": {
+    "emailRequired": "Введіть електронну пошту",
+    "emailInvalid": "Некоректний формат електронної пошти",
+    "codeLength": "Введіть 6-значний код підтвердження",
+    "codeDigitsOnly": "Код має складатися лише з 6 цифр",
+    "passwordRequired": "Введіть пароль",
+    "createPassword": "Створіть пароль",
+    "newPasswordRequired": "Створіть пароль",
+    "passwordMinLength": "Мінімум {{count}} символів",
+    "newPasswordMinLength": "Новий пароль має містити щонайменше {{count}} символів",
+    "confirmPasswordRequired": "Підтвердіть пароль",
+    "confirmNewPasswordRequired": "Підтвердіть новий пароль",
+    "passwordsMismatch": "Паролі не збігаються",
+    "firstNameRequired": "Введіть ім'я",
+    "lastNameRequired": "Введіть прізвище",
+    "acceptTermsRequired": "Необхідно погодитися з умовами використання",
+    "acceptPersonalDataRequired": "Необхідно надати згоду на обробку персональних даних"
+  }
+}

@@ -1,4 +1,5 @@
 import {type FormEvent, useEffect, useMemo, useState} from "react";
+import { useTranslation } from "react-i18next";
 import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 import {SearchableSelect, type SelectOption} from "../ui/SearchableSelect.tsx";
 import {useCreateCategoryMutation, useUpdateCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
@@ -51,8 +52,9 @@ export const CategoryMutationPanel = ({
                                           onSelectCategory,
                                           onDelete,
                                       }: CategoryMutationPanelProps) => {
-
-
+    const { t } = useTranslation("admin");
+    const { t: tValidation } = useTranslation("validation");
+    const schema = useMemo(() => categoriesSchema(tValidation), [tValidation]);
     const [name, setName] = useState(selectedCategory?.name ?? "");
     const [urlSlug, setUrlSlug] = useState(selectedCategory?.urlSlug ?? "");
     const [priority, setPriority] = useState<string>(
@@ -112,7 +114,7 @@ export const CategoryMutationPanel = ({
         setSubmitError(null);
 
         const parsedPriority = priority.trim() === "" ? Number.NaN : Number(priority);
-        const result = categoriesSchema.safeParse({
+        const result = schema.safeParse({
             name,
             urlSlug,
             priority: parsedPriority,
@@ -147,15 +149,15 @@ export const CategoryMutationPanel = ({
             handleClear();
             setSuccessMessage(
                 created?.name
-                    ? `Категорію «${created.name}» успішно додано`
-                    : "Категорію успішно додано"
+                    ? t("mutationPanel.toast.createdWithName", { name: created.name })
+                    : t("mutationPanel.toast.createdDefault")
             );
         } catch (err) {
 
             const data = (err as { data?: { message?: string | string[]; error?: string } })?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Виникла помилка при створенні категорією";
+                : data?.message || data?.error || t("mutationPanel.errors.createFailed");
 
             setSubmitError(message);
             setShakeKey((prev) => prev + 1);
@@ -167,7 +169,7 @@ export const CategoryMutationPanel = ({
         setSubmitError(null);
 
         const parsedPriority = priority.trim() === "" ? Number.NaN : Number(priority);
-        const result = categoriesSchema.safeParse({
+        const result = schema.safeParse({
             name,
             urlSlug,
             priority: parsedPriority,
@@ -209,12 +211,12 @@ export const CategoryMutationPanel = ({
                 // перемальовувати всю панель, разом із внутрішніми елементами.
                 // Тому навіть якщо повідомлення про успішне оновлення категорії,
                 // записується та виводиться, воно в цей же момент перемальовується і
-                // онулюється до початкового стейту, тобто до null
-                // TODO: Зробити систему виводу системних повідомлень
+                // онулюється до початкового стейту, тобто до null.
+                // TODO: Зробити систему виводу системних повідомлень.
                 setSuccessMessage(
                     updated?.name
-                        ? `Категорію «${updated.name}» успішно оновлено`
-                        : "Категорію успішно оновлено"
+                        ? t("mutationPanel.toast.updatedWithName", { name: updated.name })
+                        : t("mutationPanel.toast.updatedDefault")
                 );
             }
         } catch (err) {
@@ -222,7 +224,7 @@ export const CategoryMutationPanel = ({
             const data = (err as { data?: { message?: string | string[]; error?: string } })?.data;
             const message = Array.isArray(data?.message)
                 ? data.message[0]
-                : data?.message || data?.error || "Виникла помилка при оновленні категорією";
+                : data?.message || data?.error || t("mutationPanel.errors.updateFailed");
 
             setSubmitError(message);
             setShakeKey((prev) => prev + 1);
@@ -258,17 +260,20 @@ export const CategoryMutationPanel = ({
                     <h2 className="text-sm font-semibold text-olive-dark">
                         {selectedCategory ?
                             <span>
-                                Редагування: {selectedCategory.name}
+                                {t("mutationPanel.titleEdit", { name: selectedCategory.name })}
                                 <span className="text-olive/65"> id:{selectedCategory.id}</span>
                             </span>
-                            : "Керування категорією"}
+                            : t("mutationPanel.titleManage")}
                     </h2>
                     <p className="text-xs text-olive/65">
-                        Заповніть форму для створення або повного оновлення (PUT)
+                        {t("mutationPanel.subtitle")}
                     </p>
                 </div>
 
                 <div>
+                    {/*<label className="mb-1 block text-xs font-medium text-olive">*/}
+                    {/*    Батьківська категорія*/}
+                    {/*</label>*/}
                     <SearchableSelect
                         options={categoryOptions}
                         value={selectedCategory?.id ?? null}
@@ -276,8 +281,8 @@ export const CategoryMutationPanel = ({
                             const found = id === null ? null : findCategoryById(categories, id);
                             onSelectCategory?.(found);
                         }}
-                        placeholder="Оберіть категорію для редагування"
-                        clearOptionLabel="Не обрано (створення нової)"
+                        placeholder={t("mutationPanel.selectForEditPlaceholder")}
+                        clearOptionLabel={t("mutationPanel.clearSelectOption")}
                         className="w-70"
                         dropDownButtonClassName="px-4 py-2.5 text-xs"
                     />
@@ -289,7 +294,7 @@ export const CategoryMutationPanel = ({
                     className="flex gap-2 items-center cursor-pointer rounded-full border border-sand bg-white px-4 py-2.5 text-xs text-olive transition hover:bg-cream"
                 >
                     <LucideRefreshCw size="16"/>
-                    Очистити форму
+                    {t("mutationPanel.clearForm")}
                 </button>
             </div>
 
@@ -305,8 +310,8 @@ export const CategoryMutationPanel = ({
                                 }`}
                             id="category-name"
                             labelClassName="text-xs font-medium text-olive"
-                            placeholder="Обличчя"
-                            label="Назва *"
+                            placeholder={t("mutationPanel.fields.namePlaceholder")}
+                            label={t("mutationPanel.fields.nameLabel")}
                             type="text"
                             required
                             value={name}
@@ -332,7 +337,7 @@ export const CategoryMutationPanel = ({
                             labelClassName="text-xs font-medium text-olive"
                             id="category-slug"
                             placeholder="face-care"
-                            label="URL-слаг *"
+                            label={t("mutationPanel.fields.slugLabel")}
                             type="text"
                             required
                             value={urlSlug}
@@ -358,7 +363,7 @@ export const CategoryMutationPanel = ({
                             labelClassName="text-xs font-medium text-olive"
                             id="category-priority"
                             placeholder="1"
-                            label="Пріоритет *"
+                            label={t("mutationPanel.fields.priorityPlaceholder")}
                             type="number"
                             min="1"
                             value={priority}
@@ -376,15 +381,15 @@ export const CategoryMutationPanel = ({
                     {/* Батьківська категорія */}
                     <div>
                         <label className="mb-1 block text-xs font-medium text-olive">
-                            Батьківська категорія
+                            {t("mutationPanel.fields.parentLabel")}
                         </label>
                         <SearchableSelect
                             options={categoryOptions}
                             value={parentId}
                             onChange={setParentId}
-                            placeholder="Коренева категорія"
-                            clearOptionLabel="Коренева категорія (без батька)"
-                            searchPlaceholder="Пошук за назвою або slug..."
+                            placeholder={t("mutationPanel.fields.parentPlaceholder")}
+                            clearOptionLabel={t("mutationPanel.fields.parentClearOption")}
+                            searchPlaceholder={t("mutationPanel.fields.parentSearchPlaceholder")}
                         />
                     </div>
 
@@ -441,7 +446,7 @@ export const CategoryMutationPanel = ({
                                 type="button"
                                 onClick={() => setSuccessMessage(null)}
                                 className="cursor-pointer text-emerald-600 transition hover:text-emerald-900"
-                                aria-label="Закрити повідомлення"
+                                aria-label={t("mutationPanel.toast.close")}
                             >
                                 ✕
                             </button>
@@ -454,7 +459,7 @@ export const CategoryMutationPanel = ({
                         className="flex gap-2 items-center cursor-pointer rounded-full bg-olive px-4 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <CirclePlus size="16"/>
-                        {isCreating ? "Додавання..." : "Додати"}
+                        {isCreating ? t("mutationPanel.actions.adding") : t("mutationPanel.actions.add")}
                     </button>
 
                     <button
@@ -463,7 +468,7 @@ export const CategoryMutationPanel = ({
                         className="flex gap-2 items-center cursor-pointer rounded-full border border-olive/40 bg-white px-4 py-2.5 text-xs font-medium text-olive-dark transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <PencilSparkles size="16"/>
-                        {isCreating ? "Редагування..." : "Редагувати"}
+                        {isCreating ? t("mutationPanel.actions.editing") : t("mutationPanel.actions.edit")}
                     </button>
 
                     <button
@@ -478,7 +483,7 @@ export const CategoryMutationPanel = ({
                         className="flex gap-2 items-center cursor-pointer rounded-full border border-danger/30 bg-white px-4 py-2.5 text-xs font-medium text-danger transition hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <Trash size="16"/>
-                        Видалити
+                        {t("mutationPanel.actions.delete")}
                     </button>
                 </div>
             </form>

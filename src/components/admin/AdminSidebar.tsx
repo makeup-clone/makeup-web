@@ -1,12 +1,18 @@
 import {Link, NavLink} from "react-router";
 import {ArrowLeft, FolderTree, Package} from "lucide-react";
-
-const links = [
-    { to: "/admin/categories", label: "Категорії", icon: FolderTree },
-    { to: "/admin/products", label: "Товари", icon: Package },
-];
+import { useTranslation } from "react-i18next";
+import {useMemo} from "react";
 
 const AdminSidebar = () => {
+    const { t } = useTranslation("admin");
+    const links = useMemo(
+        () => [
+            { to: "/admin/categories", label: t("sidebar.categories"), icon: FolderTree },
+            { to: "/admin/products", label: t("sidebar.products"), icon: Package },
+        ],
+        [t],
+    );
+
     return (
         <aside className="flex w-full pt-1 shrink-0 flex-col md:sticky md:top-0 md:h-dvh md:w-64 md:self-start">
             <nav className="flex flex-1 gap-2 overflow-x-auto p-3 py-4 sm:gap-1 sm:pl-1 md:flex-col md:overflow-y-auto">
@@ -53,7 +59,7 @@ const AdminSidebar = () => {
                 className="md:sticky md:bottom-3 my-3 me-3 flex items-center gap-2 rounded-r-full px-4 py-2.5 font-manrope text-sm text-cream-light transition bg-olive hover:bg-olive-light"
             >
                 <ArrowLeft className="size-4"/>
-                На сайт
+                {t("sidebar.backToSite")}
             </Link>
         </aside>
     );

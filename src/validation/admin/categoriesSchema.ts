@@ -1,23 +1,24 @@
 import { z } from "zod";
+import type {TFunction} from "i18next";
 
-export const categoriesSchema = z.object({
+export const categoriesSchema = (t: TFunction<"validation">) => z.object({
     name: z
         .string()
         .trim()
-        .min(2, "Назва має містити щонайменше 2 символи")
-        .max(100, "Назва занадто довга (максимум 100 символів)"),
+        .min(2, t("common.minChars", { count: 2 }))
+        .max(100, t("common.maxChars", { count: 100 })),
     urlSlug: z
         .string()
         .trim()
-        .min(2, "URL-слаг обов'язковий")
-        .max(100, "URL-слаг занадто довгий")
+        .min(2, t("common.slugRequired"))
+        .max(100, t("common.slugTooLong"))
         .regex(
             /^[a-z0-9]+(?:-[a-z0-9]+)*$/,
-            "Використовуйте лише малі латинські літери, цифри та дефіси (наприклад, face-care)"
+            t("common.slugInvalidExample")
         ),
     priority: z
-        .number({ error: "Пріоритет має бути числом" })
-        .int("Пріоритет має бути цілим числом")
-        .min(0, "Пріоритет не може бути від'ємним"),
+        .number({ error: t("admin.categories.priorityNumber")})
+        .int(t("admin.categories.priorityInt"))
+        .min(0, t("admin.categories.priorityNonNegative")),
     parentId: z.number().int().positive().nullable(),
 });

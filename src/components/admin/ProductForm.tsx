@@ -1,5 +1,6 @@
 import {type FormEvent, type ReactNode, useEffect, useMemo, useRef, useState} from "react";
 import {Link, useNavigate} from "react-router";
+import { useTranslation } from "react-i18next";
 import {ArrowLeft, CirclePlus, PencilSparkles, Trash, Wand2} from "lucide-react";
 import type {IAdminProduct} from "../../interfaces/IProduct/IAdminProduct.ts";
 import type {ProductFormErrors, ProductImageItem, ProductVariantRow} from "../../interfaces/IProduct/IProductForm.ts";
@@ -117,6 +118,10 @@ export const ProductForm = ({product}: ProductFormProps) => {
     const navigate = useNavigate();
     const isEdit = product !== null;
 
+    const { t } = useTranslation("admin");
+    const { t: tValidation } = useTranslation("validation");
+    const schema = useMemo(() => productSchema(tValidation), [tValidation]);
+
     const [state, setState] = useState<ProductFormState>(() => toFormState(product));
     const [errors, setErrors] = useState<ProductFormErrors>({});
     const [submitError, setSubmitError] = useState<string | null>(null);
@@ -157,7 +162,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
     };
 
     const validate = (): boolean => {
-        const result = productSchema.safeParse({
+        const result = schema.safeParse({
             name: state.name,
             urlSlug: state.urlSlug,
             brandId: state.brandId ?? 0,
@@ -202,25 +207,25 @@ export const ProductForm = ({product}: ProductFormProps) => {
                 const updated = await updateProduct({ id: product.id, body }).unwrap();
                 revokeNewImages(state.images);
                 setState(toFormState(updated));
-                setSuccessMessage(`Товар «${updated.name}» оновлено`);
+                setSuccessMessage(t("productForm.toast.updated", { name: updated.name }));
             } else {
                 const created = await createProduct(body).unwrap();
                 navigate(`/admin/products/${created.id}`, { replace: true });
             }
         } catch (err) {
-            setSubmitError(getApiErrorMessage(err, isEdit ? "Не вдалося оновити товар" : "Не вдалося створити товар"));
+            setSubmitError(getApiErrorMessage(err, isEdit ? t("productForm.errors.updateFailed") : t("productForm.errors.createFailed")));
             setShakeKey((k) => k + 1);
         }
     };
 
     const handleDelete = async () => {
-        if (!product || !window.confirm(`Видалити товар «${product.name}»? Відгуки та варіанти також буде видалено.`)) return;
+        if (!product || !window.confirm(t("productForm.confirmDelete", { name: product.name }))) return;
 
         try {
             await deleteProduct(product.id).unwrap();
             navigate("/admin/products", { replace: true });
         } catch (err) {
-            setSubmitError(getApiErrorMessage(err, "Не вдалося видалити товар"));
+            setSubmitError(getApiErrorMessage(err, t("productForm.errors.deleteFailed")));
         }
     };
 
@@ -230,28 +235,32 @@ export const ProductForm = ({product}: ProductFormProps) => {
                 <div>
                     <Link to="/admin/products" className="mb-2 flex items-center gap-1 text-xs text-olive/70 transition hover:text-olive-dark">
                         <ArrowLeft className="size-3.5"/>
-                        До списку товарів
+                        {t("productForm.backToList")}
                     </Link>
                     <h1 className="text-3xl text-olive-dark sm:text-4xl">
-                        {isEdit ? "Редагування товару" : "Новий товар"}
+                        {isEdit ? t("productForm.titleEdit") : t("productForm.titleCreate")}
                     </h1>
                     {isEdit && (
                         <p className="mt-1 text-sm text-olive/70">
-                            id: {product.id} · рейтинг {product.averageRating.toFixed(1)} · відгуків {product.reviewsCount}
+                            {t("productForm.meta", {
+                                id: product.id,
+                                rating: product.averageRating.toFixed(1),
+                                reviewsCount: product.reviewsCount,
+                            })}
                         </p>
                     )}
                 </div>
             </header>
 
-            <FormSection title="Основне">
+            <FormSection title={t("productForm.sections.basic")}>
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                         <Input
                             id="product-name"
-                            label="Назва *"
+                            label={t("productForm.fields.nameLabel")}
                             labelClassName="text-xs font-medium text-olive"
                             className={`py-2.5 ${fieldBorder(errors.name)}`}
-                            placeholder="Туш для вій Telescopic"
+                            placeholder={t("productForm.fields.namePlaceholder")}
                             value={state.name}
                             onChange={(e) => setField("name", e.target.value)}
                             error={errors.name}
@@ -266,7 +275,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
                         <div className="flex items-end gap-2">
                             <Input
                                 id="product-slug"
-                                label="URL-слаг *"
+                                label={t("productForm.fields.slugLabel")}
                                 labelClassName="text-xs font-medium text-olive"
                                 containerClassName="flex-1"
                                 className={`py-2.5 ${fieldBorder(errors.urlSlug)}`}
@@ -282,8 +291,8 @@ export const ProductForm = ({product}: ProductFormProps) => {
                                 type="button"
                                 onClick={() => setField("urlSlug", slugify(state.name))}
                                 disabled={!state.name.trim()}
-                                title="Згенерувати з назви"
-                                aria-label="Згенерувати слаг з назви"
+                                title={t("productForm.fields.generateSlugTitle")}
+                                aria-label={t("productForm.fields.generateSlugAria")}
                                 className="flex h-11 w-11 cursor-pointer items-center rounded-full border border-sand bg-white px-3 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <Wand2 className="size-4"/>
@@ -298,8 +307,8 @@ export const ProductForm = ({product}: ProductFormProps) => {
                             options={brandOptions}
                             value={state.brandId}
                             onChange={(v) => setField("brandId", v)}
-                            placeholder="Оберіть бренд"
-                            searchPlaceholder="Пошук бренду..."
+                            placeholder={t("productForm.fields.brandPlaceholder")}
+                            searchPlaceholder={t("productForm.fields.brandSearchPlaceholder")}
                         />
                         <FieldError message={errors.brandId}/>
                     </div>
@@ -310,20 +319,20 @@ export const ProductForm = ({product}: ProductFormProps) => {
                             options={categoryOptions}
                             value={state.categoryId}
                             onChange={(v) => setField("categoryId", v)}
-                            placeholder="Оберіть категорію"
-                            searchPlaceholder="Пошук за назвою або slug..."
+                            placeholder={t("productForm.fields.categoryPlaceholder")}
+                            searchPlaceholder={t("productForm.fields.categorySearchPlaceholder")}
                         />
                         <FieldError message={errors.categoryId}/>
                     </div>
                 </div>
             </FormSection>
 
-            <FormSection title="Опис">
+            <FormSection title={t("productForm.sections.description")}>
                 <div className="space-y-3">
                     {([
-                        ["shortDescription", "Короткий опис", 2],
-                        ["description", "Повний опис", 6],
-                        ["directionsForUse", "Спосіб застосування", 3],
+                        ["shortDescription", t("productForm.fields.shortDescriptionLabel"), 2],
+                        ["description", t("productForm.fields.descriptionLabel"), 6],
+                        ["directionsForUse", t("productForm.fields.directionsForUseLabel"), 3],
                     ] as const).map(([field, label, rows]) => (
                         <label key={field} className="block text-xs font-medium text-olive">
                             {label}
@@ -339,7 +348,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
                 </div>
             </FormSection>
 
-            <FormSection title="Варіанти (об'єм, ціна, залишок)">
+            <FormSection title={t("productForm.sections.variants")}>
                 <ProductVariantsEditor
                     variants={state.variants}
                     onChange={(variants) => setField("variants", variants)}
@@ -347,7 +356,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
                 />
             </FormSection>
 
-            <FormSection title="Зображення">
+            <FormSection title={t("productForm.sections.images")}>
                 <ProductImagesEditor
                     images={state.images}
                     onChange={(images) => setField("images", images)}
@@ -374,7 +383,7 @@ export const ProductForm = ({product}: ProductFormProps) => {
                         className="flex cursor-pointer items-center gap-2 rounded-full border border-danger/30 bg-white px-4 py-2.5 text-xs font-medium text-danger transition hover:bg-danger/15 disabled:cursor-not-allowed disabled:opacity-70"
                     >
                         <Trash className="size-4"/>
-                        {isDeleting ? "Видалення..." : "Видалити"}
+                        {isDeleting ? t("productForm.actions.deleting") : t("productForm.actions.delete")}
                     </button>
                 )}
 
@@ -385,8 +394,8 @@ export const ProductForm = ({product}: ProductFormProps) => {
                 >
                     {isEdit ? <PencilSparkles className="size-4"/> : <CirclePlus className="size-4"/>}
                     {isEdit
-                        ? (isUpdating ? "Збереження..." : "Зберегти зміни")
-                        : (isCreating ? "Створення..." : "Створити товар")}
+                        ? (isUpdating ? t("productForm.actions.saving") : t("productForm.actions.saveChanges"))
+                        : (isCreating ? t("productForm.actions.creating") : t("productForm.actions.createProduct"))}
                 </button>
             </div>
         </form>

@@ -5,8 +5,10 @@ import NavLinks from "./NavLinks.tsx";
 import UserActions from "./UserActions.tsx";
 import {SnowCaps} from "./SnowCap.tsx";
 import {Garland} from "./Garland.tsx";
+import { useTranslation } from "react-i18next";
 
 const Header = () => {
+    const { t } = useTranslation("common");
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
     return (
@@ -21,7 +23,7 @@ const Header = () => {
                         <button
                             type="button"
                             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
-                            aria-label="Відкрити меню"
+                            aria-label={t("header.openMenu")}
                             aria-expanded={isMobileMenuOpen}
                             className="inline-flex w-8 h-8 sm:w-10 sm:h-10 cursor-pointer items-center justify-center rounded-md text-olive-dark transition hover:bg-black/5 lg:hidden"
                         >
@@ -69,8 +71,8 @@ const Header = () => {
                         <NavLinks />
                     </div>
 
-                    {/* Дії користувача (профіль, обране, кошик) */}
-                    <div className="flex shrink-0 items-center justify-end">
+                    {/* Дії користувача (профіль, обране, кошик) + переклад*/}
+                    <div className="flex shrink-0 items-center justify-end gap-3">
                         <UserActions />
                     </div>
                 </div>

@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import {type ChangeEvent, useRef} from "react";
 import {ChevronLeft, ChevronRight, ImagePlus, X} from "lucide-react";
 import type {ProductImageItem} from "../../interfaces/IProduct/IProductForm.ts";
@@ -13,6 +14,7 @@ interface ProductImagesEditorProps {
 
 // Нові зображення API додає після наявних, тому переміщення можливе лише в межах своєї групи
 export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, error, onFileError}: ProductImagesEditorProps) => {
+    const { t } = useTranslation("admin");
     const inputRef = useRef<HTMLInputElement | null>(null);
 
     const handleFiles = (e: ChangeEvent<HTMLInputElement>) => {
@@ -25,9 +27,9 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
         const accepted = valid.slice(0, Math.max(0, free));
 
         if (valid.length !== files.length) {
-            onFileError(`Деякі файли пропущено: дозволені лише зображення до ${maxFileMb} МБ`);
+            onFileError(t("imagesEditor.errors.invalidOrTooLarge", { maxMb: maxFileMb }));
         } else if (accepted.length < valid.length) {
-            onFileError(`Не більше ${maxImages} зображень на товар`);
+            onFileError(t("imagesEditor.errors.maxImagesExceeded", { maxImages }));
         } else {
             onFileError(null);
         }
@@ -63,20 +65,20 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
 
                         {index === 0 && (
                             <span className="absolute left-1.5 top-1.5 rounded-full bg-olive px-2 py-0.5 text-[10px] text-cream-light">
-                                Головне
+                                {t("imagesEditor.badges.main")}
                             </span>
                         )}
                         {item.kind === "new" && (
                             <span className="absolute bottom-1.5 left-1.5 rounded-full bg-cream px-2 py-0.5 text-[10px] text-olive">
-                                Нове
+                                {t("imagesEditor.badges.new")}
                             </span>
                         )}
 
                         <button
                             type="button"
                             onClick={() => handleRemove(item)}
-                            aria-label="Видалити зображення"
-                            title="Видалити зображення"
+                            aria-label={t("imagesEditor.actions.remove")}
+                            title={t("imagesEditor.actions.remove")}
                             className="absolute right-1.5 top-1.5 cursor-pointer rounded-full bg-white/90 p-0.5 text-danger transition hover:bg-danger hover:text-white"
                         >
                             <X className="size-3.5"/>
@@ -87,7 +89,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                                 type="button"
                                 onClick={() => handleMove(index, -1)}
                                 disabled={index === 0 || images[index - 1].kind !== item.kind}
-                                aria-label="Перемістити ліворуч"
+                                aria-label={t("imagesEditor.actions.moveLeft")}
                                 className="cursor-pointer rounded-full bg-cream-light p-0.5 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 <ChevronLeft className="size-3.5"/>
@@ -96,7 +98,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                                 type="button"
                                 onClick={() => handleMove(index, 1)}
                                 disabled={index === images.length - 1 || images[index + 1].kind !== item.kind}
-                                aria-label="Перемістити праворуч"
+                                aria-label={t("imagesEditor.actions.moveRight")}
                                 className="cursor-pointer rounded-full bg-cream-light  p-0.5 text-olive transition hover:bg-cream disabled:cursor-not-allowed disabled:opacity-40"
                             >
                                 <ChevronRight className="size-3.5"/>
@@ -112,7 +114,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
                         className="flex size-32 cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border border-dashed border-olive/40 bg-white text-xs text-olive transition hover:bg-cream"
                     >
                         <ImagePlus className="size-5"/>
-                        Додати
+                        {t("imagesEditor.actions.add")}
                     </button>
                 )}
             </div>
@@ -127,7 +129,7 @@ export const ProductImagesEditor = ({images, onChange, maxImages, maxFileMb, err
             />
 
             <p className="mt-2 text-xs text-olive/65">
-                {images.length}/{maxImages}. Перше зображення — головне. Файли конвертуються у WebP.
+                {t("imagesEditor.helper", { current: images.length, max: maxImages })}
             </p>
             {error && <p role="alert" className="mt-1 text-xs text-red-500">{error}</p>}
         </div>
