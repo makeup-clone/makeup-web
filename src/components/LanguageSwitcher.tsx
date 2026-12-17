@@ -1,6 +1,6 @@
 import {useEffect, useRef, useState} from 'react';
 import { useTranslation } from 'react-i18next';
-import {ChevronDown, ChevronUp} from "lucide-react";
+import {ChevronUp} from "lucide-react";
 
 type Language = "uk" | "en";
 
@@ -42,25 +42,21 @@ const LanguageSwitcher = () =>{
     }, [isOpen]);
 
     return(
-        <div ref={containerRef} className="relative inline-block shrink-0">
+        <div ref={containerRef} className="relative z-20 inline-block shrink-0 font-manrope text-lg text-olive-dark group">
             <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-haspopup="listbox"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={`flex justify-between items-center w-8 h-8 sm:w-12 sm:h-9 cursor-pointer py-1 uppercase hover:bg-olive-light/25 rounded transition-colors duration-200`}
+                className={`flex justify-between items-center gap-1 h-8 sm:h-9 cursor-pointer p-1 uppercase group-hover:bg-olive-light/25 rounded transition-colors duration-200`}
             >
                 <span>{currentItem.label}</span>
-                {isOpen ? (
-                    <ChevronUp className="size-3.5 stroke-[1.75]" />
-                ) : (
-                    <ChevronDown className="size-3.5 stroke-[1.75]" />
-                )}
+                <ChevronUp className={`size-3.5 stroke-[1.75] transition ${!isOpen && "rotate-180"}`} />
             </button>
             {isOpen && (
                 <ul
                     role="listbox"
-                    className="absolute left-0 rounded "
+                    className="absolute left-0 rounded w-full"
                 >
                     {otherItems.map((item) => (
                         <li key={item.code}>
@@ -69,7 +65,7 @@ const LanguageSwitcher = () =>{
                                 role="option"
                                 aria-selected={false}
                                 onClick={() => handleSelect(item.code)}
-                                className="w-full cursor-pointer text-olive-dark transition-colors hover:text-olive-light"
+                                className="w-full cursor-pointer px-1 text-left rounded-b transition-colors hover:text-olive-light"
                             >
                                 {item.label}
                             </button>

@@ -6,6 +6,7 @@ import {loginSchema} from "../validation/auth/loginSchema.ts";
 import {z} from "zod";
 import {useLoginMutation} from "../apis/authApi.ts";
 import {GoogleAuthButton} from "./GoogleAuthButton.tsx";
+import {Button} from "./ui/Button.tsx";
 
 interface LoginFormProps {
     onSwitchToRegister: () => void;
@@ -196,19 +197,14 @@ export const LoginForm = ({
                 )}
 
                 {/* Кнопка сабміту зі станом завантаження */}
-                <button
+                <Button
                     type="submit"
-                    disabled={isLoading || isGoogleLoggingIn}
-                    className={`mt-5 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isLoading && !isGoogleLoggingIn && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                    disabled={isGoogleLoggingIn}
+                    isLoading={isLoading}
+                    className="mt-5 h-11 w-full px-5 font-medium"
                 >
-                    {isLoading && (
-                        <span
-                            aria-hidden="true"
-                            className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                        />
-                    )}
                     <span>{isLoading ? t("login.signingIn") : t("login.submit")}</span>
-                </button>
+                </Button>
 
                 {/* Чекбокс запам'ятовування сесії */}
                 <CheckboxField

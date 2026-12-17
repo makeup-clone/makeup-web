@@ -1,4 +1,5 @@
-import { Link, useNavigate } from "react-router";
+import {Link, useNavigate} from "react-router";
+import {Button} from "../components/ui/Button.tsx";
 import { useTranslation } from "react-i18next";
 
 const NotFound = () => {
@@ -20,13 +21,13 @@ const NotFound = () => {
             </p>
 
             <div className="mt-10 flex flex-wrap items-center justify-center gap-1">
-                <button
-                    type="button"
+                <Button
+                    variant="soft"
                     onClick={() => navigate(-1)}
-                    className="cursor-pointer rounded-l-full w-28 px-4 py-2 text-sm font-medium text-olive transition bg-cream-light hover:bg-cream"
+                    className="w-28 py-2 rounded-r-none"
                 >
                     {t("notFound.back")}
-                </button>
+                </Button>
 
                 <Link
                     to={"/"}

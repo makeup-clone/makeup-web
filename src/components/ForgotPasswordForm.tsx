@@ -7,6 +7,7 @@ import {CodeInput} from "./ui/CodeInput.tsx";
 import {z} from "zod";
 import {CheckboxField} from "./ui/CheckboxField.tsx";
 import {useResetPasswordMutation, useResetPasswordRequestCodeMutation} from "../apis/authApi.ts";
+import {Button} from "./ui/Button.tsx";
 type ResetPasswordStep = 1 | 2 | 3 | 4;
 
 const RESEND_TIMEOUT_SECONDS = 60;
@@ -399,67 +400,53 @@ export const ForgotPasswordForm = ({
             {/*Кнопки субміту на конкретні кнопки оновлення пароля*/}
             <div className={`${isAuthenticated && "mb-4"}`}>
                 {step === 1 && (
-                    <button
+                    <Button
                         type="submit"
-                        disabled={isCodeSending}
+                        isLoading={isCodeSending}
                         form={`reset-password-${step}`}
-                        className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition ${!isCodeSending && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                        className="mt-auto mb-10 h-11 w-full px-5 font-medium"
                     >
-                        {isCodeSending && (
-                            <span
-                                aria-hidden="true"
-                                className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                            />
-                        )}
                         <span>{isCodeSending ? "Надсилаємо код..." : "Надіслати код"}</span>
-                    </button>
+                    </Button>
                 )}
 
                 {step === 2 && (
-                    <button
+                    <Button
                         type="submit"
                         form={`reset-password-${step}`}
-                        className="mt-auto mb-10 flex h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                        className="mt-auto mb-10 h-11 w-full px-5 font-medium"
                     >
                         Підтвердити
-                    </button>
+                    </Button>
                 )}
 
                 {step === 3 && (
                     <div className="flex gap-px">
-                        <button
-                            type="button"
+                        <Button
                             onClick={() => handleSetStep(2)}
-                            className="flex h-11 w-full cursor-pointer items-center justify-center rounded-l-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                            className="h-11 w-full px-5 font-medium rounded-r-none"
                         >
                             Назад
-                        </button>
+                        </Button>
 
-                        <button
+                        <Button
                             type="submit"
-                            disabled={isResetingPassword}
+                            isLoading={isResetingPassword}
                             form={`reset-password-${step}`}
-                            className={`mt-auto mb-10 flex h-11 w-full items-center justify-center rounded-r-full bg-olive px-5 text-sm font-medium text-white transition ${!isResetingPassword && "cursor-pointer hover:bg-olive-light"} disabled:opacity-70`}
+                            className="mt-auto mb-10 h-11 w-full px-5 font-medium rounded-l-none"
                         >
-                            {isResetingPassword && (
-                                <span
-                                    aria-hidden="true"
-                                    className="h-4 w-4 me-2 animate-spin rounded-full border-2 border-white/30 border-t-white"
-                                />
-                            )}
                             <span className="text-nowrap">{isResetingPassword ? "Оновлюємо пароль..." : "Оновити пароль"}</span>
-                        </button>
+                        </Button>
                     </div>
                 )}
 
                 {step === 4 && (
-                    <button
-                        type="button"
+                    <Button
                         onClick={onSuccess}
-                        className="flex mb-10 h-11 w-full cursor-pointer items-center justify-center rounded-full bg-olive px-5 text-sm font-medium text-white transition hover:bg-olive-light"
+                        className="mb-10 h-11 w-full px-5 font-medium"
                     >
                         Готово
-                    </button>
+                    </Button>
                 )}
 
                 {/*Блок кнопок для комфортного тестування та переходу між кроками*/}

@@ -5,6 +5,7 @@ import type {ICategory} from "../../interfaces/ICategoty/ICategory.ts";
 import CategoryTreeItem from "../../components/admin/CategoryTreeItem.tsx";
 import {useDeleteCategoryMutation} from "../../apis/admin/adminCategoryApi.ts";
 import {CategoryMutationPanel} from "../../components/admin/CategoryMutationPanel.tsx";
+import {Button} from "../../components/ui/Button.tsx";
 import { useTranslation } from "react-i18next";
 
 const countCategories = (categories: ICategory[]): number =>
@@ -75,15 +76,14 @@ const AdminCategories = () => {
                     <h1 className="text-3xl text-olive-dark sm:text-4xl">{t("categories.title")}</h1>
                     <p className="mt-1 text-sm text-olive/70">{t("categories.subtitle")}</p>
                 </div>
-                <button
-                    type="button"
+                <Button
                     onClick={() => refetch()}
                     disabled={isFetching}
-                    className="flex cursor-pointer items-center gap-2 rounded-full bg-olive px-4 py-2.5 font-manrope text-sm text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-60"
+                    className="py-2.5 font-manrope"
                 >
                     <RefreshCw className={`size-4 ${isFetching ? "animate-spin" : ""}`}/>
                     {t("categories.refresh")}
-                </button>
+                </Button>
             </header>
 
             <div className="mt-6 grid grid-cols-2 gap-4 sm:grid-cols-3">

@@ -10,6 +10,31 @@ interface ProfileMenuProps {
     ref?: RefObject<HTMLDivElement | null> | null;
 }
 
+interface MenuItemProps {
+    to: string;
+    onClick?: () => void;
+    className?: string;
+    label: string;
+}
+
+const MenuItem = ({
+    to,
+    onClick,
+    className,
+    label,
+                  }:MenuItemProps) => {
+    return (
+        <Link
+            to={to}
+            role="menuitem"
+            onClick={onClick}
+            className={`block px-4 py-3.5 border-b border-sand transition-colors duration-200 hover:bg-olive-light hover:text-cream-light ${className}`}
+        >
+            {label}
+        </Link>
+    )
+}
+
 export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps) => {
     const { t } = useTranslation("common");
     const { t: tAdmin } = useTranslation("admin");
@@ -65,36 +90,45 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
         <div
             ref={menuRef}
             role="menu"
-            className="font-manrope absolute right-0 top-full z-40 mt-2 w-52 rounded-xl border border-black/10 bg-white text-sm text-gray-800 shadow-md"
+            className="font-manrope absolute right-0 top-full z-40 mt-2 w-52 rounded-xl overflow-hidden border border-sand bg-cream-light text-sm text-olive-dark shadow-md"
         >
-            <Link
+            {/*<Link*/}
+            {/*    to={profilePath}*/}
+            {/*    role="menuitem"*/}
+            {/*    onClick={closeMenu}*/}
+            {/*    className="block px-4 py-3.5 border-b border-sand transition-colors duration-200 rounded-t-xl hover:bg-olive-light hover:text-cream-light"*/}
+            {/*>*/}
+            {/*    {t("profileMenu.profile")}*/}
+            {/*</Link>*/}
+
+            <MenuItem
                 to={profilePath}
-                role="menuitem"
                 onClick={closeMenu}
-                className="block px-4 py-3.5 transition rounded-t-xl hover:bg-cream-light"
-            >
-                {t("profileMenu.profile")}
-            </Link>
+                label={t("profileMenu.profile")}
+            />
 
             {isAdmin && (
-                <Link
+                // <Link
+                //     to="/admin"
+                //     role="menuitem"
+                //     onClick={closeMenu}
+                //     className="block px-4 py-3.5 border-b border-sand transition-colors duration-200 hover:bg-cream"
+                // >
+                //     {tAdmin("menu.adminPanel")}
+                // </Link>
+                <MenuItem
                     to="/admin"
-                    role="menuitem"
                     onClick={closeMenu}
-                    className="block border-t border-black/10 px-4 py-3.5 transition hover:bg-cream-light"
-                >
-                    {tAdmin("menu.adminPanel")}
-                </Link>
+                    label={tAdmin("menu.adminPanel")}
+                />
             )}
-
-            <div className="border-t border-black/10" />
 
             <button
                 type="button"
                 role="menuitem"
                 onClick={handleLogout}
                 disabled={isLoggingOut}
-                className="flex w-full cursor-pointer items-center rounded-b-xl justify-between px-4 py-3.5 text-left text-red-600 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex w-full cursor-pointer items-center rounded-b-xl justify-between px-4 py-3.5 text-left text-danger transition-colors duration-200 hover:bg-danger/20 disabled:cursor-not-allowed disabled:opacity-60"
             >
                 <span>{isLoggingOut ? t("profileMenu.loggingOut") : t("profileMenu.logout")}</span>
             </button>

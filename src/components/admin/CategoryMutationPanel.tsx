@@ -7,6 +7,7 @@ import {categoriesSchema} from "../../validation/admin/categoriesSchema.ts";
 import {z} from "zod";
 import {Input} from "../ui/Input.tsx";
 import {CirclePlus, PencilSparkles, LucideRefreshCw, Trash} from "lucide-react";
+import {Button} from "../ui/Button.tsx";
 
 interface CategoryMutationPanelProps {
     categories: ICategory[];
@@ -288,14 +289,14 @@ export const CategoryMutationPanel = ({
                     />
                 </div>
 
-                <button
-                    type="button"
+                <Button
+                    variant="secondary"
                     onClick={handleClear}
-                    className="flex gap-2 items-center cursor-pointer rounded-full border border-sand bg-white px-4 py-2.5 text-xs text-olive transition hover:bg-cream"
+                    className="py-2.5"
                 >
                     <LucideRefreshCw size="16"/>
                     {t("mutationPanel.clearForm")}
-                </button>
+                </Button>
             </div>
 
             <form onSubmit={handleSubmit} noValidate className="mt-4 space-y-4">
@@ -453,14 +454,14 @@ export const CategoryMutationPanel = ({
                         </div>
                     )}
 
-                    <button
+                    <Button
                         type="submit"
                         disabled={!!selectedCategory || isCreating || isUpdating}
-                        className="flex gap-2 items-center cursor-pointer rounded-full bg-olive px-4 py-2.5 text-xs font-medium text-cream-light transition hover:bg-olive-light disabled:cursor-not-allowed disabled:opacity-70"
+                        className="py-2.5 text-xs font-medium"
                     >
                         <CirclePlus size="16"/>
                         {isCreating ? t("mutationPanel.actions.adding") : t("mutationPanel.actions.add")}
-                    </button>
+                    </Button>
 
                     <button
                         type="submit"
