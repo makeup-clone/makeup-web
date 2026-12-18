@@ -144,7 +144,7 @@ const AdminProducts = () => {
                 )}
 
                 {!isLoading && !isError && items.length > 0 && (
-                    <table className={`w-full min-w-[760px] text-left text-sm transition-opacity ${isFetching ? "opacity-60" : ""}`}>
+                    <table className={`w-full min-w-190 text-left text-sm transition-opacity ${isFetching ? "opacity-60" : ""}`}>
                         <thead className="bg-cream text-xs uppercase tracking-wider text-olive/70">
                         <tr>
                             <th className="px-4 py-3 font-medium">{t("products.list.columns.product")}</th>

@@ -74,7 +74,7 @@ export const HeroSection = () => {
                 <div className="relative z-10">
                     <Button
                         onClick={() => navigate("/catalog")}
-                        className="mt-4 sm:px-5 h-9 sm:h-10 sm:mt-6">
+                        className="mt-4 sm:px-7 h-9 sm:h-10 sm:mt-6">
                         <div className="flex font-manrope text-sm items-center gap-1.5">
                             <span className="text-xs sm:text-sm">{t("hero.catalogCta")}</span>
                             <span><ArrowLeft size="14" className="rotate-180"/></span>

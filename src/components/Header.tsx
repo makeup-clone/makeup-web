@@ -15,7 +15,7 @@ const Header = () => {
         <header className="relative px-4 sm:px-8 mb-3">
             <SnowCaps position="hang-top"/>
             <Garland className="px-4 sm:px-8"/>
-            <div className="border-b-2 border-olive-dark py-4">
+            <div className="border-b border-olive-dark py-4">
                 {/* Основний рядок */}
                 <div className="flex items-center justify-between gap-4">
                     {/* Ліва частина: бургер на мобільному + логотип */}
@@ -62,7 +62,7 @@ const Header = () => {
                     </div>
 
                     {/* Пошук (на десктопі в центрі в один рядок) */}
-                    <div className="hidden flex-1 md:max-w-md px-2 lg:flex lg:justify-center">
+                    <div className="hidden flex-1 md:max-w-65 px-2 lg:flex lg:justify-center">
                         <SearchBar />
                     </div>
 

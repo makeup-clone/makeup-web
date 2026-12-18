@@ -12,9 +12,9 @@ const NavItem = ({to, children, className}: NavItemProps) => {
             <NavLink
                 to={to}
                 className={({isActive}) =>
-                    `p-1 sm:p-2 text-[11px] sm:text-sm whitespace-nowrap shrink-0 font-medium transition-colors ${className} ${
+                    `p-1 sm:p-2 text-[11px] sm:text-sm whitespace-nowrap shrink-0 font-manrope transition-colors ${className} ${
                         isActive
-                            ? 'text-olive-light'
+                            ? 'font-semibold underline underline-offset-2'
                             : 'text-olive-dark hover:text-olive-light'
                     }`
                 }

@@ -48,7 +48,7 @@ const LanguageSwitcher = () =>{
                 aria-expanded={isOpen}
                 aria-haspopup="listbox"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={`flex justify-between items-center gap-1 h-8 sm:h-9 cursor-pointer p-1 uppercase group-hover:bg-olive-light/25 rounded transition-colors duration-200`}
+                className={`flex justify-between items-center gap-1 h-8 sm:h-10 cursor-pointer p-1 uppercase group-hover:bg-olive-light/25 rounded transition-colors duration-200`}
             >
                 <span>{currentItem.label}</span>
                 <ChevronUp className={`size-3.5 stroke-[1.75] transition ${!isOpen && "rotate-180"}`} />

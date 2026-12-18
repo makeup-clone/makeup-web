@@ -2,11 +2,11 @@ import UserActionBtn from "./ui/UserActionBtn.tsx";
 import {useAuthModal} from "../hooks/useAuthModal.ts";
 import {useAuth} from "../hooks/useAuth.ts";
 import {useProfileMenu} from "../hooks/useProfileMenu.ts";
-import {ProfileMenu} from "./modal/ProfileMenu.tsx";
+import {ProfileMenuModal} from "./modal/ProfileMenuModal.tsx";
 import {useRef} from "react";
-import heart3Icon from "../assets/heart-01.svg";
-import profile3Icon from "../assets/profile-01.svg";
-import shopping3Icon from "../assets/shopping-01.svg";
+import profileIcon from "../assets/icon-profile-01 1.svg";
+import heartIcon from "../assets/icon-heart-01 1.svg";
+import shoppingIcon from "../assets/icon-shopping-01 1.svg";
 import {useNavigate} from "react-router";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "./LanguageSwitcher.tsx";
@@ -27,7 +27,7 @@ const UserActions = () => {
             title: isAuthenticated ? t("userActions.profileMenu") : t("userActions.signIn"),
             label:
                 <div>
-                    <img src={profile3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
+                    <img src={profileIcon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="profile3"/>
                 </div>,
             onClick: () => {
                 if (isAuthenticated)
@@ -41,7 +41,7 @@ const UserActions = () => {
             title: t("userActions.favorites"),
             label:
                 <div>
-                    <img src={heart3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
+                    <img src={heartIcon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="heart3"/>
                 </div>,
             onClick: () => {navigate("/favorites")}
         },
@@ -50,7 +50,7 @@ const UserActions = () => {
             title: t("userActions.cart"),
             label:
                 <div>
-                    <img src={shopping3Icon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
+                    <img src={shoppingIcon} draggable={false} className={`${ACTION_BTN_STYLE}`} alt="shopping3"/>
                 </div>,
             onClick: () => {navigate("/basket")},
         },
@@ -65,7 +65,7 @@ const UserActions = () => {
                             <UserActionBtn onClick={btn.onClick} title={btn.title}>
                                 {btn.label}
                             </UserActionBtn>
-                            <ProfileMenu ref={btnContainer}/>
+                            <ProfileMenuModal ref={btnContainer}/>
                         </div>
                     ) : (
                         <UserActionBtn key={btn.key} onClick={btn.onClick} title={btn.title}>

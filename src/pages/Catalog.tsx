@@ -25,7 +25,7 @@ const Catalog = () => {
 
     return (
         <>
-            <div className="bg-white mb-4 font-manrope">
+            <div className="bg-white font-manrope">
                 {isLoading && (
                     <StatusBox message={t("catalog.loading")} />
                 )}

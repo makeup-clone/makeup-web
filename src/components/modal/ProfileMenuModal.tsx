@@ -35,7 +35,7 @@ const MenuItem = ({
     )
 }
 
-export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps) => {
+export const ProfileMenuModal = ({ profilePath = "/profile", ref }: ProfileMenuProps) => {
     const { t } = useTranslation("common");
     const { t: tAdmin } = useTranslation("admin");
 
@@ -92,15 +92,6 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
             role="menu"
             className="font-manrope absolute right-0 top-full z-40 mt-2 w-52 rounded-xl overflow-hidden border border-sand bg-cream-light text-sm text-olive-dark shadow-md"
         >
-            {/*<Link*/}
-            {/*    to={profilePath}*/}
-            {/*    role="menuitem"*/}
-            {/*    onClick={closeMenu}*/}
-            {/*    className="block px-4 py-3.5 border-b border-sand transition-colors duration-200 rounded-t-xl hover:bg-olive-light hover:text-cream-light"*/}
-            {/*>*/}
-            {/*    {t("profileMenu.profile")}*/}
-            {/*</Link>*/}
-
             <MenuItem
                 to={profilePath}
                 onClick={closeMenu}
@@ -108,14 +99,6 @@ export const ProfileMenu = ({ profilePath = "/profile", ref }: ProfileMenuProps)
             />
 
             {isAdmin && (
-                // <Link
-                //     to="/admin"
-                //     role="menuitem"
-                //     onClick={closeMenu}
-                //     className="block px-4 py-3.5 border-b border-sand transition-colors duration-200 hover:bg-cream"
-                // >
-                //     {tAdmin("menu.adminPanel")}
-                // </Link>
                 <MenuItem
                     to="/admin"
                     onClick={closeMenu}
