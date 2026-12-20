@@ -15,7 +15,7 @@ import {AdminRoute, GuestRoute, PrivateRoute} from "./routes/RoutesGuard.tsx";
 import {useAuth} from "./hooks/useAuth.ts";
 import {useAuthModal} from "./hooks/useAuthModal.ts";
 import {useLogoutMutation} from "./apis/authApi.ts";
-import {TestCategoryComponent} from "./components/TestCategoryComponent.tsx";
+// import {TestCategoryComponent} from "./components/TestCategoryComponent.tsx";
 import Favorites from "./pages/Favorites.tsx";
 
 
@@ -44,8 +44,8 @@ function App() {
 
                     <Route element={<PrivateRoute/>}>
                         {/*Захищений маршрут від неавторизованих користувачів*/}
-                        <Route path="/catalog" element={<Catalog/>} />
-                        <Route path="/catalog/*" element={<TestCategoryComponent/>} />
+                        {/*<Route path="/catalog" element={<Catalog/>} />*/}
+                        <Route path="/catalog/*" element={<Catalog/>} />
                         <Route path="/profile" element={<Profile isLoading={isLoading}
                                                                  user={user}
                                                                  onOpenForgotPassword={openForgotPassword}
