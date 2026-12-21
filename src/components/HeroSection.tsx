@@ -19,19 +19,19 @@ const PREVIEW_ITEMS: PreviewItem[] = [
         id: "skincare",
         src: heroSerum,
         alt: "hero.previews.skincare",
-        to: "/catalog?category=skincare",
+        to: "/catalog/hair",
     },
     {
         id: "perfume",
         src: heroPerfume,
         alt: "hero.previews.perfume",
-        to: "/catalog?category=perfume",
+        to: "/catalog/perfumery",
     },
     {
         id: "bodycare",
         src: heroBodycare,
         alt: "hero.previews.bodycare",
-        to: "/catalog?category=body",
+        to: "/catalog/body",
     },
 ];
 
