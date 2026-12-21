@@ -5,6 +5,29 @@ import type { ICategory } from "../interfaces/ICategoty/ICategory.ts";
 import {Minus, Plus} from "lucide-react";
 
 const HOVER_PREVIEW_DELAY_MS = 200;
+const STORAGE_EXPANDED_KEY = "catalog_manual_expanded_v1";
+const STORAGE_COLLAPSED_KEY = "catalog_collapsed_by_user_v1";
+
+function loadPathSet(storageKey: string): Set<string> {
+    try {
+        const raw = window.sessionStorage.getItem(storageKey);
+        if (!raw) return new Set();
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? new Set(parsed.filter((v): v is string => typeof v === "string")) : new Set();
+    } catch {
+        return new Set();
+    }
+}
+
+function savePathSet(storageKey: string, value: Set<string>): void {
+    try {
+        window.sessionStorage.setItem(storageKey, JSON.stringify(Array.from(value)));
+    } catch (error) {
+        if (import.meta.env.DEV) {
+            console.warn("Не вдалося зберегти стан гілки каталогу:", error);
+        }
+    }
+}
 
 function parseCatalogSegments(pathname: string): string[] {
     if (!pathname.startsWith("/catalog/")) return [];
@@ -81,7 +104,7 @@ const NestedCategoryList = ({
                                         e.stopPropagation();
                                         onToggleExpand(itemPath, isExpanded);
                                     }}
-                                    className="flex size-6 shrink-0 cursor-pointer items-center justify-center text-xs rounded-full font-medium text-olive-dark transition hover:bg-olive-dark/10"
+                                    className="relative flex size-6 shrink-0 cursor-pointer items-center justify-center text-xs rounded-full font-medium text-olive-dark transition hover:bg-olive-dark/10"
                                 >
                                     <Plus size={20}
                                           className={`size-4 transition-all duration-200 ease-out ${
@@ -163,8 +186,8 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
     );
 
     const [selectedRootSlug, setSelectedRootSlug] = useState<string>("");
-    const [manualExpanded, setManualExpanded] = useState<Set<string>>(() => new Set());
-    const [collapsedByUser, setCollapsedByUser] = useState<Set<string>>(() => new Set());
+    const [manualExpanded, setManualExpanded] = useState<Set<string>>(() => loadPathSet(STORAGE_EXPANDED_KEY));
+    const [collapsedByUser, setCollapsedByUser] = useState<Set<string>>(() => loadPathSet(STORAGE_COLLAPSED_KEY));
     const [selectedKey, setSelectedKey] = useState<string | null>(null);
     const [syncedUrlPath, setSyncedUrlPath] = useState<string | null>(urlPath);
 
@@ -176,6 +199,14 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
     };
 
     useEffect(() => {
+        savePathSet(STORAGE_EXPANDED_KEY, manualExpanded);
+    }, [manualExpanded]);
+
+    useEffect(() => {
+        savePathSet(STORAGE_COLLAPSED_KEY, collapsedByUser);
+    }, [collapsedByUser]);
+
+    useEffect(() => {
         return () => clearHoverTimer();
     }, []);
 
@@ -184,7 +215,6 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
         setSyncedUrlPath(urlPath);
         setSelectedRootSlug("");
         setSelectedKey(urlPath);
-        setCollapsedByUser(new Set());
     }
 
     const activeKey = selectedKey ?? urlPath;
