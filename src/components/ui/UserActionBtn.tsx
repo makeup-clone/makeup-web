@@ -13,7 +13,7 @@ const UserActionBtn = ( {children, onClick, ...buttonProps}:UserActionProps ) =>
         <>
             <button
                 onClick={onClick}
-                className={`w-8 h-8 sm:w-10 sm:h-10 cursor-pointer flex items-center justify-center ${hoverStyle2}`}
+                className={`size-10 sm:size-10 cursor-pointer flex items-center justify-center ${hoverStyle2}`}
                 {...buttonProps}
             >
                 {children}

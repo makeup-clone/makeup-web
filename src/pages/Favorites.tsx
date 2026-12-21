@@ -1,4 +1,4 @@
-import heartIcon from "../assets/heart.svg";
+import heartIcon from "../assets/icon-heart-01 1.svg";
 import { Button } from "../components/ui/Button.tsx";
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
@@ -15,7 +15,7 @@ const Favorites = ({
     const { t } = useTranslation(["common", "auth"]);
     return (
         <section className="bg-white mb-4 font-manrope">
-            <div className="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[70vh] px-8">
+            <div className="flex flex-col items-center justify-center min-h-[40vh] sm:min-h-[70vh] p-8">
                 {/*Заголовок*/}
                 <h1 className="text-3xl sm:text-5xl mb-6 sm:mb-12 font-bodoni text-olive">
                     {t("common:favorites.title")}

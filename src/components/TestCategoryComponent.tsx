@@ -88,6 +88,7 @@ export const TestCategoryComponent = ({ categories = [] }: TestCategoryComponent
                 <header className="mb-10 text-center">
                     <h1 className="font-manrope text-xl font-normal text-neutral-900">
                         {title}
+                        <span className="ms-2 text-olive-dark/70">id:{currentCategory.id}</span>
                     </h1>
                     <p className="mt-2 text-sm text-neutral-500">
                         Сторінка категорії у розробці — тут з&apos;являться товари цього розділу.
@@ -100,7 +101,7 @@ export const TestCategoryComponent = ({ categories = [] }: TestCategoryComponent
                         to="/catalog"
                         className="inline-block border-b border-neutral-400 pb-0.5 text-sm text-neutral-700 transition hover:border-neutral-800 hover:text-neutral-900"
                     >
-                        Повернутися до каталогу
+                        Очистити каталог
                     </Link>
                 </div>
             </div>

@@ -44,7 +44,7 @@ export const Garland = ({className}:Props) => {
     return (
         <div
             aria-hidden="true"
-            className={`pointer-events-none absolute left-0 right-0 top-full z-10 -mt-px overflow-visible leading-none ${className}`}
+            className={`pointer-events-none absolute left-0 right-0 top-full z-30 -mt-px overflow-visible leading-none ${className}`}
         >
             <svg
                 viewBox="0 0 1440 28"

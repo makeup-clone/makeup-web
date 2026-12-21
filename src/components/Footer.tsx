@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { useTranslation } from "react-i18next";
+import {SnowCaps} from "./SnowCap.tsx";
 
 interface FooterLink {
     label: string;
@@ -30,7 +31,8 @@ const Footer = () => {
     ];
 
     return (
-        <footer className="bg-olive text-cream">
+        <footer className="relative bg-olive text-cream">
+            <SnowCaps position="top"/>
             <div className="mx-auto px-8 pt-14 pb-8">
                 {/* Верхній блок: 4 колонки (ліва ширша під бренд + 3 колонки навігації/контактів) */}
                 <div className="grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">

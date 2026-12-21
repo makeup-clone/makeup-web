@@ -13,7 +13,7 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     primary:
         "px-4 rounded-full bg-olive text-sm text-white enabled:hover:bg-olive-light",
     secondary:
-        "px-4 rounded-full border border-sand bg-white text-xs text-olive enabled:hover:bg-cream",
+        "px-4 rounded-full ring-1 ring-inset ring-sand bg-white text-xs text-olive enabled:hover:bg-cream",
     soft:
         "px-4 rounded-full bg-cream-light text-sm font-medium text-olive enabled:hover:bg-cream",
 };
