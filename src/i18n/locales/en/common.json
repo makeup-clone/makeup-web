@@ -89,7 +89,8 @@
     "loading": "Loading catalog...",
     "loadError": "Failed to load categories. Please check your connection to the server.",
     "empty": "No categories found.",
-    "mainCategoriesAriaLabel": "Main categories"
+    "mainCategoriesAriaLabel": "Main categories",
+    "nonSelectedCategory": "Select a category in the <catalogLink>catalog</catalogLink> to display a list of matching products."
   },
   "contacts": {
     "title": "Contacts",

@@ -1,8 +1,8 @@
 import { useGetCategoriesQuery } from "../apis/categoryApi.ts";
-import CatalogSection from "../components/CatalogSection.tsx";
-import { useTranslation } from "react-i18next";
+import {Trans, useTranslation} from "react-i18next";
 import {useParams} from "react-router";
 import {TestCategoryComponent} from "../components/TestCategoryComponent.tsx";
+import {useCatalogMenu} from "../hooks/useCatalogMenu.ts";
 
 interface StatusBoxProps {
     message: string;
@@ -23,6 +23,7 @@ const StatusBox = ({ message, variant = "default" }: StatusBoxProps) => {
 
 const Catalog = () => {
     const { t } = useTranslation();
+    const { openMenu } = useCatalogMenu();
     const params = useParams();
     const categoryPath = params["*"] ?? ""; // наприклад: "parfumeriya/nichevi-aromati" або ""
     const hasSelectedCategory = Boolean(categoryPath);
@@ -46,12 +47,29 @@ const Catalog = () => {
 
                 {!isLoading && !isError && (categories?.length ?? 0) > 0 && (
                     <>
-                        <CatalogSection categories={categories ?? []} />
-
-                        {hasSelectedCategory && (
-                            <div className="mx-auto max-w-6xl border-t border-olive-dark/20 px-6 py-8 md:px-14">
+                        {hasSelectedCategory ? (
+                            <div className="mx-auto max-w-6xl px-6 py-8 md:px-14">
                                 <TestCategoryComponent categories={categories} />
                             </div>
+                        ) : (
+                            <div className="mx-auto max-w-6xl px-6 py-8 md:px-14">
+                                <p className="text-sm text-center text-olive-dark">
+                                    <Trans
+                                        i18nKey="catalog.nonSelectedCategory"
+                                        t={t}
+                                        components={{
+                                            catalogLink: (
+                                                <button
+                                                    type="button"
+                                                    onClick={openMenu}
+                                                    className="underline font-medium cursor-pointer hover:opacity-70"
+                                                />
+                                            ),
+                                        }}
+                                    />
+                                </p>
+                            </div>
+
                         )}
                     </>
                 )}

@@ -89,7 +89,8 @@
     "loading": "Завантаження каталогу...",
     "loadError": "Не вдалося завантажити категорії. Перевірте з'єднання з сервером.",
     "empty": "Категорій не знайдено.",
-    "mainCategoriesAriaLabel": "Основні категорії"
+    "mainCategoriesAriaLabel": "Основні категорії",
+    "nonSelectedCategory": "Виберіть категорію в <catalogLink>каталозі</catalogLink> щоб відобразити список відповідних продуктів"
   },
   "contacts": {
     "title": "Контакти",
