@@ -42,17 +42,27 @@ const LanguageSwitcher = () =>{
     }, [isOpen]);
 
     return(
-        <div ref={containerRef} className="relative z-20 inline-block shrink-0 font-manrope text-lg text-olive-dark group">
+
+        <div
+            ref={containerRef}
+            className="relative z-20 inline-block shrink-0 font-extralight text-xl sm:text-2xl text-olive-dark group"
+        >
             <button
                 type="button"
                 aria-expanded={isOpen}
                 aria-haspopup="listbox"
                 onClick={() => setIsOpen((prev) => !prev)}
-                className={`flex justify-between items-center gap-1 h-8 sm:h-10 cursor-pointer p-1 uppercase group-hover:bg-olive-light/25 rounded transition-colors duration-200`}
+                className="flex items-center h-8 sm:h-10 cursor-pointer px-1 uppercase group-hover:bg-olive-light/25 rounded-lg transition-colors duration-200"
             >
                 <span>{currentItem.label}</span>
-                <ChevronUp className={`size-3.5 stroke-[1.75] transition ${!isOpen && "rotate-180"}`} />
+
+                <ChevronUp
+                    className={`size-3.5 shrink-0 stroke-[1.75] transition-transform duration-200 ${
+                        !isOpen ? "rotate-180" : ""
+                    }`}
+                />
             </button>
+
             {isOpen && (
                 <ul
                     role="listbox"
@@ -74,6 +84,7 @@ const LanguageSwitcher = () =>{
                 </ul>
             )}
         </div>
+
     )
 }
 

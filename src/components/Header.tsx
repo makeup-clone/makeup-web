@@ -26,6 +26,7 @@ const Header = () => {
                             type="button"
                             onClick={() => setIsMobileMenuOpen((prev) => !prev)}
                             aria-label={t("header.openMenu")}
+                            title={isMobileMenuOpen ? t("header.closeMenu") : t("header.openMenu")}
                             aria-expanded={isMobileMenuOpen}
                             className="inline-flex w-8 h-8 sm:w-10 sm:h-10 cursor-pointer items-center justify-center rounded-md text-olive-dark transition hover:bg-black/5 lg:hidden"
                         >
@@ -87,7 +88,6 @@ const Header = () => {
                 {/* Випадаюча мобільна навігація */}
                 {isMobileMenuOpen && (
                     <nav
-                        onClick={() => setIsMobileMenuOpen(false)}
                         className="mt-3 lg:hidden"
                     >
                         <NavLinks />

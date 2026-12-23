@@ -76,16 +76,26 @@ const CatalogMenuModal = () => {
     }
 
     return (
-        <div
-            ref={modalRef}
-            className={`absolute left-1/2 -translate-x-1/2 top-full mt-3 z-20 w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-6xl bg-white shadow-md transition-all duration-150 ease-out origin-top ${
-                isShown
-                    ? "opacity-100 translate-y-0 pointer-events-auto"
-                    : "opacity-0 -translate-y-1.5 pointer-events-none"
-            }`}
-        >
-            <CatalogSection categories={categories ?? []} closeMenu={closeMenu} />
+        <div>
+            <div
+                aria-hidden="true"
+                className={`fixed inset-x-0 top-41.75 lg:top-20.25 z-30 bottom-0 bg-linear-to-b from-transparent from-5% via-black/10 via-25% to-black/15 backdrop-blur-[0.75px] transition-opacity duration-200 ease-out ${
+                    isShown ? "opacity-100" : "opacity-0"
+                }`}
+            />
+
+            <div
+                ref={modalRef}
+                className={`absolute left-1/2 -translate-x-1/2 top-full z-30 w-[calc(100%-2rem)] sm:w-[calc(100%-4rem)] max-w-6xl bg-white shadow-md transition-all duration-150 ease-out origin-top ${
+                    isShown
+                        ? "opacity-100 translate-y-0 pointer-events-auto"
+                        : "opacity-0 -translate-y-1.5 pointer-events-none"
+                }`}
+            >
+                <CatalogSection categories={categories ?? []} closeMenu={closeMenu} />
+            </div>
         </div>
+
     );
 };
 
