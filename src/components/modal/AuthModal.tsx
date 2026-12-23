@@ -72,7 +72,7 @@ export const AuthModal = () => {
             ref={backdropRef}
             onMouseDown={handleBackdropMouseDown}
             onMouseUp={handleBackdropMouseUp}
-            className="font-manrope fixed inset-0 z-50 flex items-center justify-center bg-black/25 px-4 backdrop-blur-[1px]"
+            className="font-manrope fixed inset-0 z-50 flex items-center justify-center bg-black/15 px-4 backdrop-blur-[1px]"
         >
             {/* Контейнер картки авторизації/реєстрації */}
             <div

@@ -4,7 +4,7 @@ import { useTranslation } from "react-i18next";
 import type { ICategory } from "../interfaces/ICategoty/ICategory.ts";
 import {Minus, Plus} from "lucide-react";
 
-const HOVER_PREVIEW_DELAY_MS = 200;
+const HOVER_PREVIEW_DELAY_MS = 220;
 const STORAGE_EXPANDED_KEY = "catalog_manual_expanded_v1";
 const STORAGE_COLLAPSED_KEY = "catalog_collapsed_by_user_v1";
 
@@ -71,7 +71,7 @@ const NestedCategoryList = ({
                                 onSelectCategory,
                             }: NestedCategoryListProps) => {
     return (
-        <ul className="space-y-2.5 text-sm">
+        <ul className="space-y-2 text-sm">
             {items.map((item) => {
                 const itemPath = `${parentPath}/${item.urlSlug}`;
                 const hasChildren = Boolean(item.children?.length);
@@ -86,7 +86,7 @@ const NestedCategoryList = ({
                 const linkClassName = `inline-block cursor-pointer text-left text-sm font-manrope transition ${
                     isActive
                         ? "font-semibold underline underline-offset-2 text-olive-dark"
-                        : "text-olive-dark hover:text-olive/70"
+                        : "hover:font-semibold hover:underline hover:underline-offset-2 text-olive-dark transition-all"
                 }`;
 
                 return (
@@ -281,7 +281,7 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
                 {/* Рівень 1: Головні категорії */}
                 <nav
                     aria-label={t("catalog.mainCategoriesAriaLabel")}
-                    className="mb-10 flex flex-wrap items-center justify-center gap-6 sm:gap-10 md:gap-14"
+                    className="mb-15 flex flex-wrap items-center justify-center gap-6 sm:gap-10 md:gap-14"
                 >
                     {categories.map((category) => {
                         const isActive = activeKey === category.urlSlug;
@@ -291,11 +291,12 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
                                 key={category.id}
                                 type="button"
                                 onMouseEnter={() => handleRootHover(category.urlSlug)}
+                                onMouseLeave={clearHoverTimer}
                                 onClick={() => handleRootClick(category.urlSlug)}
                                 className={`cursor-pointer font-manrope text-sm transition ${
                                     isActive
                                         ? "font-semibold underline underline-offset-2 text-olive-dark"
-                                        : "text-olive-dark hover:text-olive/70"
+                                        : "hover:font-semibold hover:underline hover:underline-offset-2 text-olive-dark transition-all"
                                 }`}
                             >
                                 {category.name}
@@ -306,14 +307,14 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
 
                 {/* Рівень 2 (групи): без плюсів, підкатегорії одразу видимі; глибші рівні — через "+" зліва */}
                 {activeCategory && groups.length > 0 && (
-                    <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-6">
+                    <div className="mx-auto flex max-w-6xl flex-wrap justify-center gap-x-4 gap-y-4">
                         {groups.map((group) => {
                             const groupPath = `${activeCategory.urlSlug}/${group.urlSlug}`;
                             const hasGroupChildren = Boolean(group.children?.length);
                             const isGroupActive = activeKey === groupPath;
 
                             return (
-                                <div key={group.id} className="w-full text-left sm:w-56">
+                                <div key={group.id} className="text-left w-62 sm:w-56">
                                     <Link
                                         to={`/catalog/${groupPath}`}
                                         onClick={(e) => {
@@ -323,14 +324,14 @@ const CatalogSection = ({ categories, closeMenu }: CatalogSectionProps) => {
                                         className={`subcategory-reveal block text-sm font-manrope transition ${
                                             isGroupActive
                                                 ? "font-semibold underline underline-offset-2 text-olive-dark"
-                                                : "text-olive-dark hover:text-olive/70"
+                                                : "hover:font-semibold hover:underline hover:underline-offset-2 text-olive-dark transition-all"
                                         }`}
                                     >
                                         {group.name}
                                     </Link>
 
                                     {hasGroupChildren && group.children && (
-                                        <div className="subcategory-reveal mt-3">
+                                        <div className="subcategory-reveal mt-4">
                                             <NestedCategoryList
                                                 items={group.children}
                                                 parentPath={groupPath}
